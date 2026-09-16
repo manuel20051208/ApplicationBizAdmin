@@ -20,6 +20,11 @@
 - Mantener alimentados y sincronizados los dos documentos vivos (`AGENTS.md` y la nota de Obsidian). El directorio `graphify-out` es el mapa generado del proyecto y también debe mantenerse actualizado.
 - Al terminar una tarea, registrar en Obsidian qué se cambió, qué se verificó, qué consultó Graphify y qué contrato backend sigue pendiente.
 
+## Instalación y verificación (pnpm)
+
+- Usar **solo pnpm** para instalaciones/descargas de dependencias (evitar `npm install`/`npm i`). El lockfile y los scripts del proyecto están preparados para pnpm.
+- Verificación estándar del proyecto: `pnpm exec tsc --noEmit`, y si aplica `pnpm build`. No usar `npm run lint` (ESLint no está configurado y falla).
+
 ## Git y publicación
 
 - No crear commits ni hacer `git push` automáticamente.

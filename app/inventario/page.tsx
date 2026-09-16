@@ -356,16 +356,31 @@ for (const file of Array.from(files)) {
     }
   }
 
-  const openStorePreviewFromNew = () => {
-    setStorePreview({
-      name: newProduct.name.trim() || "Sin nombre",
-      category: newProduct.category || "—",
-      price: Math.max(0, parseFloat(newProduct.price) || 0),
-      stock: Math.max(0, parseInt(newProduct.stock, 10) || 0),
-      description: newProduct.description.trim() || null,
-      images: [],
-    })
-    setStorePreviewOpen(true)
+  const openStorePreviewFromProduct = async (product: Product) => {
+    try {
+      const images = await fetchProductImages(product.id)
+      const sorted = [...(images || [])].sort((a, b) => a.displayOrder - b.displayOrder)
+      setStorePreview({
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        stock: product.stock,
+        description: product.description?.trim() || null,
+        images: sorted,
+      })
+      setStorePreviewOpen(true)
+    } catch (err) {
+      console.error("Error al cargar imágenes:", err)
+      setStorePreview({
+        name: product.name,
+        category: product.category,
+        price: product.price,
+        stock: product.stock,
+        description: product.description?.trim() || null,
+        images: [],
+      })
+      setStorePreviewOpen(true)
+    }
   }
 
   const openStorePreviewFromEdit = () => {
@@ -517,17 +532,7 @@ for (const file of Array.from(files)) {
                       )}
                     </div>
                   </div>
-                  <DialogFooter className="flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="gap-2 w-full sm:w-auto"
-                      onClick={openStorePreviewFromNew}
-                      disabled={!newProduct.name.trim() || !newProduct.category || !newProduct.price || !newProduct.stock}
-                    >
-                      <Eye className="h-4 w-4" />
-                      Vista previa (tienda)
-                    </Button>
+<DialogFooter className="flex-col gap-2 sm:flex-row sm:flex-wrap sm:justify-between">
                     <div className="flex w-full gap-2 justify-end sm:w-auto">
                       <DialogClose asChild>
                         <Button variant="outline">Cancelar</Button>
@@ -651,6 +656,15 @@ for (const file of Array.from(files)) {
                         </TableCell>
                         <TableCell className="text-center">
                           <div className="flex items-center justify-center gap-1">
+                            <Button
+                              variant="outline"
+                              size="sm"
+                              className="gap-1.5 transition-all duration-200 hover:bg-primary/20 hover:border-primary/50 hover:text-primary"
+                              onClick={() => openStorePreviewFromProduct(product)}
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                              Vista previa
+                            </Button>
                             <Button
                               variant="outline"
                               size="sm"
