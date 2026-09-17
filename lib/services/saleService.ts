@@ -4,14 +4,37 @@ const SALES_API = "api/sales-items";
 
 export interface SaleItemView {
   id: number;
+  userId?: number;
+  clientName?: string;
+  productName?: string;
+  quantity: number;
+  totalCalculated?: number;
+  state?: string; // En la vista es 'state'
+  date: string;
+  // Campos alternativos con snake_case / camelCase (por si el backend serializa diferente)
   sale_id?: number;
   product_id?: number;
-  quantity: number;
   client_id?: number;
-  state?: string; // En tu DB es 'state', no 'status'
-  date: string;
-  // Campos alternativos en camelCase (por si el backend serializa diferente)
+  total_calculated?: number;
+  totalPrice?: number;
+  status?: string;
+  saleDate?: string;
+  client_name?: string;
+  full_name?: string;
+  fullName?: string;
+  product_name?: string;
   [key: string]: any;
+}
+
+export interface SaleItemPage {
+  content: SaleItemView[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
 }
 
 // Función auxiliar interna para normalizar las respuestas (evita repetir código)
@@ -21,22 +44,52 @@ async function handleSalesResponse(res: Response): Promise<SaleItemView[]> {
   return arr as SaleItemView[];
 }
 
-export async function fetchSalesItems(adminId: number, sizePage: number = 20): Promise<SaleItemView[]> {
-  const params = new URLSearchParams({ userId: String(adminId), sizePage: String(sizePage) });
+/** Normaliza una respuesta List o Page de la API a SaleItemPage. */
+function normalizeSalePage(data: any, fallbackSize: number): SaleItemPage {
+  if (Array.isArray(data)) {
+    return {
+      content: data as SaleItemView[],
+      totalElements: data.length,
+      totalPages: data.length === 0 ? 0 : 1,
+      number: 0,
+      size: data.length,
+      first: true,
+      last: true,
+      empty: data.length === 0,
+    };
+  }
+  return {
+    content: data.content ?? [],
+    totalElements: data.totalElements ?? 0,
+    totalPages: data.totalPages ?? 1,
+    number: data.number ?? 0,
+    size: data.size ?? fallbackSize,
+    first: data.first ?? true,
+    last: data.last ?? true,
+    empty: data.empty ?? (data.content?.length ?? 0) === 0,
+  };
+}
+
+// El backend autentica por `@AuthenticationPrincipal` (ya no recibe userId).
+// Historial completo paginado: GET /api/sales-items/show-with-no-restrinction?page=&size=
+export async function fetchSalesItemsPage(page: number = 0, size: number = 10): Promise<SaleItemPage> {
+  const params = new URLSearchParams({ page: String(page), size: String(size) });
+  const res = await fetchClient(`${SALES_API}/show-with-no-restrinction?${params.toString()}`);
+  if (!res.ok) throw new Error("Error al obtener los items de ventas");
+  return normalizeSalePage(await res.json(), size);
+}
+
+// Historial limitado: GET /api/sales-items/show-with-limits?sizePage= (primeros N del admin del token).
+export async function fetchSalesItems(sizePage: number = 20): Promise<SaleItemView[]> {
+  const params = new URLSearchParams({ sizePage: String(sizePage) });
   const res = await fetchClient(`${SALES_API}/show-with-limits?${params.toString()}`);
   if (!res.ok) throw new Error("Error al obtener los items de ventas");
   return handleSalesResponse(res);
 }
 
-/** Panel admin: filtra ventas de un negocio por nombre de cliente. `adminUserId` = id del usuario ADMIN. */
-export async function fetchSalesItemsByClient(
-  adminUserId: number,
-  clientName: string
-): Promise<SaleItemView[]> {
-  const params = new URLSearchParams({
-    userId: String(adminUserId),
-    clientName,
-  });
+/** Panel admin: filtra ventas de un negocio por nombre de cliente. GET /api/sales-items/client?clientName= */
+export async function fetchSalesItemsByClient(clientName: string): Promise<SaleItemView[]> {
+  const params = new URLSearchParams({ clientName });
   const res = await fetchClient(`${SALES_API}/client?${params.toString()}`);
   if (!res.ok) {
     const detail = await res.text().catch(() => "");
@@ -47,23 +100,9 @@ export async function fetchSalesItemsByClient(
   return handleSalesResponse(res);
 }
 
-/** Portal cliente: historial de compras del cliente autenticado. Requiere endpoint en backend. */
-export async function fetchClientPurchases(clientId: number): Promise<SaleItemView[]> {
-  // El backend identifica al cliente desde el JWT; no existe /by-client.
-  void clientId;
-  const res = await fetchClient("api/client/user-payments");
-  if (!res.ok) {
-    const detail = await res.text().catch(() => "");
-    throw new Error(
-      `Error al cargar compras del cliente (${res.status})${detail ? `: ${detail}` : ""}`
-    );
-  }
-  return handleSalesResponse(res);
-}
-
-export async function fetchSalesItemsByProduct(adminId: number, productName: string): Promise<SaleItemView[]> {
-  const params = new URLSearchParams({ userId: String(adminId), productName });
-  const res = await fetchClient(`${SALES_API}/product?${params.toString()}`); // Se eliminó el "/" final defectuoso
+export async function fetchSalesItemsByProduct(productName: string): Promise<SaleItemView[]> {
+  const params = new URLSearchParams({ productName });
+  const res = await fetchClient(`${SALES_API}/product?${params.toString()}`);
   if (!res.ok) throw new Error("Error al buscar ventas por producto");
   return handleSalesResponse(res);
 }

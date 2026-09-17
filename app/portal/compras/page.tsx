@@ -1,11 +1,11 @@
 "use client"
 
-import { useEffect, useState, useMemo } from "react"
+import { useEffect, useState, useMemo, useCallback } from "react"
 import { useRouter } from "next/navigation"
 import {
   Package, DollarSign, Receipt, Clock, CheckCircle2,
   XCircle, Truck, CreditCard, ShoppingBag, Tag,
-  CalendarDays, Hash, RotateCcw,
+  CalendarDays, RotateCcw, ChevronDown, ChevronLeft, ChevronRight,
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -17,10 +17,18 @@ import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
-  fetchClientHistory,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import {
+  fetchClientHistoryPage,
   type ClientHistoryProjection,
+  type HistorySort,
 } from "@/lib/services/clientService"
-import { getPortalCart, savePortalCart, type CartItem } from "@/lib/portal-store"
+import { useCart } from "@/lib/cart-store"
 import { formatCurrency as fmtMoney } from "@/lib/format"
 
 // ── Tipos internos ──────────────────────────────────────────────
@@ -33,6 +41,12 @@ interface SaleGroup {
   grandTotal: number
   totalQuantity: number
 }
+
+const SIZE_OPTIONS = [10, 20, 50, 100]
+const SORT_OPTIONS: { value: HistorySort; label: string }[] = [
+  { value: "DESC", label: "Más recientes primero" },
+  { value: "ASC", label: "Más antiguos primero" },
+]
 
 // ── Mapa de estados ─────────────────────────────────────────────
 const statusConfig: Record<string, { label: string; className: string; icon: React.ElementType }> = {
@@ -49,6 +63,46 @@ function getStatusCfg(state: string) {
   return statusConfig[state?.toLowerCase()] ?? statusConfig.procesando
 }
 
+const venFormat = (id: number) => `VEN-${String(id).padStart(3, "0")}`
+
+// Botón "ID": en el detalle muestra/oculta la lista de IDs (VEN-xxx) del pedido.
+// El listado se superpone al contenido (no empuja el módulo).
+function IdExpandList({ ids }: { ids: number[] }) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <div className="relative inline-flex">
+      <Button
+        variant="outline"
+        size="sm"
+        className="h-7 gap-1.5 px-2.5 text-muted-foreground [&_svg]:size-3.5"
+        onClick={(e) => {
+          e.stopPropagation()
+          setOpen((v) => !v)
+        }}
+      >
+        <span className="text-xs font-bold font-mono">ID</span>
+        <ChevronDown className={`transition-transform ${open ? "rotate-180" : ""}`} />
+      </Button>
+      {open && (
+        <div className="absolute left-1/2 top-full z-20 mt-1 w-max -translate-x-1/2 rounded-lg border border-border bg-popover p-1 shadow-lg">
+          <p className="px-2.5 pb-1 pt-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
+            ID{ids.length > 1 ? `s (${ids.length})` : ""}
+          </p>
+          {ids.map((id) => (
+            <span
+              key={id}
+              className="block rounded-md px-2.5 py-1 font-mono text-xs font-semibold text-primary"
+            >
+              {venFormat(id)}
+            </span>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
 // ── Helpers ─────────────────────────────────────────────────────
 function parseDate(iso: string): Date {
   // "2026-06-10T19:09:29.861132" → Date local (sin shift de zona)
@@ -63,13 +117,12 @@ function fmtDate(iso: string, opts?: Intl.DateTimeFormatOptions): string {
 }
 
 // Agrupa items por fecha (para agrupar las compras simultáneas)
-function groupBySale(items: ClientHistoryProjection[]): SaleGroup[] {
+function groupBySale(items: ClientHistoryProjection[], sort: HistorySort = "DESC"): SaleGroup[] {
   const map = new Map<string, SaleGroup>()
   for (const item of items) {
     // Usamos los primeros 16 chars de ISO para agrupar (hasta los minutos)
     // Ej: 2026-06-10T19:09
     const key = item.occurredAt.substring(0, 16)
-    
     if (!map.has(key)) {
       map.set(key, {
         id: key,
@@ -89,37 +142,49 @@ function groupBySale(items: ClientHistoryProjection[]): SaleGroup[] {
     group.grandTotal += item.totalAmount
     group.totalQuantity += item.quantity
   }
-  // Ordenar por fecha descendente
-  return Array.from(map.values()).sort(
-    (a, b) => parseDate(b.occurredAt).getTime() - parseDate(a.occurredAt).getTime()
-  )
+  return Array.from(map.values()).sort((a, b) => {
+    const diff = parseDate(b.occurredAt).getTime() - parseDate(a.occurredAt).getTime()
+    return sort === "ASC" ? -diff : diff
+  })
 }
 
 // ── Componente principal ────────────────────────────────────────
 export default function ComprasPage() {
   const router = useRouter()
+  const { mergeIntoCart } = useCart()
   const [sales, setSales]           = useState<SaleGroup[]>([])
   const [selected, setSelected]     = useState<SaleGroup | null>(null)
   const [loading, setLoading]       = useState(true)
   const [error, setError]           = useState<string | null>(null)
 
-  useEffect(() => {
-    async function load() {
-      try {
-        setLoading(true)
-        const data = await fetchClientHistory()
-        const grouped = groupBySale(data)
-        setSales(grouped)
-        setSelected(grouped[0] ?? null)
-      } catch (err: any) {
-        console.error("Error al cargar historial:", err)
-        setError(err?.message ?? "Error desconocido")
-      } finally {
-        setLoading(false)
-      }
+  const [page, setPage]             = useState(0)
+  const [sizePage, setSizePage]     = useState(10)
+  const [sort, setSort]             = useState<HistorySort>("DESC")
+  const [totalPages, setTotalPages] = useState(1)
+  const [totalElements, setTotalElements] = useState(0)
+
+  const load = useCallback(async () => {
+    try {
+      setLoading(true)
+      const data = await fetchClientHistoryPage(page, sizePage, sort)
+      const grouped = groupBySale(data.content, sort)
+      setSales(grouped)
+      setSelected(grouped[0] ?? null)
+      setTotalPages(data.totalPages || 1)
+      setTotalElements(data.totalElements || 0)
+    } catch (err: any) {
+      console.error("Error al cargar historial:", err)
+      setError(err?.message ?? "Error desconocido")
+    } finally {
+      setLoading(false)
     }
+  }, [page, sizePage, sort])
+
+  useEffect(() => {
     load()
-  }, [])
+  }, [load])
+
+  useEffect(() => { setPage(0) }, [sizePage, sort])
 
   const totalSpent  = useMemo(() => sales.reduce((s, g) => s + g.grandTotal, 0), [sales])
   const totalOrders = sales.length
@@ -128,20 +193,15 @@ export default function ComprasPage() {
     [sales]
   )
 
-  // Comprar de nuevo: agrega 1 unidad de cada producto del pedido al carrito
+// Comprar de nuevo: agrega 1 unidad de cada producto del pedido al carrito
   const handleReorder = (sale: SaleGroup) => {
     if (!sale || sale.items.length === 0) return
-    const prev = getPortalCart()
-    const merged: CartItem[] = [...prev]
-    for (const item of sale.items) {
-      const existing = merged.find(i => i.productId === item.productId)
-      if (existing) existing.quantity += 1
-      else merged.push({ productId: item.productId, quantity: 1 })
-    }
-    savePortalCart(merged)
-    const count = merged.reduce((s, i) => s + i.quantity, 0)
-    window.dispatchEvent(new CustomEvent("biz-cart-updated", { detail: { count } }))
-    toast.success("Productos agregados al carrito")
+    const items = sale.items
+      .filter((item) => item.productId != null)
+      .map((item) => ({ productId: item.productId as number, quantity: 1 }))
+    mergeIntoCart(items)
+    const count = items.reduce((s, i) => s + i.quantity, 0)
+    toast.success(`${count} producto${count !== 1 ? "s" : ""} agregados al carrito`)
     router.push("/portal")
   }
 
@@ -162,9 +222,36 @@ export default function ComprasPage() {
           label="Total Gastado"     value={fmtMoney(totalSpent)} />
       </div>
 
+      {/* ── Controles de paginación (size + orden enviados al backend) ── */}
+      <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-3">
+          <Select value={String(sizePage)} onValueChange={(val) => setSizePage(Number(val))}>
+            <SelectTrigger className="w-[140px]">
+              <SelectValue placeholder="Mostrar..." />
+            </SelectTrigger>
+            <SelectContent>
+              {SIZE_OPTIONS.map((n) => (
+                <SelectItem key={n} value={String(n)}>Mostrar {n}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+          <Select value={sort} onValueChange={(val) => setSort(val as HistorySort)}>
+            <SelectTrigger className="w-[190px]">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {SORT_OPTIONS.map((o) => (
+                <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
       {empty ? (
         <EmptyState />
       ) : (
+        <>
         <div className="grid grid-cols-1 gap-6 lg:items-stretch lg:grid-cols-[1fr_400px]">
           {/* ── Tabla de pedidos ── */}
           <Card className="flex h-auto flex-col overflow-hidden border border-border bg-card lg:h-[620px]">
@@ -179,7 +266,7 @@ export default function ComprasPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border bg-muted/30">
-                      <TableHead className="pl-6 font-semibold">Pedido</TableHead>
+                      <TableHead className="pl-6 text-center font-semibold">Pedido</TableHead>
                       <TableHead className="font-semibold">Fecha</TableHead>
                       <TableHead className="font-semibold text-center">Productos</TableHead>
                       <TableHead className="font-semibold text-right">Total</TableHead>
@@ -200,9 +287,7 @@ export default function ComprasPage() {
                           }`}
                         >
                           <TableCell className="pl-6">
-                            <span className="font-mono text-sm font-bold text-primary truncate max-w-[120px] inline-block" title={sale.saleIds.join(", ")}>
-                              #{sale.saleIds.join(", ")}
-                            </span>
+                            <ShoppingBag className="mx-auto size-4 text-muted-foreground/70" />
                           </TableCell>
                           <TableCell className="text-sm text-muted-foreground">
                             {fmtDate(sale.occurredAt)}
@@ -236,7 +321,7 @@ export default function ComprasPage() {
               <CardHeader className="shrink-0 pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg text-foreground">Detalle del Pedido</CardTitle>
-                  <span className="font-mono text-sm font-bold text-primary truncate max-w-[150px]" title={selected.saleIds.join(", ")}>#{selected.saleIds.join(", ")}</span>
+                  <IdExpandList ids={selected.saleIds} />
                 </div>
               </CardHeader>
               <CardContent className="min-h-0 flex-1 space-y-5 overflow-y-auto">
@@ -263,14 +348,7 @@ export default function ComprasPage() {
 
                 {/* Info rápida */}
                 <div className="grid grid-cols-2 gap-3">
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/40 p-2.5">
-                    <Hash className="size-4 shrink-0 text-muted-foreground" />
-                    <div className="overflow-hidden">
-                      <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Pedido</p>
-                      <p className="text-xs font-bold font-mono text-foreground truncate" title={selected.saleIds.join(", ")}>#{selected.saleIds.join(", ")}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-2 rounded-lg bg-muted/40 p-2.5">
+                  <div className="col-span-2 flex items-center gap-2 rounded-lg bg-muted/40 p-2.5">
                     <CalendarDays className="size-4 shrink-0 text-muted-foreground" />
                     <div>
                       <p className="text-[10px] font-medium uppercase tracking-wide text-muted-foreground">Fecha</p>
@@ -328,10 +406,35 @@ export default function ComprasPage() {
                   <span className="font-medium text-foreground">Tarjeta vinculada</span>
                 </div>
 
-                {/* Total */}
+                {/* Desglose del descuento (contrato V5: subtotal − discount = totalAmount por línea) */}
+                {(() => {
+                  const discounted = selected.items.filter((item) => (item.discount ?? item.discountApplied) != null)
+                  if (discounted.length === 0) return null
+                  const totalDiscount = discounted.reduce((sum, item) => sum + (item.discount ?? item.discountApplied ?? 0), 0)
+                  const subtotal = discounted.reduce((sum, item) => sum + (item.subtotal ?? item.totalAmount + (item.discount ?? 0)), 0)
+                  const cuponCode = discounted.find((item) => item.cuponCode)?.cuponCode ?? ""
+                  return (
+                    <div className="space-y-1.5 rounded-xl border border-border bg-muted/30 p-3 text-sm">
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">Subtotal</span>
+                        <span className="font-medium text-foreground">{fmtMoney(subtotal)}</span>
+                      </div>
+                      <div className="flex items-center justify-between">
+                        <span className="text-muted-foreground">
+                          Descuento{cuponCode ? ` (${cuponCode})` : ""}
+                        </span>
+                        <span className="font-medium text-emerald-600">−{fmtMoney(totalDiscount)}</span>
+                      </div>
+                    </div>
+                  )
+                })()}
+
+                {/* Total (totalAmount ya es el valor final con descuento) */}
                 <div className="flex items-center justify-between rounded-xl bg-primary/5 border border-primary/10 p-4">
                   <span className="text-sm font-semibold text-primary">Total del pedido</span>
-                  <span className="text-xl font-bold text-foreground">{fmtMoney(selected.grandTotal)}</span>
+                  <span className="text-xl font-bold text-foreground">
+                    {fmtMoney(selected.grandTotal)}
+                  </span>
                 </div>
 
                 {/* Comprar de nuevo */}
@@ -348,6 +451,39 @@ export default function ComprasPage() {
             </Card>
           )}
         </div>
+
+        {/* ── Paginación (size y orden enviados al backend) ── */}
+        <div className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row">
+          <p className="text-sm text-muted-foreground">
+            Página {page + 1} de {totalPages}{" "}
+            <span className="text-muted-foreground/60">
+              ({totalElements} registros)
+            </span>
+          </p>
+          <div className="flex items-center gap-2">
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1"
+              disabled={page === 0 || loading}
+              onClick={() => setPage((p) => Math.max(0, p - 1))}
+            >
+              <ChevronLeft className="h-4 w-4" />
+              Anterior
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              className="gap-1"
+              disabled={page + 1 >= totalPages || loading}
+              onClick={() => setPage((p) => p + 1)}
+            >
+              Siguiente
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+        </>
       )}
     </>
   )

@@ -17,11 +17,11 @@ export function warmAdminRouteCache(href: string, adminId?: string | number | nu
     return
   }
   if (href === "/ventas" && numericAdminId) {
-    warmCache(CACHE_KEYS.VENTAS(50), () => fetchSalesItems(numericAdminId, 50), CACHE_TTL.VENTAS)
+    warmCache(CACHE_KEYS.VENTAS(50), () => fetchSalesItems(50), CACHE_TTL.VENTAS)
     return
   }
   if (href === "/clientes" && numericAdminId) {
-    warmCache(CACHE_KEYS.CLIENTES(numericAdminId), () => fetchClientsSummary(numericAdminId), CACHE_TTL.CLIENTES)
+    warmCache(CACHE_KEYS.CLIENTES(numericAdminId), () => fetchClientsSummary(), CACHE_TTL.CLIENTES)
   }
 }
 

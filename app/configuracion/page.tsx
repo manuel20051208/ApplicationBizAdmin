@@ -391,7 +391,7 @@ export default function ConfiguracionPage() {
       const savedPhoto = updated.photo || updated.profilePhotoUrl || updated.profilePhoto || ""
 
       if (!savedPhoto) {
-        throw new Error("El backend no devolvió la URL de la foto subida")
+        throw new Error("No se pudo guardar la foto de perfil")
       }
 
       setProfile(prev => ({ ...prev, avatar: savedPhoto }))

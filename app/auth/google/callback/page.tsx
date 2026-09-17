@@ -27,7 +27,7 @@ function GoogleCallbackContent() {
     const accountType = params.get("accountType")
 
     if (!token) {
-      toast.error("No se recibió un token de Google. Intenta de nuevo.")
+      toast.error("No se pudo completar el inicio de sesión con Google. Intenta de nuevo.")
       setStatus("error")
       setTimeout(() => router.replace("/login"), 2500)
       return

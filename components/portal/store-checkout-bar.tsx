@@ -18,13 +18,11 @@ import { type Product, type ProductImage } from "@/lib/services/productService"
 import { purchase, type PurchaseRequestDTO, type PurchaseResponseDTO } from "@/lib/services/saleService"
 import {
   getLinkedCard,
-  getPortalCoupon,
-  savePortalCart,
-  savePortalCoupon,
+  FREE_SHIPPING_THRESHOLD,
+  SHIPPING_FEE,
   type CartItem,
   type LinkedCard,
 } from "@/lib/portal-store"
-import { couponsFromAssignments, computeOrderTotals, validateCoupon, type Coupon } from "@/lib/coupons"
 import { fetchMyCouponAssignments, type CouponAssignment } from "@/lib/services/couponService"
 
 const CartSheet = dynamic(
@@ -66,7 +64,7 @@ export function StoreCheckoutBar({
   const stockRefreshTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const [linkedCard, setLinkedCard] = useState<LinkedCard | null>(null)
   const [lastOrderId, setLastOrderId] = useState<string | null>(null)
-  const [coupon, setCoupon] = useState<Coupon | null>(null)
+  const [couponCode, setCouponCode] = useState<string | null>(null)
   const [clientCoupons, setClientCoupons] = useState<CouponAssignment[]>([])
   const [lastPurchase, setLastPurchase] = useState<PurchaseResponseDTO | null>(null)
 
@@ -74,22 +72,14 @@ export function StoreCheckoutBar({
     setPortalMounted(true)
   }, [])
 
-  // Cargar los cupones asignados al cliente (backend) y restaurar el código
-  // guardado en la sesión, solo si sigue vigente.
+  // Cargar los cupones asignados al cliente (backend). La validez y el uso la
+  // decide el backend en la compra; aquí solo se muestran y se envía el código.
   useEffect(() => {
     let cancelled = false
     void (async () => {
       try {
         const raw = await fetchMyCouponAssignments()
-        if (cancelled) return
-        setClientCoupons(raw)
-        setCoupon((current) =>
-          current ??
-          (() => {
-            const savedCode = getPortalCoupon()
-            return savedCode ? validateCoupon(savedCode, couponsFromAssignments(raw)) : null
-          })(),
-        )
+        if (!cancelled) setClientCoupons(raw)
       } catch {
         if (!cancelled) setClientCoupons([])
       }
@@ -104,21 +94,11 @@ export function StoreCheckoutBar({
     const product = products.find((p) => p.id === i.productId)
     return sum + (product?.price ?? 0) * i.quantity
   }, 0)
-  const totals = computeOrderTotals(
-    subtotal,
-    coupon,
-    cart
-      .map((i) => {
-        const product = products.find((p) => p.id === i.productId)
-        return product ? { price: product.price, quantity: i.quantity, productId: i.productId } : null
-      })
-      .filter(Boolean) as { price: number; quantity: number; productId: number }[],
-  )
-  const cartProductIds = useMemo(() => new Set(cart.map((i) => i.productId)), [cart])
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
+  const displayTotal = subtotal + shipping
 
-  const handleCouponChange = (next: Coupon | null) => {
-    setCoupon(next)
-    savePortalCoupon(next?.code ?? null)
+  const handleCouponChange = (next: string | null) => {
+    setCouponCode(next)
   }
 
   // La barra permanece visible al principio y se oculta hacia abajo después
@@ -150,20 +130,17 @@ export function StoreCheckoutBar({
     if (quantity <= 0) {
       const next = cart.filter((i) => i.productId !== productId)
       onCartChange(next)
-      savePortalCart(next)
       return
     }
     const next = cart.map((i) =>
       i.productId === productId ? { ...i, quantity } : i
     )
     onCartChange(next)
-    savePortalCart(next)
   }, [cart, onCartChange])
 
   const removeFromCart = useCallback((productId: number) => {
     const next = cart.filter((i) => i.productId !== productId)
     onCartChange(next)
-    savePortalCart(next)
   }, [cart, onCartChange])
 
   const handleBuy = async () => {
@@ -212,11 +189,11 @@ export function StoreCheckoutBar({
 
     const userIds = Array.from(new Set(purchaseLines.map(pl => pl.product.userAdminId).filter(id => id != null))) as number[];
 
-    const request: PurchaseRequestDTO = {
+const request: PurchaseRequestDTO = {
       clientId,
       userId: userIds,
       items: itemsForApi,
-      cuponCode: coupon?.code ?? null,
+      cuponCode: couponCode ?? null,
     }
 
     try {
@@ -225,7 +202,7 @@ export function StoreCheckoutBar({
       const orderId = response.saleId ?? response.saleIds?.[0] ?? response.id ?? `ORD-${Date.now().toString(36).toUpperCase()}`
 
       onCartChange([])
-      savePortalCart([])
+      setCouponCode(null)
 
       setLastPurchase(response)
       setLastOrderId(String(orderId))
@@ -308,9 +285,9 @@ export function StoreCheckoutBar({
 
           {totalItems > 0 && (
             <div className="hidden pl-1 pr-2 text-right sm:block">
-              <p className="text-[10px] leading-tight text-muted-foreground">Total</p>
+              <p className="text-[10px] leading-tight text-muted-foreground">Subtotal</p>
               <p className="text-sm font-bold leading-tight text-foreground">
-                {formatCurrency(totals.total)}
+                {formatCurrency(displayTotal)}
               </p>
             </div>
           )}
@@ -337,10 +314,9 @@ export function StoreCheckoutBar({
         onUpdateQuantity={updateQuantity}
         onRemove={removeFromCart}
         formatCurrency={formatCurrency}
-        coupon={coupon}
+        couponCode={couponCode}
         onCouponChange={handleCouponChange}
         clientCoupons={clientCoupons}
-        cartProductIds={cartProductIds}
       />
 
       <CheckoutDialog
@@ -351,12 +327,11 @@ export function StoreCheckoutBar({
         getProductImages={getProductImages}
         formatCurrency={formatCurrency}
         linkedCard={linkedCard}
-        coupon={coupon}
+        couponCode={couponCode}
         onCouponChange={handleCouponChange}
         onLinkCard={() => setLinkCardOpen(true)}
         onPurchase={(card) => simulatePurchase(card)}
         clientCoupons={clientCoupons}
-        cartProductIds={cartProductIds}
       />
 
       <LinkCardDialog

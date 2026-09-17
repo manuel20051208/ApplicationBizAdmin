@@ -21,17 +21,14 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
-import { fetchActiveProductsWithImages, fetchProducts, fetchProductImages, getImageUrl, normalizeProduct, type Product, type ProductImage } from "@/lib/services/productService"
+import { fetchActiveProductsWithImages, fetchProducts, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
 import { fetchStoreDescription, getProfilePhotoUrl, type StoreDescription } from "@/lib/services/adminService"
 import {
-  getPortalCart,
-  savePortalCart,
   getPortalFavorites,
   savePortalFavorites,
-  getCachedProducts,
-  saveCachedProducts,
   type CartItem,
 } from "@/lib/portal-store"
+import { useCart } from "@/lib/cart-store"
 import { ImageZoom } from "@/components/portal/image-zoom"
 import { OfferCountdown } from "@/components/portal/offer-countdown"
 import {
@@ -62,7 +59,7 @@ export default function ProductoPage() {
   const [catalog, setCatalog] = useState<ProductWithImages[]>([])
   const [loading, setLoading] = useState(true)
   const [favorites, setFavorites] = useState<number[]>([])
-  const [cart, setCart] = useState<CartItem[]>([])
+  const { cart, setCart } = useCart()
   const [qty, setQty] = useState(1)
   const [detailCarouselApi, setDetailCarouselApi] = useState<CarouselApi | null>(null)
   const [reviews, setReviews] = useState<Review[]>([])
@@ -76,13 +73,6 @@ export default function ProductoPage() {
 
   const loadProduct = useCallback(async () => {
     try {
-      const cached = getCachedProducts<ProductWithImages>()
-      const fromCache = cached?.find((p) => p.id === productId) ?? null
-      if (fromCache) {
-        setProduct({ ...normalizeProduct(fromCache), loadedImages: fromCache.loadedImages || fromCache.images || [] })
-        setLoading(false)
-      }
-
       let data: Product[] | null = null
       try {
         // Usar activeProducts para que el detalle muestre el stock real.
@@ -118,7 +108,6 @@ export default function ProductoPage() {
           loadedImages: p.images || [],
         }))
       )
-      saveCachedProducts(data.map((p) => ({ ...p, loadedImages: p.images || [] })))
 
       const adminId = found.userAdminId
       if (adminId) {
@@ -137,7 +126,6 @@ export default function ProductoPage() {
 
   useEffect(() => {
     if (product) {
-      setCart(getPortalCart())
       setFavorites(getPortalFavorites())
     }
   }, [product])
@@ -183,7 +171,6 @@ export default function ProductoPage() {
       } else {
         next = [...prev, { productId: product.id, quantity: Math.min(product.stock, qty) }]
       }
-      savePortalCart(next)
       return next
     })
     toast.success("Agregado al carrito", { description: `${product.name} × ${qty}` })

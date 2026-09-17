@@ -38,6 +38,7 @@ interface Customer {
   email: string
   totalPurchases: number
   totalSpent: number
+  totalDiscount: number
   lastPurchase: string
 }
 
@@ -75,7 +76,7 @@ export default function ClientesPage() {
 
         const data = await cachedFetch(
           CACHE_KEYS.CLIENTES(adminId),
-          () => fetchClientsSummary(adminId),
+          () => fetchClientsSummary(),
           CACHE_TTL.CLIENTES
         )
 
@@ -92,7 +93,8 @@ export default function ClientesPage() {
           name: c.fullName || c.clientName || c.name || "Sin nombre",
           email: c.email || "Sin correo",
           totalPurchases: Number(c.totalQuantity || c.totalPurchases || 0),
-          totalSpent: Number(c.totalSpent || 0),
+          totalSpent: Number(c.totalSpentDiscount || c.totalSpent || 0),
+          totalDiscount: Number(c.totalDiscount || 0),
           lastPurchase: c.latestSale || null,
         }))
         setCustomers(mappedData)
@@ -211,7 +213,8 @@ export default function ClientesPage() {
                       <TableHead className="text-muted-foreground">Cliente</TableHead>
                       <TableHead className="text-muted-foreground">Gmail</TableHead>
                       <TableHead className="text-center text-muted-foreground">Total Ventas</TableHead>
-                      <TableHead className="text-right text-muted-foreground">Total Gastado</TableHead>
+<TableHead className="text-right text-muted-foreground">Total Gastado</TableHead>
+                      <TableHead className="text-right text-muted-foreground">Descuento</TableHead>
                       <TableHead className="text-muted-foreground">Última Compra</TableHead>
                       <TableHead className="text-right text-muted-foreground">Acciones</TableHead>
                     </TableRow>
@@ -229,12 +232,13 @@ export default function ClientesPage() {
                           <TableCell><Skeleton className="h-4 w-40 bg-muted/50" /></TableCell>
                           <TableCell><Skeleton className="mx-auto h-5 w-12 rounded-full bg-muted/50" /></TableCell>
                           <TableCell><Skeleton className="ml-auto h-4 w-20 bg-muted/50" /></TableCell>
+                          <TableCell><Skeleton className="ml-auto h-4 w-16 bg-muted/40" /></TableCell>
                           <TableCell><Skeleton className="h-4 w-24 bg-muted/40" /></TableCell>
                         </TableRow>
                       ))
                     ) : filteredCustomers.length === 0 ? (
                       <TableRow>
-                        <TableCell colSpan={5} className="text-center py-6 text-muted-foreground">
+                        <TableCell colSpan={6} className="text-center py-6 text-muted-foreground">
                           No se encontraron clientes.
                         </TableCell>
                       </TableRow>
@@ -259,6 +263,9 @@ export default function ClientesPage() {
                           </TableCell>
                           <TableCell className="text-right font-semibold text-primary">
                             {formatCurrency(customer.totalSpent)}
+                          </TableCell>
+                          <TableCell className="text-right text-muted-foreground">
+                            {customer.totalDiscount > 0 ? `−${formatCurrency(customer.totalDiscount)}` : "—"}
                           </TableCell>
                           <TableCell className="text-muted-foreground">
                             {formatRelativeDate(customer.lastPurchase)}

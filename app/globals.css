@@ -435,3 +435,8 @@
     animation: none;
   }
 }
+
+input.auto-width {
+  field-sizing: content;
+  min-width: 7rem; /* Un mínimo para cuando esté vacío */
+}

@@ -131,10 +131,7 @@ export const CACHE_KEYS = {
   DASHBOARD: "dashboard-data",
   VENTAS: (size: number) => `ventas-${size}`,
   CLIENTES: (adminId: number) => `clientes-${adminId}`,
-  PRODUCTOS: (size: number, withImages = false) => withImages ? `productos-con-imagenes-${size}` : `productos-${size}`,
-  PORTAL_PRODUCTOS: "portal-productos",
-  PORTAL_COMPRAS: "portal-compras",
-  PORTAL_PERFIL: "portal-perfil",
+PRODUCTOS: (size: number, withImages = false) => withImages ? `productos-con-imagenes-${size}` : `productos-${size}`,
   MEJORES_CLIENTES: "mejores-clientes",
   MEJORES_PRODUCTOS: "mejores-productos",
 } as const;
@@ -144,10 +141,7 @@ export const CACHE_TTL = {
   DASHBOARD: 60_000,     // 60s
   VENTAS: 30_000,        // 30s
   CLIENTES: 30_000,      // 30s
-  PRODUCTOS: 30_000,     // 30s
-  PORTAL_PRODUCTOS: 30_000,
-  PORTAL_COMPRAS: 30_000,
-  PORTAL_PERFIL: 30_000,
+PRODUCTOS: 30_000,     // 30s
   MEJORES_CLIENTES: 60_000,
   MEJORES_PRODUCTOS: 60_000,
 } as const;

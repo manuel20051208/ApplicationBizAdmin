@@ -32,11 +32,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select"
-import { ShoppingCart, Search, TrendingUp, DollarSign, Package, Loader2, RefreshCw } from "lucide-react"
-import { fetchSalesItems, type SaleItemView } from "@/lib/services/saleService"
+import { ShoppingCart, Search, TrendingUp, DollarSign, Package, ChevronLeft, ChevronRight, RefreshCw } from "lucide-react"
+import {
+  fetchSalesItemsPage,
+  fetchSalesItemsByClient,
+  fetchSalesItemsByProduct,
+  type SaleItemView,
+} from "@/lib/services/saleService"
 
 import { useDebounce } from "@/hooks/use-debounce"
-import { cachedFetch, CACHE_KEYS, CACHE_TTL } from "@/lib/api/apiCache"
 
 const STATUS_STYLES: Record<string, string> = {
   completada: "bg-primary/20 text-primary border-primary/30",
@@ -60,26 +64,50 @@ export default function VentasPage() {
   const debouncedSearchTerm = useDebounce(searchTerm, 300)
   const [loading, setLoading] = useState(true)
 
-  // Limite de registros a traer (usado para el Endpoint con paginación)
-  const [sizeLimit, setSizeLimit] = useState(50)
+  const [sizePage, setSizePage] = useState(20)
+  const [page, setPage] = useState(0)
+  const [totalPages, setTotalPages] = useState(1)
+  const [totalElements, setTotalElements] = useState(0)
+  const isSearching = debouncedSearchTerm.trim().length > 0
 
   const loadSales = useCallback(async () => {
     try {
       setLoading(true)
       const user = getStoredUser()
-      const adminId = user?.id
 
-      if (!adminId) {
+      if (!user?.id) {
         throw new Error("No hay usuario logueado")
       }
 
-      const data = await cachedFetch(
-        CACHE_KEYS.VENTAS(sizeLimit),
-        () => fetchSalesItems(adminId, sizeLimit),
-        CACHE_TTL.VENTAS
-      )
+      const q = debouncedSearchTerm.trim().toLowerCase()
+      if (!q) {
+        const pageData = await fetchSalesItemsPage(page, sizePage)
+        setSales(pageData.content)
+        setTotalPages(pageData.totalPages || 1)
+        setTotalElements(pageData.totalElements || 0)
+        return
+      }
 
-      setSales(data)
+      const [clientResults, productResults] = await Promise.allSettled([
+        fetchSalesItemsByClient(q),
+        fetchSalesItemsByProduct(q),
+      ])
+
+      const byClient = clientResults.status === "fulfilled" ? clientResults.value : []
+      const byProduct = productResults.status === "fulfilled" ? productResults.value : []
+      const seen = new Set<string>()
+      const merged: SaleItemView[] = []
+
+      for (const item of [...byClient, ...byProduct]) {
+        const key = String(item.id)
+        if (!seen.has(key)) {
+          seen.add(key)
+          merged.push(item)
+        }
+      }
+      setSales(merged)
+      setTotalPages(1)
+      setTotalElements(merged.length)
     } catch (err) {
       import("@/lib/api-errors").then(({ triggerOfflineNotification }) => {
         triggerOfflineNotification(() => loadSales())
@@ -88,20 +116,13 @@ export default function VentasPage() {
     } finally {
       setLoading(false)
     }
-  }, [sizeLimit])
+  }, [page, sizePage, debouncedSearchTerm])
 
   useEffect(() => {
     loadSales()
   }, [loadSales])
 
-  const filteredSales = useMemo(() => sales.filter(sale => {
-    const cliente = sale.client_name || sale.full_name || sale.clientName || ""
-    const producto = sale.product_name || sale.name || sale.productName || ""
-    const query = debouncedSearchTerm.toLowerCase()
-    return cliente.toLowerCase().includes(query) ||
-      producto.toLowerCase().includes(query) ||
-      String(sale.id).includes(query)
-  }), [sales, debouncedSearchTerm])
+  useEffect(() => { setPage(0) }, [sizePage, debouncedSearchTerm])
 
   const totalRevenue = useMemo(() => sales.reduce((sum, s) => sum + (s.total_calculated ?? s.totalCalculated ?? s.totalPrice ?? 0), 0), [sales])
   const totalItems = useMemo(() => sales.reduce((sum, s) => sum + (s.quantity || 0), 0), [sales])
@@ -126,7 +147,7 @@ export default function VentasPage() {
         <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
           <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
             <div className="flex items-center gap-3">
-              <Select value={String(sizeLimit)} onValueChange={(val) => setSizeLimit(Number(val))}>
+              <Select value={String(sizePage)} onValueChange={(val) => setSizePage(Number(val))}>
                 <SelectTrigger className="w-[140px]">
                   <SelectValue placeholder="Mostrar..." />
                 </SelectTrigger>
@@ -141,7 +162,7 @@ export default function VentasPage() {
               <Button
                 variant="outline"
                 className="gap-2"
-                onClick={loadSales}
+                onClick={() => { loadSales() }}
                 disabled={loading}
               >
                 <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
@@ -199,7 +220,7 @@ export default function VentasPage() {
               <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <CardTitle className="flex items-center gap-2">
                   <ShoppingCart className="h-5 w-5 text-primary" />
-                  Historial de Ventas ({filteredSales.length})
+                  Historial de Ventas ({sales.length})
                 </CardTitle>
                 <div className="relative w-full sm:w-72">
                   <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
@@ -241,7 +262,7 @@ export default function VentasPage() {
                       ))}
                     </TableBody>
                   </Table>
-                ) : filteredSales.length === 0 ? (
+                ) : sales.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
                     <ShoppingCart className="h-10 w-10 mb-3 opacity-50" />
                     <p className="text-sm">
@@ -264,7 +285,7 @@ export default function VentasPage() {
                       </TableRow>
                     </TableHeader>
                     <TableBody>
-                      {filteredSales.map((sale, idx) => {
+                      {sales.map((sale, idx) => {
                         const cliente = sale.client_name || sale.full_name || sale.clientName || "—"
                         const producto = sale.product_name || sale.name || sale.productName || "—"
                         const total = sale.total_calculated ?? sale.totalCalculated ?? sale.totalPrice ?? 0
@@ -295,6 +316,39 @@ export default function VentasPage() {
                       })}
                     </TableBody>
                   </Table>
+                )}
+
+                {!loading && sales.length > 0 && !isSearching && (
+                  <div className="mt-4 flex flex-col items-center justify-between gap-3 border-t border-border pt-4 sm:flex-row">
+                    <p className="text-sm text-muted-foreground">
+                      Página {page + 1} de {totalPages}{" "}
+                      <span className="text-muted-foreground/60">
+                        ({totalElements} registros)
+                      </span>
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-1"
+                        disabled={page === 0 || loading}
+                        onClick={() => setPage((p) => Math.max(0, p - 1))}
+                      >
+                        <ChevronLeft className="h-4 w-4" />
+                        Anterior
+                      </Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="gap-1"
+                        disabled={page + 1 >= totalPages || loading}
+                        onClick={() => setPage((p) => p + 1)}
+                      >
+                        Siguiente
+                        <ChevronRight className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  </div>
                 )}
               </div>
             </CardContent>

@@ -4,36 +4,105 @@ const CLIENTS_SUMMARY_API = "api/client-show-summary";
 
 export interface ClientsSummaryView {
   id?: number | string;
+  userId?: number;
   fullName?: string;
   name?: string;
   clientName?: string;
   client_name?: string;
   email?: string;
+  totalQuantity?: number;
   totalPurchases?: number;
   total_purchases?: number;
   totalSpent?: number;
   total_spent?: number;
+  totalDiscount?: number;
+  totalSpentDiscount?: number;
+  latestSale?: string;
   lastPurchase?: string;
   last_purchase?: string;
   lastPurchaseDate?: string;
+  address?: string | null;
 }
 
-export async function fetchClientsSummary(adminId: number): Promise<ClientsSummaryView[]> {
-  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/getNames/${adminId}`);
+export interface ClientsSummaryPage {
+  content: ClientsSummaryView[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+}
+
+function normalizeClientsPage(data: any, fallbackSize: number): ClientsSummaryPage {
+  if (Array.isArray(data)) {
+    return {
+      content: data as ClientsSummaryView[],
+      totalElements: data.length,
+      totalPages: data.length === 0 ? 0 : 1,
+      number: 0,
+      size: data.length,
+      first: true,
+      last: true,
+      empty: data.length === 0,
+    };
+  }
+  return {
+    content: data.content ?? [],
+    totalElements: data.totalElements ?? 0,
+    totalPages: data.totalPages ?? 1,
+    number: data.number ?? 0,
+    size: data.size ?? fallbackSize,
+    first: data.first ?? true,
+    last: data.last ?? true,
+    empty: data.empty ?? (data.content?.length ?? 0) === 0,
+  };
+}
+
+// Rutas reales del backend (ClientsSummaryViewController, rol ADMIN, sin {userId}):
+//   GET api/client-show-summary/getNames?page=&size=   → lista completa
+//   GET api/client-show-summary/name?name=&page=
+//   GET api/client-show-summary/email?email=&page=
+
+/** GET /api/client-show-summary/getNames — trae TODOS los clientes del admin, paginando greedy. */
+export async function fetchClientsSummary(): Promise<ClientsSummaryView[]> {
+  const PAGE_SIZE = 50;
+  const all: ClientsSummaryView[] = [];
+  let page = 0;
+  for (;;) {
+    const params = new URLSearchParams({ page: String(page), size: String(PAGE_SIZE) });
+    const res = await fetchClient(`${CLIENTS_SUMMARY_API}/getNames?${params.toString()}`);
+    if (!res.ok) throw new Error("Error al obtener el resumen de clientes");
+    const data = await res.json();
+    const batch = Array.isArray(data) ? data : (data.content ?? []);
+    all.push(...batch);
+    const totalPages = Array.isArray(data) ? 1 : (data.totalPages ?? 1);
+    if (Array.isArray(data) || page + 1 >= totalPages || batch.length === 0) break;
+    page++;
+  }
+  return all;
+}
+
+/** GET /api/client-show-summary/getNames — una sola página. */
+export async function fetchClientsSummaryPage(page: number = 0, size: number = 10): Promise<ClientsSummaryPage> {
+  const params = new URLSearchParams({ page: String(page), size: String(size) });
+  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/getNames?${params.toString()}`);
   if (!res.ok) throw new Error("Error al obtener el resumen de clientes");
-  const data = await res.json();
-  return Array.isArray(data) ? data : (data.content || []);
+  return normalizeClientsPage(await res.json(), size);
 }
 
-export async function fetchClientsSummaryByName(adminId: number, name: string): Promise<ClientsSummaryView[]> {
-  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/name/${adminId}?name=${encodeURIComponent(name)}`);
+export async function fetchClientsSummaryByName(name: string, page: number = 0): Promise<ClientsSummaryView[]> {
+  const params = new URLSearchParams({ name, page: String(page) });
+  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/name?${params.toString()}`);
   if (!res.ok) throw new Error("Error al buscar cliente por nombre");
   const data = await res.json();
   return Array.isArray(data) ? data : (data.content || []);
 }
 
-export async function fetchClientsSummaryByEmail(adminId: number, email: string): Promise<ClientsSummaryView[]> {
-  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/email/${adminId}?email=${encodeURIComponent(email)}`);
+export async function fetchClientsSummaryByEmail(email: string, page: number = 0): Promise<ClientsSummaryView[]> {
+  const params = new URLSearchParams({ email, page: String(page) });
+  const res = await fetchClient(`${CLIENTS_SUMMARY_API}/email?${params.toString()}`);
   if (!res.ok) throw new Error("Error al buscar cliente por email");
   const data = await res.json();
   return Array.isArray(data) ? data : (data.content || []);
@@ -159,15 +228,82 @@ export interface ClientHistoryProjection {
   productCategory: string;
   unitPrice: number;
   quantity: number;
+  /** Total final pagado (ya con descuento). Relación: subtotal − discount = totalAmount. */
   totalAmount: number;
+  /** Subtotal SIN descuento (contrato V5). */
+  subtotal?: number;
+  // Contrato V4: descuento y cupón a nivel de línea (NULL si no hubo cupón).
+  discount?: number;
+  cuponCode?: string;
+  // Fallbacks por compatibilidad con versiones anteriores.
+  originalTotal?: number;
+  discountApplied?: number;
   userId: number;
 }
 
-export async function fetchClientHistory(): Promise<ClientHistoryProjection[]> {
-  const res = await fetchClient("api/client/user-payments");
+export interface ClientHistoryPage {
+  content: ClientHistoryProjection[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first: boolean;
+  last: boolean;
+  empty: boolean;
+}
+
+/** Orden de la paginación de user-payments (Spring Data: sort=occurredAt,asc|desc). */
+export type HistorySort = "ASC" | "DESC";
+
+export async function fetchClientHistoryPage(
+  page = 0,
+  size = 50,
+  sort: HistorySort = "DESC"
+): Promise<ClientHistoryPage> {
+  const params = new URLSearchParams({ page: String(page), size: String(size) });
+  params.set("sort", `occurredAt,${sort.toLowerCase()}`);
+  const res = await fetchClient(`api/client/user-payments?${params.toString()}`);
   if (!res.ok) throw new Error(`Error al cargar historial del cliente (${res.status})`);
   const data = await res.json();
-  return Array.isArray(data) ? data : [];
+  // Compatibilidad: respuesta plana (lista) de backends anteriores.
+  if (Array.isArray(data)) {
+    return {
+      content: data,
+      totalElements: data.length,
+      totalPages: data.length === 0 ? 0 : 1,
+      number: 0,
+      size: data.length,
+      first: true,
+      last: true,
+      empty: data.length === 0,
+    };
+  }
+  return {
+    content: data.content ?? [],
+    totalElements: data.totalElements ?? 0,
+    totalPages: data.totalPages ?? 1,
+    number: data.number ?? 0,
+    size: data.size ?? size,
+    first: data.first ?? true,
+    last: data.last ?? true,
+    empty: data.empty ?? (data.content?.length === 0),
+  };
+}
+
+/**
+ * Devuelve TODO el historial del cliente (recorre las páginas del endpoint paginado)
+ * para que la agrupación por venta y los KPIs sigan calculándose con todos los datos.
+ */
+export async function fetchClientHistory(sort: HistorySort = "DESC"): Promise<ClientHistoryProjection[]> {
+  const all: ClientHistoryProjection[] = [];
+  let page = 0;
+  for (;;) {
+    const result = await fetchClientHistoryPage(page, 50, sort);
+    all.push(...result.content);
+    if (result.last || result.content.length === 0) break;
+    page += 1;
+  }
+  return all;
 }
 
 export async function uploadClientProfilePhoto(file: File): Promise<ClientProfile> {

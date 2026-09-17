@@ -1,17 +1,5 @@
 "use client"
 
-// Agrega estos imports arriba
-import { Bell } from "lucide-react"
-import { useNotifications, type Notification } from "@/hooks/use-notifications"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
-
 import { useEffect, useState, useCallback } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
@@ -85,103 +73,12 @@ const navItems = [
   },
 ]
 
-function NotificationsDropdown({
-  notifications,
-  unreadCount,
-  markAllAsRead,
-  clearAll,
-  markAsRead,
-  mobile = false,
-}: {
-  notifications: Notification[]
-  unreadCount: number
-  markAllAsRead: () => void
-  clearAll: () => void
-  markAsRead: (id: string) => void
-  mobile?: boolean
-}) {
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        {mobile ? (
-          <button
-            type="button"
-            aria-label="Abrir notificaciones"
-            className="relative flex size-10 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground shadow-lg backdrop-blur-xl transition-colors hover:text-foreground"
-          >
-            <Bell className="size-5" />
-            {unreadCount > 0 && (
-              <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-destructive px-1 text-[10px] font-bold text-destructive-foreground">
-                {unreadCount > 9 ? "9+" : unreadCount}
-              </span>
-            )}
-          </button>
-        ) : (
-          <SidebarMenuButton tooltip="Notificaciones" className="relative">
-            <div className="relative">
-              <Bell className="size-4" />
-              {unreadCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-destructive text-[10px] font-bold text-destructive-foreground">
-                  {unreadCount > 9 ? "9+" : unreadCount}
-                </span>
-              )}
-            </div>
-            <span>Notificaciones</span>
-          </SidebarMenuButton>
-        )}
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side={mobile ? "bottom" : "right"} align="end" className="w-[min(20rem,calc(100vw-1.5rem))]">
-        <DropdownMenuLabel className="flex items-center justify-between">
-          <span>Notificaciones</span>
-          {notifications.length > 0 && (
-            <button onClick={clearAll} className="text-xs text-muted-foreground hover:text-foreground">
-              Limpiar todo
-            </button>
-          )}
-        </DropdownMenuLabel>
-        <DropdownMenuSeparator />
-        {notifications.length === 0 ? (
-          <div className="py-6 text-center text-sm text-muted-foreground">Sin notificaciones</div>
-        ) : (
-          notifications.map(n => (
-            <DropdownMenuItem
-              key={n.id}
-              onClick={() => markAsRead(n.id)}
-              className={`flex cursor-pointer flex-col items-start gap-1 px-3.5 py-3 transition-all duration-200 focus:bg-muted ${!n.leida ? "border-l-2 border-primary bg-primary/5" : "border-l-2 border-transparent"}`}
-            >
-              <div className="flex w-full items-center justify-between">
-                <span className={`text-xs font-semibold ${n.tipo === "VENTA_NUEVA" ? "text-primary" : n.tipo === "STOCK_BAJO" ? "text-yellow-500" : "text-blue-500"}`}>
-                  {n.tipo === "VENTA_NUEVA" ? "Venta nueva" : n.tipo === "STOCK_BAJO" ? "Stock bajo" : "Cliente nuevo"}
-                </span>
-                {!n.leida && <span className="h-2 w-2 animate-pulse rounded-full bg-destructive" />}
-              </div>
-              <span className="text-sm font-medium">{n.mensaje}</span>
-              <span className="text-xs text-muted-foreground">
-                {n.timestamp.toLocaleTimeString("es-MX", { hour: "2-digit", minute: "2-digit" })}
-              </span>
-            </DropdownMenuItem>
-          ))
-        )}
-        {notifications.length > 0 && unreadCount > 0 && (
-          <>
-            <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={markAllAsRead} className="cursor-pointer justify-center text-xs text-muted-foreground hover:text-foreground">
-              Marcar todas como leídas
-            </DropdownMenuItem>
-          </>
-        )}
-      </DropdownMenuContent>
-    </DropdownMenu>
-  )
-}
-
 export function AppSidebar() {
   const pathname = usePathname()
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
   const { setAccent } = useAccentColor()
   const [mounted, setMounted] = useState(false)
-  const { notifications, unreadCount, markAllAsRead, clearAll, markAsRead } = useNotifications()
 
   const handleLinkHover = useCallback((href: string) => {
     // 1. Next.js router prefetch
@@ -198,9 +95,9 @@ export function AppSidebar() {
     } else if (href === "/segunda-mano") {
       router.prefetch(href)
     } else if (href === "/ventas" && adminId) {
-      warmCache(CACHE_KEYS.VENTAS(50), () => fetchSalesItems(adminId, 50), CACHE_TTL.VENTAS)
+      warmCache(CACHE_KEYS.VENTAS(50), () => fetchSalesItems(50), CACHE_TTL.VENTAS)
     } else if (href === "/clientes" && adminId) {
-      warmCache(CACHE_KEYS.CLIENTES(adminId), () => fetchClientsSummary(adminId), CACHE_TTL.CLIENTES)
+      warmCache(CACHE_KEYS.CLIENTES(adminId), () => fetchClientsSummary(), CACHE_TTL.CLIENTES)
     }
   }, [router])
   // Leer datos del usuario desde localStorage
@@ -330,9 +227,6 @@ export function AppSidebar() {
             </SidebarMenuButton>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <NotificationsDropdown notifications={notifications} unreadCount={unreadCount} markAllAsRead={markAllAsRead} clearAll={clearAll} markAsRead={markAsRead} />
-          </SidebarMenuItem>
-          <SidebarMenuItem>
             <SidebarMenuButton tooltip="Cerrar sesión" onClick={handleLogout}>
               <LogOut className="size-4" />
               <span>Cerrar sesión</span>
@@ -372,9 +266,8 @@ export function AppSidebar() {
           onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
           className="flex size-10 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground shadow-lg backdrop-blur-xl transition-colors hover:text-foreground"
         >
-          {mounted && resolvedTheme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
+{mounted && resolvedTheme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
         </button>
-        <NotificationsDropdown notifications={notifications} unreadCount={unreadCount} markAllAsRead={markAllAsRead} clearAll={clearAll} markAsRead={markAsRead} mobile />
         <button
           type="button"
           aria-label="Cerrar sesión"

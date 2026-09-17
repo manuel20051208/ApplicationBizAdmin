@@ -1,15 +1,13 @@
 "use client"
 
 import { useMemo } from "react"
-import { BadgePercent, CalendarClock, Check, Package, ShoppingCart } from "lucide-react"
+import { BadgePercent, CalendarClock, Check, Package } from "lucide-react"
 import type { CouponAssignment } from "@/lib/services/couponService"
-import { isCouponExpired } from "@/lib/coupons"
 import { CouponCountdown } from "@/components/portal/coupon-countdown"
 
 interface ClientCouponListProps {
   coupons: CouponAssignment[]
   activeCode: string | null
-  cartProductIds?: Set<number>
   onApply: (code: string) => void
 }
 
@@ -31,13 +29,11 @@ function formatDate(value?: string) {
 export function ClientCouponList({
   coupons,
   activeCode,
-  cartProductIds,
   onApply,
 }: ClientCouponListProps) {
   const groups = useMemo(() => {
     const byCode = new Map<string, CouponGroup>()
     for (const assignment of coupons) {
-      if (isCouponExpired(assignment.cuponDateLimit)) continue
       const code = assignment.cuponCode.toUpperCase()
       const existing = byCode.get(code)
       if (existing) {
@@ -67,10 +63,6 @@ export function ClientCouponList({
       </p>
       {groups.map((coupon) => {
         const isActive = activeCode?.toUpperCase() === coupon.code.toUpperCase()
-        const applicable =
-          !cartProductIds ||
-          coupon.products.length === 0 ||
-          coupon.products.some((product) => cartProductIds.has(product.id))
         const expiresAt = formatDate(coupon.dateLimit)
         const productLabel =
           coupon.products.length === 0
@@ -83,15 +75,12 @@ export function ClientCouponList({
           <button
             key={coupon.code}
             type="button"
-            disabled={isActive || !applicable}
+            disabled={isActive}
             onClick={() => onApply(coupon.code)}
-            title={!applicable ? "Este cupón no aplica a los productos de tu carrito" : undefined}
             className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2 text-left transition-all ${
               isActive
                 ? "border-primary/40 bg-primary/10"
-                : applicable
-                  ? "border-border bg-card hover:border-primary/40 hover:bg-primary/5"
-                  : "cursor-not-allowed border-border bg-muted/40 opacity-60"
+                : "border-border bg-card hover:border-primary/40 hover:bg-primary/5"
             }`}
           >
             <span
@@ -124,23 +113,15 @@ export function ClientCouponList({
             </span>
             <span
               className={`inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold ${
-                isActive
-                  ? "text-primary"
-                  : applicable
-                    ? "text-muted-foreground"
-                    : "text-muted-foreground/70"
+                isActive ? "text-primary" : "text-muted-foreground"
               }`}
             >
               {isActive ? (
                 <>
                   <Check className="size-3.5" /> Aplicado
                 </>
-              ) : applicable ? (
-                "Usar"
               ) : (
-                <>
-                  <ShoppingCart className="size-3" /> No aplica
-                </>
+                "Usar"
               )}
             </span>
           </button>

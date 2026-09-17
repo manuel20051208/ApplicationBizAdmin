@@ -9,7 +9,6 @@ export interface CartItem {
 }
 
 const FAVORITES_SUFFIX = "favorites"
-const PRODUCTS_CACHE_SUFFIX = "products-cache"
 
 export interface LinkedCard {
   id?: number
@@ -53,47 +52,6 @@ export function savePortalFavorites(productIds: number[]): void {
   const key = scopedKey(FAVORITES_SUFFIX)
   if (!key) return
   localStorage.setItem(key, JSON.stringify(productIds))
-}
-
-export function getCachedProducts<T>(): T[] | null {
-  const key = scopedKey(PRODUCTS_CACHE_SUFFIX)
-  if (!key) return null
-  try {
-    const raw = localStorage.getItem(key)
-    const parsed = raw ? JSON.parse(raw) : null
-    return Array.isArray(parsed) ? parsed as T[] : null
-  } catch {
-    return null
-  }
-}
-
-export function saveCachedProducts<T>(products: T[]): void {
-  const key = scopedKey(PRODUCTS_CACHE_SUFFIX)
-  if (!key) return
-  try {
-    localStorage.setItem(key, JSON.stringify(products))
-  } catch {
-    // El catálogo es una optimización; no debe bloquear la tienda.
-  }
-}
-
-export function getPortalCart(): CartItem[] {
-  const key = scopedKey("cart")
-  if (!key) return []
-  try {
-    const raw = localStorage.getItem(key)
-    if (!raw) return []
-    const parsed = JSON.parse(raw)
-    return Array.isArray(parsed) ? parsed : []
-  } catch {
-    return []
-  }
-}
-
-export function savePortalCart(items: CartItem[]): void {
-  const key = scopedKey("cart")
-  if (!key) return
-  localStorage.setItem(key, JSON.stringify(items))
 }
 
 export function getLinkedCard(): LinkedCard | null {
@@ -160,26 +118,4 @@ export function formatExpiry(value: string): string {
   const digits = value.replace(/\D/g, "").slice(0, 4)
   if (digits.length <= 2) return digits
   return `${digits.slice(0, 2)}/${digits.slice(2)}`
-}
-
-// ── Cupón aplicado (scoped por usuario) ─────────────────────────
-export function getPortalCoupon(): string | null {
-  const key = scopedKey("coupon")
-  if (!key) return null
-  try {
-    return localStorage.getItem(key)
-  } catch {
-    return null
-  }
-}
-
-export function savePortalCoupon(code: string | null): void {
-  const key = scopedKey("coupon")
-  if (!key) return
-  try {
-    if (code) localStorage.setItem(key, code)
-    else localStorage.removeItem(key)
-  } catch {
-    // ignorar
-  }
 }

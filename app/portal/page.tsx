@@ -31,14 +31,8 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area"
 import { fetchProducts, fetchActiveProductsWithImages, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
 import { fetchStoreDescription, getProfilePhotoUrl, type StoreDescription } from "@/lib/services/adminService"
-import {
-  getPortalCart,
-  savePortalCart,
-  getPortalFavorites,
-  savePortalFavorites,
-  saveCachedProducts,
-  type CartItem,
-} from "@/lib/portal-store"
+import { getPortalFavorites, savePortalFavorites, type CartItem } from "@/lib/portal-store"
+import { useCart } from "@/lib/cart-store"
 import { StoreCheckoutBar } from "@/components/portal/store-checkout-bar"
 import { formatCurrency } from "@/lib/format"
 
@@ -98,7 +92,7 @@ function TiendaPageContent() {
   const [selectedPublicationType, setSelectedPublicationType] = useState<PublicationType>("all")
   const [sortBy, setSortBy] = useState("featured")
   const [onlyAvailable, setOnlyAvailable] = useState(false)
-  const [cart, setCart] = useState<CartItem[]>([])
+  const { cart, setCart } = useCart()
   const [favorites, setFavorites] = useState<number[]>([])
   const [products, setProducts] = useState<StoreProduct[]>([])
   const productsRef = useRef<StoreProduct[]>([])
@@ -192,7 +186,6 @@ function TiendaPageContent() {
         imageLoading: true,
       }))
       setProducts(storeProducts)
-      saveCachedProducts(storeProducts)
 
       // Solo si el JSON no incluyó imágenes (endpoint legacy), pedirlas una por
       // una con un límite de concurrencia para no saturar el backend.
@@ -270,21 +263,7 @@ function TiendaPageContent() {
   }, [])
 
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      if (document.visibilityState === "visible") {
-        void refreshProductsSilently()
-      }
-    }, 20_000)
-
-    return () => window.clearInterval(interval)
-  }, [refreshProductsSilently])
-
-  useEffect(() => {
     setFavorites(getPortalFavorites())
-  }, [])
-
-  useEffect(() => {
-    setCart(getPortalCart())
   }, [])
 
   // Mapas O(1) para evitar búsquedas lineales en cada tarjeta del grid
@@ -363,7 +342,6 @@ function TiendaPageContent() {
       } else {
         next = [...prev, { productId: id, quantity: 1 }]
       }
-      savePortalCart(next)
       return next
     })
   }
@@ -957,10 +935,7 @@ function TiendaPageContent() {
           cart={cart}
           products={products}
           getProductImages={getProductImages}
-          onCartChange={(next) => {
-            setCart(next)
-            savePortalCart(next)
-          }}
+          onCartChange={setCart}
           formatCurrency={formatCurrency}
           onPurchaseComplete={refreshProductsSilently}
         />

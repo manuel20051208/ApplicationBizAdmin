@@ -26,8 +26,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
-import type { CartItem, LinkedCard } from "@/lib/portal-store"
-import { computeOrderTotals, couponsFromAssignments, validateCoupon, type Coupon } from "@/lib/coupons"
+import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, type CartItem, type LinkedCard } from "@/lib/portal-store"
 import type { CouponAssignment } from "@/lib/services/couponService"
 import { ClientCouponList } from "@/components/portal/client-coupon-list"
 
@@ -39,12 +38,11 @@ interface CheckoutDialogProps {
   getProductImages: (productId: number) => ProductImage[]
   formatCurrency: (amount: number) => string
   linkedCard: LinkedCard | null
-  coupon: Coupon | null
-  onCouponChange: (coupon: Coupon | null) => void
+  couponCode: string | null
+  onCouponChange: (code: string | null) => void
   onLinkCard: () => void
   onPurchase: (card: LinkedCard) => Promise<void>
   clientCoupons: CouponAssignment[]
-  cartProductIds?: Set<number>
 }
 
 export function CheckoutDialog({
@@ -55,12 +53,11 @@ export function CheckoutDialog({
   getProductImages,
   formatCurrency,
   linkedCard,
-  coupon,
+  couponCode,
   onCouponChange,
   onLinkCard,
   onPurchase,
   clientCoupons,
-  cartProductIds,
 }: CheckoutDialogProps) {
   const [step, setStep] = useState<0 | 1>(0)
   const [couponInput, setCouponInput] = useState("")
@@ -75,11 +72,8 @@ export function CheckoutDialog({
     .filter(Boolean) as { item: CartItem; product: Product }[]
 
   const subtotal = lines.reduce((s, { item, product }) => s + product.price * item.quantity, 0)
-  const totals = computeOrderTotals(
-    subtotal,
-    coupon,
-    lines.map(({ item, product }) => ({ price: product.price, quantity: item.quantity, productId: product.id })),
-  )
+  const shipping = subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE
+  const total = subtotal + shipping
 
   const handleOpenChange = (next: boolean) => {
     onOpenChange(next)
@@ -90,14 +84,11 @@ export function CheckoutDialog({
   }
 
   const applyCoupon = (raw?: string) => {
-    const found = validateCoupon(raw ?? couponInput, couponsFromAssignments(clientCoupons, cartProductIds))
-    if (!found) {
-      toast.error("Cupón no válido o no aplica a tu carrito.")
-      return
-    }
-    onCouponChange(found)
+    const code = (raw ?? couponInput).trim().toUpperCase()
+    if (!code) return
+    onCouponChange(code)
     setCouponInput("")
-    toast.success(`Cupón ${found.code} aplicado: ${found.label}`)
+    toast.success(`Cupón ${code} seleccionado`)
   }
 
   const confirmPurchase = async () => {
@@ -146,7 +137,6 @@ export function CheckoutDialog({
                 {lines.map(({ item, product }) => {
                   const images = getProductImages(product.id)
                   const thumb = images[0]
-                  const itemDiscount = totals.itemDiscounts[product.id] ?? 0
                   return (
                     <li key={product.id} className="flex items-center gap-3">
                       <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
@@ -169,14 +159,9 @@ export function CheckoutDialog({
                         </p>
                       </div>
                       <div className="shrink-0 text-right">
-                        <p className={`text-sm font-bold ${itemDiscount > 0 ? "text-green-600 line-through decoration-muted-foreground/40" : "text-foreground"}`}>
+                        <p className="text-sm font-bold text-foreground">
                           {formatCurrency(product.price * item.quantity)}
                         </p>
-                        {itemDiscount > 0 && (
-                          <p className="text-xs font-bold text-green-600">
-                            {formatCurrency((product.price * item.quantity) - itemDiscount)}
-                          </p>
-                        )}
                       </div>
                     </li>
                   )
@@ -186,13 +171,13 @@ export function CheckoutDialog({
 
             {/* Cupón */}
             <div className="mt-4">
-              {coupon ? (
+              {couponCode ? (
                 <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-2.5">
                   <div className="flex items-center gap-2">
                     <BadgePercent className="size-4 shrink-0 text-primary" />
                     <div>
-                      <p className="text-xs font-bold text-foreground">{coupon.code}</p>
-                      <p className="text-[10px] text-muted-foreground">{coupon.label}</p>
+                      <p className="text-xs font-bold text-foreground">{couponCode}</p>
+                      <p className="text-[10px] text-muted-foreground">Se validará al comprar</p>
                     </div>
                   </div>
                   <button
@@ -220,8 +205,7 @@ export function CheckoutDialog({
                   </div>
                   <ClientCouponList
                     coupons={clientCoupons}
-                    activeCode={null}
-                    cartProductIds={cartProductIds}
+                    activeCode={couponCode}
                     onApply={(code) => applyCoupon(code)}
                   />
                 </>
@@ -234,26 +218,18 @@ export function CheckoutDialog({
             <div className="space-y-1.5 text-sm">
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Subtotal</span>
-                <span className="font-medium">{formatCurrency(totals.subtotal)}</span>
+                <span className="font-medium">{formatCurrency(subtotal)}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-muted-foreground">Envío</span>
-                <span className={totals.shipping === 0 ? "font-medium text-green-600" : "font-medium"}>
-                  {totals.shipping === 0 ? "Gratis" : formatCurrency(totals.shipping)}
+                <span className={shipping === 0 ? "font-medium text-green-600" : "font-medium"}>
+                  {shipping === 0 ? "Gratis" : formatCurrency(shipping)}
                 </span>
               </div>
-              {totals.discount > 0 && (
-                <div className="flex items-center justify-between">
-                  <span className="text-muted-foreground">Descuento</span>
-                  <span className="font-medium text-green-600">
-                    -{formatCurrency(totals.discount)}
-                  </span>
-                </div>
-              )}
               <Separator className="my-2" />
               <div className="flex items-center justify-between">
                 <span className="font-semibold">Total</span>
-                <span className="text-lg font-bold text-primary">{formatCurrency(totals.total)}</span>
+                <span className="text-lg font-bold text-primary">{formatCurrency(total)}</span>
               </div>
             </div>
 
@@ -292,7 +268,7 @@ export function CheckoutDialog({
 
             <div className="mt-4 flex items-center justify-between rounded-xl border border-primary/10 bg-primary/5 p-3">
               <span className="text-sm font-semibold">Total a pagar</span>
-              <span className="text-lg font-bold text-foreground">{formatCurrency(totals.total)}</span>
+              <span className="text-lg font-bold text-foreground">{formatCurrency(total)}</span>
             </div>
 
             <div className="mt-4 flex gap-2">

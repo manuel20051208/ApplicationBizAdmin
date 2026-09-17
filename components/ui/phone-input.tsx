@@ -89,7 +89,7 @@ export function PhoneInput({ value, onChange, placeholder = "300 123 4567", requ
 
       {/* Dropdown de países */}
       {isOpen && (
-        <div className="absolute left-0 top-full z-50 mt-1 w-64 overflow-hidden rounded-lg border border-border bg-popover shadow-xl animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200">
+        <div className="absolute left-0 top-full z-[200] mt-1 w-64 overflow-hidden rounded-lg border border-border bg-popover shadow-xl animate-in fade-in-0 zoom-in-95 slide-in-from-top-2 duration-200">
           {/* Buscador */}
           <div className="border-b border-border p-2">
             <input
