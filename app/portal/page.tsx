@@ -6,7 +6,8 @@ import { useRouter } from "next/navigation"
 import {
   ShoppingCart, Heart, SlidersHorizontal,
   Package, Truck, ImageIcon, Loader2,
-  Store, FileText, MapPin, Navigation, ChevronDown
+  Store, FileText, MapPin, Navigation, ChevronDown,
+  Minus, Plus
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -168,15 +169,14 @@ function TiendaPageContent() {
       const firstProductWithAdmin = data.find(p => p.userAdminId != null)
       const adminId = firstProductWithAdmin?.userAdminId
 
-      // Cargar información del vendedor/tienda
+      // Cargar información del vendedor/tienda sin bloquear el catálogo.
       if (adminId) {
-        try {
-          const info = await fetchStoreDescription(adminId)
-          setStoreInfo(info)
-        } catch (profileErr) {
-          console.error("Error al cargar perfil de la tienda:", profileErr)
-          setStoreInfo(null)
-        }
+        fetchStoreDescription(adminId)
+          .then((info) => setStoreInfo(info))
+          .catch((profileErr) => {
+            console.error("Error al cargar perfil de la tienda:", profileErr)
+            setStoreInfo(null)
+          })
       }
 
       // Inicializar productos con imágenes vacías
@@ -343,6 +343,27 @@ function TiendaPageContent() {
         next = [...prev, { productId: id, quantity: 1 }]
       }
       return next
+    })
+  }
+
+  const changeCartQuantity = (id: number, delta: number) => {
+    const product = productsById.get(id)
+    if (!product) return
+
+    setCart((prev) => {
+      const existing = prev.find((i) => i.productId === id)
+      if (!existing) {
+        if (delta <= 0 || product.stock <= 0) return prev
+        return [...prev, { productId: id, quantity: 1 }]
+      }
+
+      const nextQuantity = Math.min(product.stock, existing.quantity + delta)
+      if (nextQuantity <= 0) {
+        return prev.filter((i) => i.productId !== id)
+      }
+      return prev.map((i) =>
+        i.productId === id ? { ...i, quantity: nextQuantity } : i
+      )
     })
   }
 
@@ -755,26 +776,51 @@ function TiendaPageContent() {
                   <span className="text-[11px] font-medium text-primary">Envío disponible</span>
                 </div>
 
-                {/* Add to cart button */}
-                <Button
-                  className={`w-full gap-2 font-semibold text-sm ${!inStock
-                    ? "!bg-[#e5e7eb] !text-[#374151] hover:!bg-[#d1d5db] disabled:!opacity-100 [&_svg]:!text-[#374151]"
-                    : inCart
-                      ? "!bg-[#22c55e] !text-[#0b1b12] hover:!bg-[#16a34a] disabled:!opacity-100 [&_svg]:!text-[#0b1b12]"
+                {/* Add to cart + contador */}
+                <div className="flex items-stretch gap-2">
+                  <Button
+                    className={`flex-1 gap-2 font-semibold text-sm ${!inStock
+                      ? "!bg-[#e5e7eb] !text-[#374151] hover:!bg-[#d1d5db] disabled:!opacity-100 [&_svg]:!text-[#374151]"
                       : "bg-primary text-primary-foreground hover:bg-primary/90"
-                    }`}
-                  disabled={!inStock}
-                  onClick={(e) => {
-                    e.stopPropagation()
-                    addToCart(product.id)
-                  }}
-                >
-                  {!inStock ? "Agotado" : inCart ? (
-                    <><ShoppingCart className="size-4" /> En carrito ({cartQty})</>
-                  ) : (
-                    <><ShoppingCart className="size-4" /> Agregar al carrito</>
+                      }`}
+                    disabled={!inStock}
+                    onClick={(e) => {
+                      e.stopPropagation()
+                      addToCart(product.id)
+                    }}
+                  >
+                    <ShoppingCart className="size-4" />
+                    {!inStock ? "Agotado" : "Agregar al carrito"}
+                  </Button>
+
+                  {inStock && inCart && (
+                    <div
+                      className="flex shrink-0 items-center overflow-hidden rounded-lg border border-border bg-background"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        aria-label={`Quitar una unidad de ${product.name}`}
+                        className="flex h-full w-8 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                        onClick={() => changeCartQuantity(product.id, -1)}
+                      >
+                        <Minus className="size-3.5" />
+                      </button>
+                      <span className="min-w-6 text-center text-sm font-bold text-foreground">
+                        {cartQty}
+                      </span>
+                      <button
+                        type="button"
+                        aria-label={`Agregar una unidad de ${product.name}`}
+                        className="flex h-full w-8 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+                        disabled={cartQty >= product.stock}
+                        onClick={() => changeCartQuantity(product.id, 1)}
+                      >
+                        <Plus className="size-3.5" />
+                      </button>
+                    </div>
                   )}
-                </Button>
+                </div>
               </CardContent>
             </Card>
           )

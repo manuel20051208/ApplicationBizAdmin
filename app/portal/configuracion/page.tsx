@@ -4,7 +4,7 @@ import { useEffect, useState, useRef } from "react"
 import {
   User, Mail, Phone, MapPin, Lock, Eye, EyeOff,
   Save, Camera, Bell, CreditCard, Shield,
-  X, Trash2, Upload, Loader2
+  X, Trash2, Upload, Loader2, Star, Palette, Heart, MessageCircle, type LucideIcon
 } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,7 @@ import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { LinkCardDialog } from "@/components/portal/link-card-dialog"
+import { MyReviews } from "@/components/portal/my-reviews"
 import {
   getLinkedCardRaw,
   removeLinkedCard,
@@ -35,10 +36,12 @@ import {
   DialogClose,
 } from "@/components/ui/dialog"
 
+type ConfigTabId = "perfil" | "pagos" | "seguridad" | "notificaciones" | "resenas" | "favoritos" | "interacciones" | "color"
+
 export default function ConfiguracionClientePage() {
   const [showPassword, setShowPassword] = useState(false)
   const [isSaving, setIsSaving] = useState(false)
-  const [activeTab, setActiveTab] = useState<"perfil" | "pagos" | "seguridad" | "notificaciones">("perfil")
+  const [activeTab, setActiveTab] = useState<ConfigTabId>("perfil")
   const [linkCardOpen, setLinkCardOpen] = useState(false)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [isSavingAvatar, setIsSavingAvatar] = useState(false)
@@ -333,11 +336,15 @@ export default function ConfiguracionClientePage() {
     }
   }
 
-  const tabs = [
-    { id: "perfil" as const, label: "Mi Perfil", icon: User },
-    { id: "pagos" as const, label: "Pagos", icon: CreditCard },
-    { id: "seguridad" as const, label: "Seguridad", icon: Shield },
-    { id: "notificaciones" as const, label: "Notificaciones", icon: Bell },
+  const tabs: { id: ConfigTabId; label: string; icon: LucideIcon }[] = [
+    { id: "perfil", label: "Mi Perfil", icon: User },
+    { id: "pagos", label: "Pagos", icon: CreditCard },
+    { id: "seguridad", label: "Seguridad", icon: Shield },
+    { id: "notificaciones", label: "Notificaciones", icon: Bell },
+    { id: "resenas", label: "Reseñas", icon: Star },
+    { id: "color", label: "Color de interfaz", icon: Palette },
+    { id: "favoritos", label: "Favoritos", icon: Heart },
+    { id: "interacciones", label: "Interacciones", icon: MessageCircle },
   ]
 
   return (
@@ -349,20 +356,9 @@ export default function ConfiguracionClientePage() {
         </p>
       </div>
 
-      <Card className="mb-6 border-border bg-card/70">
-        <CardHeader className="pb-3">
-          <CardTitle className="flex items-center gap-2 text-base">
-            <span className="size-3 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />
-            Color de la interfaz
-          </CardTitle>
-          <CardDescription>Personaliza el color de acento para tu portal.</CardDescription>
-        </CardHeader>
-        <CardContent><AccentColorPicker onChange={handleAccentChange} /></CardContent>
-      </Card>
-
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
         {/* Sidebar tabs */}
-        <div className="flex flex-row gap-2 lg:flex-col">
+        <div className="flex flex-row flex-wrap gap-2 lg:flex-col">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id
             return (
@@ -808,6 +804,67 @@ export default function ConfiguracionClientePage() {
                 </Button>
               </div>
             </>
+          )}
+
+          {/* ============ RESEÑAS ============ */}
+          {activeTab === "resenas" && <MyReviews headingLevel={2} />}
+
+          {/* ============ COLOR DE INTERFAZ ============ */}
+          {activeTab === "color" && (
+            <Card className="border-border bg-card/70">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2 text-base">
+                  <span className="size-3 rounded-full bg-primary shadow-[0_0_12px_var(--primary)]" />
+                  Color de la interfaz
+                </CardTitle>
+                <CardDescription>Personaliza el color de acento para tu portal.</CardDescription>
+              </CardHeader>
+              <CardContent><AccentColorPicker onChange={handleAccentChange} /></CardContent>
+            </Card>
+          )}
+
+          {/* ============ FAVORITOS ============ */}
+          {activeTab === "favoritos" && (
+            <Card className="border border-border bg-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg text-foreground">
+                  <Heart className="size-5 text-primary" />
+                  Favoritos
+                </CardTitle>
+                <CardDescription>Guarda los productos que más te gustan para encontrarlos rápido.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-col items-center gap-3 py-6 text-center">
+                  <div className="flex size-14 items-center justify-center rounded-2xl bg-muted">
+                    <Heart className="size-7 text-muted-foreground" />
+                  </div>
+                  <p className="text-sm text-muted-foreground">Esta sección estará disponible pronto.</p>
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">Pronto</span>
+                </div>
+              </CardContent>
+            </Card>
+          )}
+
+          {/* ============ INTERACCIONES ============ */}
+          {activeTab === "interacciones" && (
+            <Card className="border border-border bg-card">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2 text-lg text-foreground">
+                  <MessageCircle className="size-5 text-primary" />
+                  Interacciones
+                </CardTitle>
+                <CardDescription>Revisa tu actividad y las interacciones con la tienda.</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="flex flex-col items-center gap-3 py-6 text-center">
+                  <div className="flex size-14 items-center justify-center rounded-2xl bg-muted">
+                    <MessageCircle className="size-7 text-muted-foreground" />
+                  </div>
+                  <p className="text-sm text-muted-foreground">Esta sección estará disponible pronto.</p>
+                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">Pronto</span>
+                </div>
+              </CardContent>
+            </Card>
           )}
         </div>
       </div>

@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
-  CalendarClock,
   CheckCircle2,
   Copy,
   Loader2,
-  Package,
+  MoreHorizontal,
   Pencil,
   Plus,
   Send,
@@ -26,7 +25,8 @@ import {
   BreadcrumbList,
   BreadcrumbPage,
 } from "@/components/ui/breadcrumb"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -39,6 +39,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog"
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu"
 import { CouponCountdown } from "@/components/portal/coupon-countdown"
 import { fetchAllProducts, type Product } from "@/lib/services/productService"
 import { fetchShProducts, type ShProduct } from "@/lib/services/shProductService"
@@ -75,13 +82,6 @@ function formatDate(value: string) {
 function isExpired(value: string) {
   const date = new Date(value)
   return !Number.isNaN(date.getTime()) && date.getTime() < Date.now()
-}
-
-function formatDateTime(value: string) {
-  const date = new Date(value)
-  return Number.isNaN(date.getTime())
-    ? "Selecciona una fecha y hora"
-    : date.toLocaleString("es-CO", { dateStyle: "medium", timeStyle: "short" })
 }
 
 export default function CuponesPage() {
@@ -511,14 +511,15 @@ export default function CuponesPage() {
         </header>
 
         <main className="flex-1 space-y-6 p-3 pb-24 sm:p-6 sm:pb-6">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.18em] text-primary">Promociones</p>
-            <h1 className="mt-1 text-3xl font-bold tracking-tight">Cupones</h1>
-            <p className="mt-1 text-muted-foreground">Crea descuentos para tus productos y controla su vigencia.</p>
-            <div className="mt-4 inline-flex rounded-xl border border-border bg-muted/40 p-1">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h1 className="text-3xl font-bold tracking-tight">Cupones</h1>
+              <p className="mt-1 text-sm text-muted-foreground">Descuentos para tus productos.</p>
+            </div>
+            <div className="inline-flex w-fit rounded-xl border border-border bg-muted/40 p-1">
               <Button type="button" size="sm" variant={couponType === "product" ? "default" : "ghost"} onClick={() => { setCouponType("product"); setSelectedProducts([]); setAllProducts(true); setProductLimit(""); setUsageLimit(""); setUsageLimitMode("global"); setClientLimits({}); setEditingCoupon(null) }}>
-                  Productos nuevos
-                </Button>
+                Productos nuevos
+              </Button>
               <Button type="button" size="sm" variant={couponType === "secondhand" ? "default" : "ghost"} onClick={() => { setCouponType("secondhand"); setSelectedProducts([]); setAllProducts(true); setProductLimit(""); setUsageLimit(""); setUsageLimitMode("global"); setClientLimits({}); setEditingCoupon(null) }}>
                 Segunda mano
               </Button>
@@ -527,14 +528,13 @@ export default function CuponesPage() {
 
           <div className="grid gap-6 xl:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">{(editingCoupon != null || editingShCoupon != null ? <><Pencil className="size-5 text-primary" /> Editar cupón</> : <><Plus className="size-5 text-primary" /> Crear cupón {couponType === "secondhand" ? "SH" : ""}</>)}</CardTitle>
-                <CardDescription>{editingCoupon != null || editingShCoupon != null ? "Modifica el cupón y guarda los cambios." : "Define el código, descuento y a cuántos productos aplica."}</CardDescription>
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center gap-2 text-lg">{(editingCoupon != null || editingShCoupon != null ? <><Pencil className="size-5 text-primary" /> Editar cupón</> : <><Plus className="size-5 text-primary" /> Nuevo cupón {couponType === "secondhand" ? "SH" : ""}</>)}</CardTitle>
               </CardHeader>
               <CardContent>
-                <form className="space-y-5" onSubmit={handleSubmit}>
+                <form className="space-y-4" onSubmit={handleSubmit}>
                   <div className="grid gap-2">
-                    <Label htmlFor="coupon-code">Código del cupón</Label>
+                    <Label htmlFor="coupon-code">Código</Label>
                     <Input id="coupon-code" value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder="VERDE20" maxLength={30} />
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -549,47 +549,33 @@ export default function CuponesPage() {
                     </div>
                   </div>
                   <div className="grid gap-2">
-                    <Label htmlFor="coupon-expires">Fecha de expiración</Label>
-                    <div className="rounded-xl border border-border bg-muted/20 p-3">
-                      <div className="flex items-center gap-3">
-                        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                          <CalendarClock className="size-5" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <p className="text-xs font-medium text-muted-foreground">El cupón estará disponible hasta</p>
-                          <p className="truncate text-sm font-semibold text-foreground">{formatDateTime(expiresAt)}</p>
-                        </div>
-                      </div>
-                      <Input
-                        id="coupon-expires"
-                        type="datetime-local"
-                        value={expiresAt}
-                        min={new Date().toISOString().slice(0, 16)}
-                        onChange={(event) => setExpiresAt(event.target.value)}
-                        className="mt-3 h-10 bg-background/70 [color-scheme:light] dark:[color-scheme:dark]"
-                      />
-                    </div>
+                    <Label htmlFor="coupon-expires">Vence</Label>
+                    <Input
+                      id="coupon-expires"
+                      type="datetime-local"
+                      value={expiresAt}
+                      min={new Date().toISOString().slice(0, 16)}
+                      onChange={(event) => setExpiresAt(event.target.value)}
+                      className="[color-scheme:light] dark:[color-scheme:dark]"
+                    />
                   </div>
 
                   <div className="space-y-3 rounded-xl border border-border bg-muted/20 p-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <Label>Productos aplicables</Label>
-                        <p className="text-xs text-muted-foreground">{allProducts ? `Todos los productos ${couponType === "secondhand" ? "SH" : "activos"}` : `${selectedProducts.length} seleccionados`}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <Label>Productos</Label>
+                        <span className="truncate text-xs text-muted-foreground">{allProducts ? `${availableProducts.length} en total` : `${selectedProducts.length} seleccionados`}</span>
                       </div>
                       <Button type="button" size="sm" variant={allProducts ? "default" : "outline"} onClick={() => { setAllProducts(true); setSelectedProducts([]) }}>Todos</Button>
                     </div>
-                    <div className="grid gap-2">
-                      <Label htmlFor="coupon-product-limit">Aplicar a cuántos productos</Label>
-                      <div className="flex items-center gap-2">
-                        <Input id="coupon-product-limit" type="number" min="0" value={productLimit} onChange={(event) => setProductLimit(event.target.value)} placeholder={allProducts ? String(availableProducts.length || 0) : String(selectedProducts.length || 0)} className="h-9 w-32" />
-                        <p className="text-xs text-muted-foreground">0 = todos los {allProducts ? availableProducts.length : selectedProducts.length} elegibles. Se aplicará a{" "}
-                          <span className="font-semibold text-foreground">{effectiveCount} de {baseProducts.length}</span>.</p>
-                      </div>
+                    <div className="flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                      <Label htmlFor="coupon-product-limit" className="text-xs font-normal text-muted-foreground">Aplicar a</Label>
+                      <Input id="coupon-product-limit" type="number" min="0" value={productLimit} onChange={(event) => setProductLimit(event.target.value)} placeholder={allProducts ? String(availableProducts.length || 0) : String(selectedProducts.length || 0)} className="h-8 w-16" />
+                      <span>de {baseProducts.length} productos</span>
                     </div>
-                    <div className="max-h-52 space-y-2 overflow-y-auto pr-1">
+                    <div className="max-h-52 space-y-1 overflow-y-auto pr-1">
                       {availableProducts.length === 0 ? <p className="text-sm text-muted-foreground">No hay productos disponibles.</p> : availableProducts.map((product) => (
-                        <label key={product.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-muted/50">
+                        <label key={product.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-muted/50">
                           <input
                             type="checkbox"
                             checked={allProducts || selectedProducts.includes(product.id)}
@@ -597,71 +583,65 @@ export default function CuponesPage() {
                             className="size-4 accent-[var(--primary)]"
                           />
                           <span className="min-w-0 flex-1 truncate text-sm">{product.name}</span>
-                          <span className="text-xs text-muted-foreground">{product.stock} disponibles</span>
+                          <span title="Unidades disponibles" className="text-xs text-muted-foreground">{product.stock}</span>
                         </label>
                       ))}
                     </div>
                   </div>
 
                   <div className="space-y-3 rounded-xl border border-border bg-muted/20 p-3">
-                    <div className="flex items-center justify-between gap-3">
-                      <div>
-                        <Label>Clientes que recibirán el cupón</Label>
-                        <p className="text-xs text-muted-foreground">{allClients ? "Todos los clientes registrados" : `${selectedClients.length} seleccionados`}</p>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex min-w-0 items-center gap-2">
+                        <Label>Clientes</Label>
+                        <span className="truncate text-xs text-muted-foreground">{allClients ? "Todos" : `${selectedClients.length} seleccionados`}</span>
                       </div>
                       <Button type="button" size="sm" variant={allClients ? "default" : "outline"} onClick={() => { setAllClients(true); setSelectedClients([]) }}>Todos</Button>
                     </div>
                     <div className="grid gap-2">
-                      <Label>Límite de usos por cliente</Label>
-                      <div className="inline-flex rounded-lg border border-border bg-muted/20 p-1">
-                        <button
-                          type="button"
-                          onClick={() => { setUsageLimitMode("global"); setClientLimits({}) }}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${usageLimitMode === "global" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-                        >
-                          Mismo límite para todos
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setUsageLimitMode("custom")}
-                          className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${usageLimitMode === "custom" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
-                        >
-                          Límite por cliente
-                        </button>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <Label className="text-xs font-normal text-muted-foreground">Usos por cliente</Label>
+                        <div className="inline-flex rounded-lg border border-border bg-muted/20 p-0.5">
+                          <button
+                            type="button"
+                            onClick={() => { setUsageLimitMode("global"); setClientLimits({}) }}
+                            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${usageLimitMode === "global" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                          >
+                            Mismo límite
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setUsageLimitMode("custom")}
+                            className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${usageLimitMode === "custom" ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                          >
+                            Por cliente
+                          </button>
+                        </div>
                       </div>
                       <div className="flex items-center gap-2">
-                        {usageLimitMode === "custom" && <Label htmlFor="coupon-usage-limit" className="whitespace-nowrap text-xs text-muted-foreground">Límite general</Label>}
-                        <Input id="coupon-usage-limit" type="number" min="1" value={usageLimit} onChange={(event) => setUsageLimit(event.target.value)} placeholder="3"
-                        style={{ fieldSizing: "content" }} className="h-9 w-32" />
+                        <Input id="coupon-usage-limit" type="number" min="1" value={usageLimit} onChange={(event) => setUsageLimit(event.target.value)} placeholder="3" className="h-8 w-20" />
+                        <span className="text-xs text-muted-foreground">{usageLimitMode === "custom" ? "límite general" : "usos permitidos"}</span>
                       </div>
-                      <p className="text-xs text-muted-foreground">
-                        {usageLimitMode === "global"
-                          ? "Cuántas veces puede usar el cupón cada cliente. Obligatorio."
-                          : "Define un límite para todos y, si quieres, uno distinto por cliente."}
-                      </p>
                     </div>
-                    <div className="max-h-44 space-y-2 overflow-y-auto pr-1">
+                    <div className="max-h-44 space-y-1 overflow-y-auto pr-1">
                       {clients.length === 0 ? <p className="text-sm text-muted-foreground">No hay clientes disponibles.</p> : clients.map((client) => {
                         const id = Number(client.id)
                         const checked = allClients || selectedClients.includes(id)
-                        return <label key={id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-2 hover:bg-muted/50">
+                        return <label key={id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 hover:bg-muted/50">
                           <input type="checkbox" checked={checked} onChange={() => toggleClient(id)} className="size-4 accent-[var(--primary)]" />
                           <span className="min-w-0 flex-1 truncate text-sm">{client.fullName || client.clientName || client.name || "Cliente"}</span>
                           {usageLimitMode === "custom" && (
-                            <span className="flex shrink-0 items-center gap-1.5">
-                              <span className="text-xs text-muted-foreground">Límite</span>
-                              <input
-                                type="number"
-                                min="1"
-                                value={clientLimits[String(id)] ?? ""}
-                                onChange={(event) => setClientLimit(id, event.target.value)}
-                                placeholder={usageLimit || "Mismo"}
-                                disabled={!checked}
-                                className="h-8 w-20 rounded-md border border-border bg-background px-2 text-xs [color-scheme:light] dark:[color-scheme:dark]"
-                              />
-                            </span>
+                            <input
+                              type="number"
+                              min="1"
+                              aria-label={`Límite para ${client.fullName || client.clientName || client.name || "cliente"}`}
+                              value={clientLimits[String(id)] ?? ""}
+                              onChange={(event) => setClientLimit(id, event.target.value)}
+                              placeholder={usageLimit || "Mismo"}
+                              disabled={!checked}
+                              className="h-8 w-20 shrink-0 rounded-md border border-border bg-background px-2 text-xs [color-scheme:light] dark:[color-scheme:dark]"
+                            />
                           )}
-                          <span className="max-w-[10rem] truncate text-xs text-muted-foreground">{client.email || ""}</span>
+                          <span className="max-w-[9rem] truncate text-xs text-muted-foreground">{client.email || ""}</span>
                         </label>
                       })}
                     </div>
@@ -677,9 +657,11 @@ export default function CuponesPage() {
             </Card>
 
             <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><TicketIcon /> Mis cupones {couponType === "secondhand" ? "SH" : ""}</CardTitle>
-                <CardDescription>Cupones de {couponType === "secondhand" ? "productos de segunda mano" : "productos"} creados por tu negocio.</CardDescription>
+              <CardHeader className="pb-4">
+                <CardTitle className="flex items-center gap-2 text-lg">
+                  <TicketIcon /> Mis cupones {couponType === "secondhand" ? "SH" : ""}
+                  {!loading && visibleCoupons.length > 0 && <Badge variant="secondary" className="font-normal">{visibleCoupons.length}</Badge>}
+                </CardTitle>
               </CardHeader>
               <CardContent>
                 {loading ? <div className="flex items-center justify-center py-14 text-muted-foreground"><Loader2 className="mr-2 size-5 animate-spin" /> Cargando...</div> : visibleCoupons.length === 0 ? (
@@ -691,11 +673,51 @@ export default function CuponesPage() {
                   const couponCode = isSh ? coupon.shCuponCode : coupon.cuponCode
                   const productIds = isSh ? coupon.shProductIds : coupon.productIds
                   return <div key={coupon.id} className="flex flex-col gap-3 rounded-xl border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap items-center gap-2"><span className="font-mono text-lg font-bold tracking-wide">{couponCode}</span><span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-medium ${active ? "bg-primary/10 text-primary" : "bg-muted text-muted-foreground"}`}>{active ? <CheckCircle2 className="size-3" /> : <XCircle className="size-3" />}{active ? "Activo" : "Expirado"}</span></div>
-                      <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-muted-foreground"><span className="font-semibold text-foreground">{coupon.discount}% OFF</span><span><CalendarClock className="mr-1 inline size-3.5" /> hasta {formatDate(coupon.cuponDateLimit)}</span><span><Package className="mr-1 inline size-3.5" /> {productIds?.length || 0} productos</span><span>{coupon.quantity ?? "Ilimitados"} usos restantes</span><CouponCountdown dateLimit={coupon.cuponDateLimit} /></div>
+                    <div className="min-w-0 space-y-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="font-mono text-lg font-bold tracking-wide">{couponCode}</span>
+                        <Badge variant="secondary" className="font-semibold text-primary">{coupon.discount}%</Badge>
+                        <span className={`inline-flex items-center gap-1 text-xs font-medium ${active ? "text-primary" : "text-muted-foreground"}`}>
+                          {active ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
+                          {active ? "Activo" : "Expirado"}
+                        </span>
+                      </div>
+                      <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
+                        <span>Vence {formatDate(coupon.cuponDateLimit)}</span>
+                        <span aria-hidden>·</span>
+                        <span>{productIds?.length || 0} productos</span>
+                        <span aria-hidden>·</span>
+                        <span>{coupon.quantity ?? "Ilimitados"} usos</span>
+                        <CouponCountdown dateLimit={coupon.cuponDateLimit} />
+                      </div>
                     </div>
-                    <div className="flex shrink-0 gap-2">{!isSh ? <Button type="button" variant="outline" size="icon" title="Editar cupón" onClick={() => handleStartEdit(coupon as ProductCoupon)}><Pencil className="size-4" /></Button> : <Button type="button" variant="outline" size="icon" title="Editar cupón SH" onClick={() => handleStartEditSh(coupon as ShProductCoupon)}><Pencil className="size-4" /></Button>}<Button type="button" variant="outline" size="icon" title="Ver clientes asignados" onClick={() => void handleOpenAssignments(coupon, isSh)}><Users className="size-4" /></Button><Button type="button" variant="outline" size="icon" title="Enviar a un cliente" onClick={() => { setSendClientId(""); setSendUsageLimit(""); setCouponToSend({ coupon, isSh }) }}><Send className="size-4" /></Button><Button type="button" variant="outline" size="icon" title="Copiar código" onClick={() => { void navigator.clipboard?.writeText(couponCode); toast.success("Código copiado") }}><Copy className="size-4" /></Button><Button type="button" variant="outline" size="icon" title="Eliminar cupón" onClick={() => { if (isSh) void handleDeleteSh(coupon as ShProductCoupon); else void handleDelete(coupon as ProductCoupon) }}><Trash2 className="size-4 text-destructive" /></Button></div>
+                    <div className="flex shrink-0 items-center gap-2">
+                      <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => { setSendClientId(""); setSendUsageLimit(""); setCouponToSend({ coupon, isSh }) }}>
+                        <Send className="size-4" /> Enviar
+                      </Button>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button type="button" variant="outline" size="icon" title="Más acciones" aria-label="Más acciones">
+                            <MoreHorizontal className="size-4" />
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-48">
+                          <DropdownMenuItem onClick={() => { if (isSh) handleStartEditSh(coupon as ShProductCoupon); else handleStartEdit(coupon as ProductCoupon) }}>
+                            <Pencil /> Editar
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => void handleOpenAssignments(coupon, isSh)}>
+                            <Users /> Clientes
+                          </DropdownMenuItem>
+                          <DropdownMenuItem onClick={() => { void navigator.clipboard?.writeText(couponCode); toast.success("Código copiado") }}>
+                            <Copy /> Copiar código
+                          </DropdownMenuItem>
+                          <DropdownMenuSeparator />
+                          <DropdownMenuItem variant="destructive" onClick={() => { if (isSh) void handleDeleteSh(coupon as ShProductCoupon); else void handleDelete(coupon as ProductCoupon) }}>
+                            <Trash2 /> Eliminar
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    </div>
                   </div>
                 })}</div>}
               </CardContent>
@@ -707,12 +729,12 @@ export default function CuponesPage() {
       <Dialog open={!!couponToSend} onOpenChange={(open) => { if (!open) { setCouponToSend(null); setSendClientId(""); setSendUsageLimit("") } }}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="flex items-center gap-2"><Send className="size-5" /> Enviar cupón a un cliente</DialogTitle>
+            <DialogTitle className="flex items-center gap-2"><Send className="size-5" /> Enviar cupón</DialogTitle>
             <DialogDescription>
-              Envía <span className="font-mono font-semibold text-foreground">{couponToSend ? (couponToSend.isSh ? (couponToSend.coupon as ShProductCoupon).shCuponCode : (couponToSend.coupon as ProductCoupon).cuponCode) : ""}</span> a un cliente individual. Si ya existe, no se duplica.
+              Envía <span className="font-mono font-semibold text-foreground">{couponToSend ? (couponToSend.isSh ? (couponToSend.coupon as ShProductCoupon).shCuponCode : (couponToSend.coupon as ProductCoupon).cuponCode) : ""}</span> a un cliente. Si ya lo tiene, no se duplica.
             </DialogDescription>
           </DialogHeader>
-          <Label>Cliente destinatario</Label>
+          <Label>Cliente</Label>
           <div className="max-h-72 space-y-2 overflow-y-auto pr-1">
             {clients.length === 0 ? <p className="text-sm text-muted-foreground">No hay clientes disponibles.</p> : clients.map((client) => {
               const id = Number(client.id)
@@ -733,10 +755,10 @@ export default function CuponesPage() {
           </div>
           <div className="grid gap-2">
             <div className="flex items-center gap-2">
-              <Label htmlFor="send-coupon-usage-limit">Límite de usos para este cliente</Label>
+              <Label htmlFor="send-coupon-usage-limit">Límite de usos</Label>
               <Input id="send-coupon-usage-limit" type="number" min="1" value={sendUsageLimit} onChange={(event) => setSendUsageLimit(event.target.value)} placeholder="3" className="h-9 w-28" />
+              <span className="text-xs text-muted-foreground">obligatorio</span>
             </div>
-            <p className="text-xs text-muted-foreground">Cuántas veces puede usar este cupón el cliente. Obligatorio.</p>
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => { setCouponToSend(null); setSendClientId(""); setSendUsageLimit("") }}>Cancelar</Button>
@@ -753,13 +775,13 @@ export default function CuponesPage() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Users className="size-5" /> Clientes con el cupón {assignmentsCoupon ? <span className="font-mono font-semibold text-foreground">{assignmentsCoupon.couponCode}</span> : ""}</DialogTitle>
             <DialogDescription>
-              Clientes que ya tienen asignado este cupón y cuántos usos llevan.
+              Usos por cliente.
             </DialogDescription>
           </DialogHeader>
           {assignmentsCoupon && !loadingAssignments && assignmentsCoupon.rows.length > 0 && (
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => { setBulkLimitOpen((open) => !open); setBulkUsageLimit("") }}>
-                <Pencil className="size-3.5" /> {bulkLimitOpen ? "Ocultar" : "Cambiar límite a todos"}
+                <Pencil className="size-3.5" /> {bulkLimitOpen ? "Ocultar" : "Límite para todos"}
               </Button>
               {bulkLimitOpen && (
                 <>
@@ -786,7 +808,7 @@ export default function CuponesPage() {
             <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center">
               <Users className="mx-auto mb-3 size-8 text-muted-foreground" />
               <p className="font-medium">Aún no hay clientes asignados</p>
-              <p className="mt-1 text-sm text-muted-foreground">Usa el botón de enviar o crea el cupón con clientes seleccionados.</p>
+              <p className="mt-1 text-sm text-muted-foreground">Envía el cupón o créalo con clientes.</p>
             </div>
           ) : assignmentsCoupon ? (
             <div className="max-h-80 space-y-2 overflow-y-auto pr-1">
@@ -842,17 +864,8 @@ export default function CuponesPage() {
                                 </div>
                               ) : (
                                 <p className={`text-xs ${outOfLimit ? "text-destructive" : "text-muted-foreground"}`}>
-                                  {remainingUsage == null
-                                    ? used > 0
-                                      ? `${used} usados · Ilimitado`
-                                      : "Cupón ilimitado"
-                                    : outOfLimit
-                                      ? limit != null
-                                        ? `${used}/${limit} usados · Límite alcanzado`
-                                        : `${used} usados · Agotado`
-                                      : limit != null
-                                        ? `${used}/${limit} usados · Quedan ${remainingUsage}`
-                                        : `${used} usados · Quedan ${remainingUsage}`}
+                                  {used}/{limit ?? "∞"} usos
+                                  {outOfLimit ? " · agotado" : remainingUsage != null ? ` · quedan ${remainingUsage}` : ""}
                                 </p>
                               )}
                             </div>

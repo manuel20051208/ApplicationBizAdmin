@@ -7,6 +7,7 @@ import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
+import { accentIdFromColorType, useAccentColor } from "@/components/accent-color-provider"
 import { fetchClientProfile, fetchClientProfilePhotoBlobUrl } from "@/lib/services/clientService"
 import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
@@ -16,6 +17,7 @@ export function PortalHeader() {
   const pathname = usePathname()
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
+  const { setAccent } = useAccentColor()
   const [mounted, setMounted] = useState(false)
   const [clientName, setClientName] = useState("Cliente")
   const [avatarUrl, setAvatarUrl] = useState("")
@@ -45,6 +47,12 @@ export function PortalHeader() {
           address: profile.address ?? undefined,
           photo: profile.photo ?? undefined,
         })
+      }
+
+      // El color de acento es el que devuelve la API en el perfil del cliente.
+      if (profile.colorTypes) {
+        setAccent(accentIdFromColorType(profile.colorTypes))
+        updateStoredUser({ colorTypes: profile.colorTypes })
       }
 
       if (profile.photo) {
