@@ -1,105 +1,133 @@
 <div align="center">
 
-# 🛍️ BizAdmin · Frontend
+<h1>BizAdmin &middot; Frontend</h1>
 
-**Panel para vendedores y tienda para clientes de BizShop**<br>
-Marketplace colombiano multivendedor — un carrito, muchos vendedores.
+<p>
+  <b>Panel para vendedores y tienda para clientes de BizShop</b><br>
+  Marketplace colombiano multivendedor: un carrito, muchos vendedores.
+</p>
 
-[![Next.js](https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org)
-[![React](https://img.shields.io/badge/React-19.2-149ECA?style=for-the-badge&logo=react&logoColor=white)](https://react.dev)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
-[![pnpm](https://img.shields.io/badge/pnpm-only-F69220?style=for-the-badge&logo=pnpm&logoColor=white)](https://pnpm.io)
+<p>
+  <a href="https://nextjs.org"><img alt="Next.js 16.2" src="https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"></a>
+  <a href="https://react.dev"><img alt="React 19.2" src="https://img.shields.io/badge/React-19.2-149ECA?style=for-the-badge&logo=react&logoColor=white"></a>
+  <a href="https://www.typescriptlang.org"><img alt="TypeScript 5.7" src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white"></a>
+  <a href="https://tailwindcss.com"><img alt="Tailwind 4" src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"></a>
+  <a href="https://pnpm.io"><img alt="pnpm" src="https://img.shields.io/badge/pnpm-only-F69220?style=for-the-badge&logo=pnpm&logoColor=white"></a>
+</p>
 
-[![Vercel](https://img.shields.io/badge/Deploy-Vercel-000000?style=flat-square&logo=vercel)](https://application-biz-admin.vercel.app)
-[![API](https://img.shields.io/badge/API-bizadmin.duckdns.org-6DB33F?style=flat-square&logo=springboot&logoColor=white)](https://bizadmin.duckdns.org)
-![Moneda](https://img.shields.io/badge/Moneda-COP%20🇨🇴-FCD116?style=flat-square)
-
-[🚀 Empezar](#-puesta-en-marcha) ·
-[🏗️ Arquitectura](#️-arquitectura) ·
-[🎟️ Cupones](#️-cupones) ·
-[🔐 Perfil y contraseña](#-perfil-y-contraseña) ·
-[✅ Verificación](#-verificación)
+<p>
+  <a href="#puesta-en-marcha">Empezar</a> &nbsp;|&nbsp;
+  <a href="#arquitectura">Arquitectura</a> &nbsp;|&nbsp;
+  <a href="#cupones">Cupones</a> &nbsp;|&nbsp;
+  <a href="#perfil-y-contrasena">Perfil y contraseña</a> &nbsp;|&nbsp;
+  <a href="#verificacion">Verificación</a> &nbsp;|&nbsp;
+  <a href="#despliegue">Despliegue</a>
+</p>
 
 </div>
 
----
+<hr>
 
-## ✨ Qué hay adentro
+<h2>Qué hay adentro</h2>
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🧑‍💼 Panel del vendedor
-- 📊 Dashboard con ventas y rankings
-- 📦 Inventario con vista previa de la tienda
-- 🧾 Ventas y resumen de clientes
-- 🎟️ Cupones públicos o exclusivos
-- ♻️ Productos de segunda mano
-- ⚙️ Perfil, foto y color de interfaz
-
-</td>
-<td width="50%" valign="top">
-
-### 🛒 Tienda del cliente
-- 🏬 Catálogo de varios vendedores
-- 🛍️ Carrito y checkout con cupón
-- ⭐ Reseñas de productos
-- 📜 Mis compras con paginación
-- 💳 Tarjetas vinculadas
-- 🔑 Cambio de contraseña
-
-</td>
-</tr>
+<table width="100%">
+  <tr>
+    <th width="50%" align="left">Panel del vendedor</th>
+    <th width="50%" align="left">Tienda del cliente</th>
+  </tr>
+  <tr>
+    <td valign="top">
+      <ul>
+        <li>Dashboard con ventas y rankings</li>
+        <li>Inventario con vista previa de la tienda</li>
+        <li>Ventas y resumen de clientes</li>
+        <li>Cupones públicos o exclusivos</li>
+        <li>Productos de segunda mano</li>
+        <li>Perfil, foto y color de interfaz</li>
+      </ul>
+    </td>
+    <td valign="top">
+      <ul>
+        <li>Catálogo de varios vendedores</li>
+        <li>Carrito y checkout con cupón</li>
+        <li>Reseñas de productos</li>
+        <li>Mis compras con paginación</li>
+        <li>Tarjetas vinculadas</li>
+        <li>Cambio de contraseña</li>
+      </ul>
+    </td>
+  </tr>
 </table>
 
----
+<h2 id="puesta-en-marcha">Puesta en marcha</h2>
 
-## 🚀 Puesta en marcha
-
-```bash
-pnpm install               # 👈 solo pnpm (hay pnpm-lock.yaml)
+<pre><code>pnpm install               # solo pnpm (hay pnpm-lock.yaml)
 cp .env.example .env.local
-pnpm dev                   # 🌐 http://localhost:3000
-```
+pnpm dev                   # http://localhost:3000</code></pre>
 
-> [!IMPORTANT]
-> En la VM la API escucha en el puerto **8081** detrás de nginx. **Nunca uses `:8080`**: ese puerto es de otro servicio.
+<table width="100%">
+  <tr>
+    <td>
+      <b>Importante:</b> en la VM la API escucha en el puerto <code>8081</code> detrás de nginx.
+      <b>Nunca uses <code>:8080</code></b>, ese puerto es de otro servicio.
+    </td>
+  </tr>
+</table>
 
-### 🔧 Variables de entorno
+<h3>Variables de entorno</h3>
 
-| Variable | Dónde se usa | Valor |
-| :-- | :-- | :-- |
-| `BACKEND_API_URL` | `next.config.mjs` (rewrites, solo servidor) | `https://bizadmin.duckdns.org` · backend local: `http://localhost:8081` |
-| `NEXT_PUBLIC_API_URL` | `lib/config.ts` | 🚫 **No definir.** Fallback heredado que se expone en el bundle |
-| `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | `lib/services/cloudinaryService.ts` | Opcional |
-| `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | `lib/services/cloudinaryService.ts` | Opcional |
+<table width="100%">
+  <tr>
+    <th align="left">Variable</th>
+    <th align="left">Dónde se usa</th>
+    <th align="left">Valor</th>
+  </tr>
+  <tr>
+    <td><code>BACKEND_API_URL</code></td>
+    <td><code>next.config.mjs</code> (rewrites, solo servidor)</td>
+    <td><code>https://bizadmin.duckdns.org</code><br>backend local: <code>http://localhost:8081</code></td>
+  </tr>
+  <tr>
+    <td><code>NEXT_PUBLIC_API_URL</code></td>
+    <td><code>lib/config.ts</code></td>
+    <td><b>No definir.</b> Fallback heredado que se expone en el bundle.</td>
+  </tr>
+  <tr>
+    <td><code>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code></td>
+    <td><code>lib/services/cloudinaryService.ts</code></td>
+    <td>Opcional</td>
+  </tr>
+  <tr>
+    <td><code>NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET</code></td>
+    <td><code>lib/services/cloudinaryService.ts</code></td>
+    <td>Opcional</td>
+  </tr>
+</table>
 
-Sin ninguna URL definida: `https://bizadmin.duckdns.org` en producción y `http://localhost:8081` en desarrollo.
+<p>Sin ninguna URL definida: <code>https://bizadmin.duckdns.org</code> en producción y <code>http://localhost:8081</code> en desarrollo.</p>
 
----
+<h2 id="arquitectura">Arquitectura</h2>
 
-## 🏗️ Arquitectura
-
-Todo se renderiza en el cliente. El navegador llama a `/api/...` en el **mismo origen** y Next.js reenvía al backend: sin CORS y sin la URL del backend en el bundle.
+<p>
+  Todo se renderiza en el cliente. El navegador llama a <code>/api/...</code> en el <b>mismo origen</b>
+  y Next.js reenvía al backend: sin CORS y sin la URL del backend en el bundle.
+</p>
 
 ```mermaid
 flowchart LR
-    U([👤 Navegador]) -->|/api/...| N[▲ Next.js<br/>rewrites]
-    N -->|HTTPS| X[🛡️ nginx<br/>bizadmin.duckdns.org]
-    X -->|:8081| A[(🍃 API Spring Boot)]
+    U([Navegador]) -->|/api/...| N[Next.js<br/>rewrites]
+    N -->|HTTPS| X[nginx<br/>bizadmin.duckdns.org]
+    X -->|:8081| A[(API Spring Boot)]
 ```
 
 <details>
-<summary><b>📁 Estructura de carpetas</b></summary>
+<summary><b>Estructura de carpetas</b></summary>
 
-```
-app/
+<pre><code>app/
   page.tsx, ventas/, inventario/, clientes/,
-  cupones/, segunda-mano/, configuracion/   → 🧑‍💼 admin (vendedor)
-  portal/                                   → 🛒 tienda: catálogo, producto/[id], compras, configuración
-  login/, auth/google/callback/             → 🔑 correo/contraseña y Google OAuth
+  cupones/, segunda-mano/, configuracion/   → admin (vendedor)
+  portal/                                   → tienda: catálogo, producto/[id], compras, configuración
+  login/, auth/google/callback/             → correo/contraseña y Google OAuth
 components/
   ui/          → primitivas Radix/shadcn
   dashboard/   → layout y piezas del admin
@@ -110,80 +138,135 @@ lib/
   auth/session.ts    → sesión en cookies + localStorage (expira por inactividad)
   services/*.ts      → un archivo por recurso del backend
   cart-store.tsx     → carrito en memoria
-proxy.ts             → protege rutas según el rol (admin / cliente)
-```
+proxy.ts             → protege rutas según el rol (admin / cliente)</code></pre>
 
 </details>
 
-### 📏 Reglas del código
+<h3>Reglas del código</h3>
 
-| | Regla |
-| :-: | :-- |
-| 🧠 | **El backend es la fuente de verdad.** El front no calcula descuentos ni valida cupones. |
-| 🔕 | **Sin polling.** Se consulta la API al cargar la página y justo después de una acción. |
-| 🧹 | **No se cachean** carrito, compras, cupón aplicado ni catálogo en el navegador. |
-| 💬 | **Errores del backend** (`{ timestamp, status, error, message, path }`): se muestra `message` tal cual. |
+<table width="100%">
+  <tr>
+    <th align="left" width="30%">Regla</th>
+    <th align="left">Qué significa</th>
+  </tr>
+  <tr>
+    <td><b>El backend es la fuente de verdad</b></td>
+    <td>El front no calcula descuentos ni valida cupones.</td>
+  </tr>
+  <tr>
+    <td><b>Sin polling</b></td>
+    <td>Se consulta la API al cargar la página y justo después de una acción.</td>
+  </tr>
+  <tr>
+    <td><b>Sin caché en el navegador</b></td>
+    <td>No se guardan carrito, compras, cupón aplicado ni catálogo.</td>
+  </tr>
+  <tr>
+    <td><b>Errores del backend</b></td>
+    <td>Llegan como <code>{ timestamp, status, error, message, path }</code> y se muestra <code>message</code> tal cual.</td>
+  </tr>
+</table>
 
----
+<h2 id="cupones">Cupones</h2>
 
-## 🎟️ Cupones
+<table width="100%">
+  <tr>
+    <th align="left">Tipo</th>
+    <th align="left">Cuándo</th>
+    <th align="left">Quién lo usa</th>
+  </tr>
+  <tr>
+    <td><b>Público</b></td>
+    <td>Sin clientes asignados</td>
+    <td>Cualquiera con el código, <b>1 vez por cliente</b></td>
+  </tr>
+  <tr>
+    <td><b>Exclusivo</b></td>
+    <td>Con al menos un cliente asignado</td>
+    <td>Solo los asignados, hasta su <code>usageLimit</code></td>
+  </tr>
+</table>
 
-| Tipo | Cuándo | Quién lo usa |
-| :-- | :-- | :-- |
-| 🌍 **Público** | Sin clientes asignados | Cualquiera con el código, **1 vez por cliente** |
-| 🔒 **Exclusivo** | Con al menos un cliente asignado | Solo los asignados, hasta su `usageLimit` |
+<p><b>Nota:</b> asignar o enviar un cupón público lo vuelve exclusivo.</p>
 
-> [!NOTE]
-> Asignar o enviar un cupón público lo vuelve exclusivo.
+<p>
+  Si el backend rechaza el cupón en el checkout (<code>403</code> / <code>409</code>), el motivo aparece en rojo
+  junto al cupón y el cliente vuelve al resumen para quitarlo o cambiarlo.
+</p>
 
-Si el backend rechaza el cupón en el checkout (**403** / **409**), el motivo aparece en rojo junto al cupón y el cliente vuelve al resumen para quitarlo o cambiarlo.
+<p>Detalle completo en <a href="docs/cupones.md"><code>docs/cupones.md</code></a>.</p>
 
-📖 Detalle completo en [`docs/cupones.md`](docs/cupones.md).
+<h2 id="perfil-y-contrasena">Perfil y contraseña</h2>
 
----
-
-## 🔐 Perfil y contraseña
-
-| Acción | Endpoint | Servicio | Errores |
-| :-- | :-- | :-- | :-- |
-| 👤 Perfil del cliente | `PATCH /api/client/modify` | `updateClientProfile` | 400 nombre vacío · 409 email repetido |
-| 🔑 Contraseña del cliente | `PATCH /api/client/change-password` → `204` | `changeClientPassword` | 400 con el motivo |
-| 🧑‍💼 Perfil del admin | `PATCH /api/user/modify` | `updateAdminProfile` | 409 email repetido |
-| 🖼️ Foto del admin | `PATCH /api/user/upload-profile` (multipart) | `uploadProfilePhoto` | — |
+<table width="100%">
+  <tr>
+    <th align="left">Acción</th>
+    <th align="left">Endpoint</th>
+    <th align="left">Servicio</th>
+    <th align="left">Errores</th>
+  </tr>
+  <tr>
+    <td>Perfil del cliente</td>
+    <td><code>PATCH /api/client/modify</code></td>
+    <td><code>updateClientProfile</code></td>
+    <td>400 nombre vacío<br>409 email repetido</td>
+  </tr>
+  <tr>
+    <td>Contraseña del cliente</td>
+    <td><code>PATCH /api/client/change-password</code> → <code>204</code></td>
+    <td><code>changeClientPassword</code></td>
+    <td>400 con el motivo</td>
+  </tr>
+  <tr>
+    <td>Perfil del admin</td>
+    <td><code>PATCH /api/user/modify</code></td>
+    <td><code>updateAdminProfile</code></td>
+    <td>409 email repetido</td>
+  </tr>
+  <tr>
+    <td>Foto del admin</td>
+    <td><code>PATCH /api/user/upload-profile</code> (multipart)</td>
+    <td><code>uploadProfilePhoto</code></td>
+    <td>&mdash;</td>
+  </tr>
+</table>
 
 <details>
 <summary><b>Detalles</b></summary>
 
-- **Cliente `/modify`:** `{ fullName, email, phone, address, colorTypes }`. La contraseña **no** viaja aquí; el backend la ignora.
-- **Admin `/modify`:** `{ fullName, email, phone, businessName, colorTypes }`.
-- **Cambiar contraseña** (`/portal/configuracion` → Seguridad) es una acción aparte de "Guardar perfil". Valida que las dos contraseñas nuevas coincidan, muestra el error del backend debajo del formulario y limpia los campos con `204`.
-- Los errores de contraseña son **400** (no 401), así `fetchClient` no cierra la sesión.
-- La foto del admin solo se guarda con `upload-profile`. No hay endpoint para borrarla: "Eliminar foto" la quita solo del navegador.
+<ul>
+  <li><b>Cliente <code>/modify</code>:</b> <code>{ fullName, email, phone, address, colorTypes }</code>. La contraseña <b>no</b> viaja aquí; el backend la ignora.</li>
+  <li><b>Admin <code>/modify</code>:</b> <code>{ fullName, email, phone, businessName, colorTypes }</code>.</li>
+  <li><b>Cambiar contraseña</b> (<code>/portal/configuracion</code> → Seguridad) es una acción aparte de "Guardar perfil". Valida que las dos contraseñas nuevas coincidan, muestra el error del backend debajo del formulario y limpia los campos con <code>204</code>.</li>
+  <li>Los errores de contraseña son <b>400</b> (no 401), así <code>fetchClient</code> no cierra la sesión.</li>
+  <li>La foto del admin solo se guarda con <code>upload-profile</code>. No hay endpoint para borrarla: "Eliminar foto" la quita solo del navegador.</li>
+</ul>
 
 </details>
 
----
+<h2 id="verificacion">Verificación</h2>
 
-## ✅ Verificación
+<pre><code>pnpm exec tsc --noEmit   # tipos
+pnpm build               # build de producción</code></pre>
 
-```bash
-pnpm exec tsc --noEmit   # 🔍 tipos
-pnpm build               # 📦 build de producción
-```
+<table width="100%">
+  <tr>
+    <td>
+      <b>Ojo:</b> <code>next.config.mjs</code> tiene <code>typescript.ignoreBuildErrors: true</code>, así que
+      <b><code>tsc</code> es el chequeo de tipos que cuenta</b>. ESLint no está configurado (<code>pnpm lint</code> falla)
+      y aún no hay tests automáticos.
+    </td>
+  </tr>
+</table>
 
-> [!WARNING]
-> `next.config.mjs` tiene `typescript.ignoreBuildErrors: true`, así que **`tsc` es el chequeo de tipos que cuenta**. ESLint no está configurado (`pnpm lint` falla) y aún no hay tests automáticos.
+<h2 id="despliegue">Despliegue</h2>
 
----
+<p>
+  <b>Vercel:</b> <a href="https://application-biz-admin.vercel.app">application-biz-admin.vercel.app</a>,
+  con <code>BACKEND_API_URL</code> definido en Production.<br>
+  <b>API:</b> <a href="https://bizadmin.duckdns.org">bizadmin.duckdns.org</a>
+</p>
 
-## ☁️ Despliegue
+<hr>
 
-**Vercel** → [application-biz-admin.vercel.app](https://application-biz-admin.vercel.app), con `BACKEND_API_URL` definido en Production.
-
-<div align="center">
-
----
-
-Hecho en 🇨🇴 con ☕ y Next.js
-
-</div>
+<p align="center"><sub>Hecho en Colombia con Next.js</sub></p>
