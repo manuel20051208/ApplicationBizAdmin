@@ -31,6 +31,8 @@ interface CartSheetProps {
   onRemove: (productId: number) => void
   formatCurrency: (amount: number) => string
   couponCode: string | null
+  /** Mensaje del backend si rechazó el cupón al comprar. */
+  couponError?: string | null
   onCouponChange: (code: string | null) => void
   clientCoupons: CouponAssignment[]
 }
@@ -45,6 +47,7 @@ export function CartSheet({
   onRemove,
   formatCurrency,
   couponCode,
+  couponError = null,
   onCouponChange,
   clientCoupons,
 }: CartSheetProps) {
@@ -134,7 +137,7 @@ export function CartSheet({
                     <div className="relative size-16 shrink-0 overflow-hidden rounded-lg bg-muted">
                       {thumb && (thumb.url || thumb.filePath) ? (
                         <Image
-                          src={getImageUrl(thumb)}
+                          src={getImageUrl(thumb, 128)}
                           alt={product.name}
                           fill
                           className="object-contain p-1"
@@ -205,12 +208,16 @@ export function CartSheet({
           <>
             <div className="border-t border-border px-6 py-3">
               {couponCode ? (
-                <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-2">
+                <div className={`flex items-center justify-between rounded-xl border px-3 ${couponError ? "border-destructive/40 bg-destructive/5" : "border-primary/30 bg-primary/5"} py-2`}>
                   <div className="flex items-center gap-2">
                     <BadgePercent className="size-4 shrink-0 text-primary" />
                     <div>
                       <p className="text-xs font-bold text-foreground">{couponCode}</p>
-                      <p className="text-[10px] text-muted-foreground">Se validará al comprar</p>
+                      {couponError ? (
+                        <p role="alert" className="text-[11px] text-destructive">{couponError}</p>
+                      ) : (
+                        <p className="text-[10px] text-muted-foreground">Se validará al comprar</p>
+                      )}
                     </div>
                   </div>
                   <button

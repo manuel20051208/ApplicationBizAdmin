@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo, useCallback } from "react"
 import Image from "next/image"
 import { useRouter, useParams } from "next/navigation"
 import {
-  ArrowLeft, FileText, Heart, ImageIcon, Loader2, Minus, Pencil, Plus,
+  ArrowLeft, FileText, Heart, ImageIcon, Loader2, Minus, Plus,
   ShoppingCart, Sparkles, Star, Store, TrendingDown, Truck, Trash2,
   CheckCircle2,
 } from "lucide-react"
@@ -724,26 +724,6 @@ export default function ProductoPage() {
 
 // ── Subcomponentes ──────────────────────────────────────────────
 
-const REVIEW_AVATAR_BGS = [
-  "bg-pink-500/20 text-pink-600",
-  "bg-sky-500/20 text-sky-600",
-  "bg-amber-500/20 text-amber-600",
-  "bg-violet-500/20 text-violet-600",
-  "bg-emerald-500/20 text-emerald-600",
-  "bg-rose-500/20 text-rose-600",
-  "bg-indigo-500/20 text-indigo-600",
-  "bg-teal-500/20 text-teal-600",
-]
-
-function reviewInitials(name: string | null): string {
-  const parts = (name || "Cliente").trim().split(/\s+/).slice(0, 2)
-  return parts.map((word) => word[0]?.toUpperCase() ?? "").join("") || "CL"
-}
-
-function reviewAvatarBg(seed: number): string {
-  return REVIEW_AVATAR_BGS[Math.abs(seed) % REVIEW_AVATAR_BGS.length]
-}
-
 function formatReviewDate(value: string | null): string {
   if (!value) return ""
   const date = new Date(value)
@@ -810,6 +790,10 @@ function ReviewsSection({
     setRating(review.stars)
     setHover(0)
     setText(review.reviews)
+    // El formulario está arriba de la lista: llevarlo a la vista al editar.
+    requestAnimationFrame(() =>
+      document.getElementById("review-form")?.scrollIntoView({ behavior: "smooth", block: "center" })
+    )
   }
 
   const cancelEditing = () => {
@@ -856,46 +840,106 @@ function ReviewsSection({
     setReviewToDelete(null)
   }
 
-  return (
-    <div>
-      <div className="mb-4 flex items-center justify-between gap-3">
-        <h2 className="flex items-center gap-1.5 text-lg font-bold text-foreground">
-          <Star className="size-5 text-amber-400" />
-          Reseñas
-          {totalReviews > 0 && (
-            <span className="text-sm font-semibold text-muted-foreground">
-              · {avgRating.toFixed(1)} / 5 ({totalReviews}{" "}
-              {totalReviews === 1 ? "reseña" : "reseñas"})
-            </span>
-          )}
-        </h2>
-      </div>
+  const showForm = canReview && (!myReview || editingReview != null)
 
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-[1fr_380px]">
-        {/* Lista */}
-        <div className="space-y-3">
-          {loading ? (
-            <div className="space-y-3">
-              {[0, 1, 2].map((item) => (
-                <div key={item} className="h-24 animate-pulse rounded-xl bg-muted" />
-              ))}
-            </div>
-          ) : error ? (
-            <div className="flex flex-col items-center rounded-xl border border-dashed border-destructive/40 p-8 text-center">
-              <p className="text-sm font-medium text-destructive">No se pudieron cargar las reseñas</p>
-              <p className="mt-1 break-words text-xs text-muted-foreground">{error}</p>
-              <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>
-                Reintentar
+  return (
+    <section aria-labelledby="resenas-title" className="max-w-3xl">
+      <h2 id="resenas-title" className="text-lg font-bold text-foreground">
+        Reseñas
+      </h2>
+      {totalReviews > 0 && (
+        <p className="mt-1 text-sm text-muted-foreground">
+          {avgRating.toFixed(1)} de 5 ({totalReviews} {totalReviews === 1 ? "reseña" : "reseñas"})
+        </p>
+      )}
+
+      {/* Escribir o editar reseña */}
+      {!canReview ? (
+        <p className="mt-4 text-sm text-muted-foreground">
+          Inicia sesión como cliente para calificar este producto.
+        </p>
+      ) : showForm ? (
+        <div id="review-form" className="mt-6">
+          <h3 className="text-sm font-semibold text-foreground">
+            {editingReview ? "Edita tu reseña" : "Escribe una reseña"}
+          </h3>
+
+          <div className="mt-2 flex items-center gap-1">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                onMouseEnter={() => setHover(star)}
+                onMouseLeave={() => setHover(0)}
+                onClick={() => setRating(star)}
+                aria-label={`${star} estrella${star !== 1 ? "s" : ""}`}
+                aria-pressed={rating === star}
+                className="rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <Star
+                  className={`size-6 ${
+                    (hover || rating) >= star
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-muted-foreground/40"
+                  }`}
+                />
+              </button>
+            ))}
+          </div>
+
+          <Textarea
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            placeholder="¿Qué te pareció el producto?"
+            rows={4}
+            maxLength={1000}
+            className="mt-3 text-sm"
+            disabled={saving}
+            aria-label="Tu reseña"
+          />
+          <p className="mt-1 text-right text-xs text-muted-foreground">{text.length}/1000</p>
+
+          <div className="mt-2 flex gap-2">
+            <Button onClick={submit} disabled={saving} className="gap-2">
+              {saving && <Loader2 className="size-4 animate-spin" />}
+              {editingReview ? "Guardar cambios" : "Publicar reseña"}
+            </Button>
+            {editingReview && (
+              <Button variant="ghost" onClick={cancelEditing} disabled={saving}>
+                Cancelar
               </Button>
-            </div>
-          ) : reviews.length === 0 ? (
-            <div className="flex flex-col items-center rounded-xl border border-dashed border-border p-8 text-center">
-              <Star className="mb-2 size-8 text-muted-foreground/40" />
-              <p className="text-sm font-medium text-foreground">Aún no hay reseñas</p>
-              <p className="mt-1 text-xs text-muted-foreground">Sé el primero en comentar este producto.</p>
-            </div>
-          ) : (
-            <>
+            )}
+          </div>
+        </div>
+      ) : null}
+
+      {/* Lista */}
+      <div className="mt-8">
+        {loading ? (
+          <div className="space-y-6">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="space-y-2">
+                <div className="h-4 w-32 animate-pulse rounded bg-muted" />
+                <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-full animate-pulse rounded bg-muted" />
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div>
+            <p className="text-sm text-foreground">No se pudieron cargar las reseñas.</p>
+            <p className="mt-1 break-words text-xs text-muted-foreground">{error}</p>
+            <Button variant="outline" size="sm" className="mt-3" onClick={onRetry}>
+              Reintentar
+            </Button>
+          </div>
+        ) : reviews.length === 0 ? (
+          <p className="text-sm text-muted-foreground">
+            Este producto aún no tiene reseñas.
+          </p>
+        ) : (
+          <>
+            <ul className="space-y-7">
               {reviews.map((review) => {
                 const mine =
                   (currentClientId != null && review.clientId === currentClientId) ||
@@ -903,209 +947,73 @@ function ReviewsSection({
                 const edited =
                   Boolean(review.updatedAt) && review.updatedAt !== review.createdAt
                 return (
-                  <div
-                    key={review.id}
-                    className={`rounded-xl border p-4 ${mine ? "border-primary/40 bg-primary/5" : "border-border bg-card"}`}
-                  >
-                    <div className="mb-2 flex items-center gap-3">
-                      <div className={`flex size-9 shrink-0 items-center justify-center rounded-full ${reviewAvatarBg(review.clientId)}`}>
-                        <span className="text-xs font-bold">{reviewInitials(review.clientName)}</span>
-                      </div>
-                      <div className="min-w-0 flex-1">
-                        <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
-                          {review.clientName || "Cliente"}
-                          {mine && (
-                            <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">
-                              Tú
-                            </span>
-                          )}
-                        </p>
-                        <p className="text-[11px] text-muted-foreground">
-                          {formatReviewDate(review.createdAt)}
-                          {edited ? " · editada" : ""}
-                        </p>
-                      </div>
+                  <li key={review.id}>
+                    <p className="text-sm font-semibold text-foreground">
+                      {review.clientName || "Cliente"}
+                      {mine && <span className="font-normal text-muted-foreground"> (tú)</span>}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
                       <ReviewStars stars={review.stars} />
+                      <span className="text-xs text-muted-foreground">
+                        {formatReviewDate(review.createdAt)}
+                        {edited ? ", editada" : ""}
+                      </span>
                     </div>
-                    <p className="whitespace-pre-wrap text-sm leading-relaxed text-foreground">{review.reviews}</p>
+                    <p className="mt-2 whitespace-pre-wrap break-words text-[0.95rem] leading-relaxed text-foreground">
+                      {review.reviews}
+                    </p>
                     {mine && (
-                      <div className="mt-2 flex justify-end gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1.5 px-2 text-xs"
+                      <div className="mt-2 flex gap-4 text-sm">
+                        <button
+                          type="button"
+                          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-50"
                           disabled={saving}
                           onClick={() => startEditing(review)}
                         >
-                          <Pencil className="size-3.5" />
                           Editar
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1.5 px-2 text-xs text-destructive hover:text-destructive"
+                        </button>
+                        <button
+                          type="button"
+                          className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline disabled:opacity-50"
                           disabled={saving}
                           onClick={() => setReviewToDelete(review)}
                         >
-                          <Trash2 className="size-3.5" />
                           Eliminar
-                        </Button>
+                        </button>
                       </div>
                     )}
-                  </div>
+                  </li>
                 )
               })}
+            </ul>
 
-              {totalPages > 1 && (
-                <div className="flex items-center justify-between gap-3 pt-1">
-                  <span className="text-xs text-muted-foreground">
-                    Página {page + 1} de {totalPages}
-                  </span>
-                  <div className="flex gap-2">
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={page <= 0 || loading}
-                      onClick={() => onPageChange(page - 1)}
-                    >
-                      Anterior
-                    </Button>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      disabled={page + 1 >= totalPages || loading}
-                      onClick={() => onPageChange(page + 1)}
-                    >
-                      Siguiente
-                    </Button>
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-
-        {/* Formulario / mi reseña */}
-        <div className="h-fit rounded-xl border border-border bg-card p-4 lg:sticky lg:top-[88px]">
-          {!canReview ? (
-            <>
-              <h3 className="text-sm font-bold text-foreground">Deja tu reseña</h3>
-              <p className="mt-1 text-xs text-muted-foreground">
-                Inicia sesión como cliente para calificar este producto.
-              </p>
-            </>
-          ) : myReview && !editingReview ? (
-            <>
-              <div className="mb-2 flex items-center justify-between gap-2">
-                <h3 className="text-sm font-bold text-foreground">Tu reseña</h3>
-                <span className="rounded-full bg-primary/15 px-1.5 py-0.5 text-[9px] font-bold uppercase tracking-wide text-primary">
-                  Publicada
+            {totalPages > 1 && (
+              <div className="mt-8 flex items-center justify-between gap-3">
+                <span className="text-xs text-muted-foreground">
+                  Página {page + 1} de {totalPages}
                 </span>
-              </div>
-              <div className="mb-2 flex items-center gap-2">
-                <ReviewStars stars={myReview.stars} className="size-4" />
-                <span className="text-xs font-semibold text-foreground">{myReview.stars}/5</span>
-              </div>
-              <p className="mb-3 whitespace-pre-wrap text-sm leading-relaxed text-foreground">
-                {myReview.reviews}
-              </p>
-              <p className="mb-3 text-[11px] text-muted-foreground">
-                {formatReviewDate(myReview.createdAt)}
-                {myReview.updatedAt && myReview.updatedAt !== myReview.createdAt
-                  ? " · editada"
-                  : ""}
-              </p>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="flex-1 gap-1.5"
-                  disabled={saving}
-                  onClick={() => startEditing(myReview)}
-                >
-                  <Pencil className="size-3.5" />
-                  Editar
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="gap-1.5 text-destructive hover:text-destructive"
-                  disabled={saving}
-                  onClick={() => setReviewToDelete(myReview)}
-                >
-                  <Trash2 className="size-3.5" />
-                  Eliminar
-                </Button>
-              </div>
-            </>
-          ) : (
-            <>
-              <h3 className="text-sm font-bold text-foreground">
-                {editingReview ? "Edita tu reseña" : "Deja tu reseña"}
-              </h3>
-              <p className="mb-3 text-xs text-muted-foreground">
-                Cuéntanos qué te pareció el producto.
-              </p>
-
-              <div className="mb-3 flex items-center gap-1">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <button
-                    key={star}
-                    type="button"
-                    onMouseEnter={() => setHover(star)}
-                    onMouseLeave={() => setHover(0)}
-                    onClick={() => setRating(star)}
-                    aria-label={`${star} estrella${star !== 1 ? "s" : ""}`}
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={page <= 0 || loading}
+                    onClick={() => onPageChange(page - 1)}
                   >
-                    <Star
-                      className={`size-6 ${
-                        (hover || rating) >= star
-                          ? "fill-amber-400 text-amber-400"
-                          : "text-muted-foreground/40"
-                      }`}
-                    />
-                  </button>
-                ))}
-                {rating > 0 && (
-                  <span className="ml-2 text-xs font-semibold text-foreground">{rating}/5</span>
-                )}
+                    Anterior
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={page + 1 >= totalPages || loading}
+                    onClick={() => onPageChange(page + 1)}
+                  >
+                    Siguiente
+                  </Button>
+                </div>
               </div>
-
-              <Textarea
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="Escribe tu comentario..."
-                rows={4}
-                maxLength={1000}
-                className="mb-1 text-sm"
-                disabled={saving}
-              />
-              <p className="mb-3 text-right text-[10px] text-muted-foreground">
-                {text.length}/1000
-              </p>
-
-              <Button className="w-full gap-2" onClick={submit} disabled={saving}>
-                {saving ? (
-                  <Loader2 className="size-4 animate-spin" />
-                ) : (
-                  <Star className="size-4" />
-                )}
-                {editingReview ? "Actualizar reseña" : "Publicar reseña"}
-              </Button>
-
-              {editingReview && (
-                <Button
-                  variant="outline"
-                  className="mt-2 w-full"
-                  onClick={cancelEditing}
-                  disabled={saving}
-                >
-                  Cancelar
-                </Button>
-              )}
-            </>
-          )}
-        </div>
+            )}
+          </>
+        )}
       </div>
 
       <AlertDialog
@@ -1139,7 +1047,7 @@ function ReviewsSection({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
-    </div>
+    </section>
   )
 }
 

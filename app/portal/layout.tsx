@@ -14,7 +14,7 @@ export default function PortalLayout({
       <GoogleCallbackClient>
         <CartProvider>
           <PortalHeader />
-          <main className="mx-auto max-w-[1440px] overflow-x-hidden p-3 pb-28 sm:p-6 sm:pb-28">
+          <main className="mx-auto max-w-[1440px] overflow-x-hidden p-3 pb-40 sm:p-6 sm:pb-40 md:pb-28">
             {children}
           </main>
         </CartProvider>

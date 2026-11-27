@@ -40,7 +40,7 @@ async function readBackendMessage(response: Response): Promise<string | null> {
 export async function getLoginErrorMessage(response: Response): Promise<string> {
   if (isBackendUnreachableResponse(response)) return API_DOWN_MESSAGE
   if (response.status === 401 || response.status === 403) {
-    return "Credenciales inválidas"
+    return "Correo o contraseña incorrectos"
   }
   const backend = await readBackendMessage(response)
   if (backend) return backend

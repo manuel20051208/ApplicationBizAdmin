@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation"
 import {
   ShoppingCart, Heart, SlidersHorizontal,
   Package, Truck, ImageIcon, Loader2,
-  Store, FileText, MapPin, Navigation, ChevronDown,
+  MapPin, Navigation, ChevronDown,
   Minus, Plus
 } from "lucide-react"
 import { toast } from "sonner"
@@ -23,15 +23,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import {
-  Dialog,
-  DialogContent,
-  DialogTitle,
-  DialogDescription,
-} from "@/components/ui/dialog"
-import { ScrollArea } from "@/components/ui/scroll-area"
 import { fetchProducts, fetchActiveProductsWithImages, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
-import { fetchStoreDescription, getProfilePhotoUrl, type StoreDescription } from "@/lib/services/adminService"
 import { getPortalFavorites, savePortalFavorites, type CartItem } from "@/lib/portal-store"
 import { useCart } from "@/lib/cart-store"
 import { StoreCheckoutBar } from "@/components/portal/store-checkout-bar"
@@ -99,9 +91,6 @@ function TiendaPageContent() {
   const productsRef = useRef<StoreProduct[]>([])
   const [stockPulseIds, setStockPulseIds] = useState<Set<number>>(new Set())
   const [isLoading, setIsLoading] = useState(true)
-  const [selectedProduct, setSelectedProduct] = useState<StoreProduct | null>(null)
-  const [storeInfo, setStoreInfo] = useState<StoreDescription | null>(null)
-  const [detailCarouselApi, setDetailCarouselApi] = useState<CarouselApi | null>(null)
   const [featuredCarouselApi, setFeaturedCarouselApi] = useState<CarouselApi | null>(null)
   const [featuredIndex, setFeaturedIndex] = useState(0)
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null)
@@ -114,13 +103,6 @@ function TiendaPageContent() {
     productsRef.current = products
   }, [products])
 
-  // Embla mide mal el ancho si el carrusel estaba oculto (diálogo cerrado); reInit al abrir
-  useEffect(() => {
-    if (!selectedProduct || !detailCarouselApi) return
-    const id = requestAnimationFrame(() => detailCarouselApi.reInit())
-    return () => cancelAnimationFrame(id)
-  }, [selectedProduct?.id, detailCarouselApi])
-
   useEffect(() => {
     const handleSearch = (event: Event) => {
       setSearchQuery((event as CustomEvent<string>).detail ?? "")
@@ -132,7 +114,10 @@ function TiendaPageContent() {
 
   useEffect(() => {
     if (!featuredCarouselApi || products.length < 2) return
-    const timer = window.setInterval(() => featuredCarouselApi.scrollNext(), 3500)
+    // No avanzar mientras la pestaña está oculta: evita trabajo y descargas inútiles.
+    const timer = window.setInterval(() => {
+      if (!document.hidden) featuredCarouselApi.scrollNext()
+    }, 3500)
     return () => window.clearInterval(timer)
   }, [featuredCarouselApi, products.length])
 
@@ -163,20 +148,6 @@ function TiendaPageContent() {
       }
       if (!Array.isArray(data) || data.length === 0) {
         data = await fetchProducts(100)
-      }
-
-      // Intentar obtener el adminId real a partir de los productos devueltos
-      const firstProductWithAdmin = data.find(p => p.userAdminId != null)
-      const adminId = firstProductWithAdmin?.userAdminId
-
-      // Cargar información del vendedor/tienda sin bloquear el catálogo.
-      if (adminId) {
-        fetchStoreDescription(adminId)
-          .then((info) => setStoreInfo(info))
-          .catch((profileErr) => {
-            console.error("Error al cargar perfil de la tienda:", profileErr)
-            setStoreInfo(null)
-          })
       }
 
       // Inicializar productos con imágenes vacías
@@ -396,9 +367,10 @@ function TiendaPageContent() {
     if (!location) requestLocation()
   }
 
-  const featuredProducts = products
-    .filter((product) => product.loadedImages.length > 0)
-    .slice(0, 8)
+  const featuredProducts = React.useMemo(
+    () => products.filter((product) => product.loadedImages.length > 0).slice(0, 8),
+    [products]
+  )
 
   // Loading skeleton
   if (isLoading) {
@@ -445,7 +417,7 @@ function TiendaPageContent() {
 
         <Carousel className="px-1 sm:px-8" setApi={setFeaturedCarouselApi} opts={{ align: "start", loop: featuredProducts.length > 1 }}>
           <CarouselContent className="!ml-0">
-            {featuredProducts.map((product) => {
+            {featuredProducts.map((product, index) => {
               const image = [...product.loadedImages].sort((a, b) => a.displayOrder - b.displayOrder)[0]
               return (
                 <CarouselItem key={product.id} className="basis-full pl-0">
@@ -459,6 +431,7 @@ function TiendaPageContent() {
                       src={getImageUrl(image, 640)}
                       alt={product.name}
                       fill
+                      priority={index === 0}
                       className="object-contain p-2"
                       sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 33vw"
                     />
@@ -679,7 +652,7 @@ function TiendaPageContent() {
                           <CarouselItem key={img.id} className="relative h-56 w-full">
                             {img?.url || img?.filePath ? (
                               <Image
-                                src={getImageUrl(img)}
+                                src={getImageUrl(img, 640)}
                                 alt={`${product.name} - ${img.displayOrder}`}
                                 fill
                                 className="object-contain p-2"
@@ -733,8 +706,7 @@ function TiendaPageContent() {
                 {/* Image thumbnails (if more than 1) */}
                 {product.loadedImages.length > 1 && (
                   <div className="flex gap-1.5 mb-3 overflow-x-auto">
-                    {product.loadedImages
-                      .sort((a, b) => a.displayOrder - b.displayOrder)
+                    {sortedImages
                       .slice(0, 4)
                       .map((img, idx) => (
                         <div
@@ -744,7 +716,7 @@ function TiendaPageContent() {
                         >
                           {img?.url || img?.filePath ? (
                             <Image
-                              src={getImageUrl(img)}
+                              src={getImageUrl(img, 96)}
                               alt={`${product.name} ${idx + 1}`}
                               fill
                               className="object-cover"
@@ -837,144 +809,6 @@ function TiendaPageContent() {
           </p>
         </div>
       )}
-
-      {/* Product Details Dialog */}
-      <Dialog
-        open={!!selectedProduct}
-        onOpenChange={(open) => {
-          if (!open) {
-            setSelectedProduct(null)
-            setDetailCarouselApi(null)
-          }
-        }}
-      >
-        <DialogContent className="max-w-[min(96vw,52rem)] w-full p-0 overflow-hidden bg-card border-border sm:rounded-xl gap-0">
-          {selectedProduct && (
-            <>
-              <DialogTitle className="sr-only">{selectedProduct.name}</DialogTitle>
-              <DialogDescription className="sr-only">Detalles del producto {selectedProduct.name}</DialogDescription>
-              <div className="grid max-h-[min(92vh,40rem)] grid-cols-1 overflow-y-auto md:grid-cols-[minmax(17rem,46%)_minmax(0,1fr)] md:overflow-y-hidden">
-                {/* Left: Images — más grande; flechas con centrado estable (carousel.tsx) */}
-                <div className="relative flex min-h-[min(52vw,280px)] flex-col items-stretch justify-center bg-muted p-3 sm:p-4 md:min-h-[min(72vh,26rem)] md:max-h-[min(92vh,40rem)]">
-                  {selectedProduct.loadedImages.length > 0 ? (
-                    <Carousel
-                      key={`detail-${selectedProduct.id}`}
-                      setApi={(api) => setDetailCarouselApi(api ?? null)}
-                      className="w-full min-h-0 flex-1"
-                      opts={{ loop: selectedProduct.loadedImages.length > 1 }}
-                    >
-                      <CarouselContent className="h-full">
-                        {[...selectedProduct.loadedImages]
-                          .sort((a, b) => a.displayOrder - b.displayOrder)
-                          .map((img, idx) => (
-                            <CarouselItem key={img.id} className="relative min-h-[min(52vw,260px)] w-full basis-full md:min-h-[min(68vh,22rem)]">
-                              <Image
-                                src={getImageUrl(img)}
-                                alt={`${selectedProduct.name} - ${img.displayOrder}`}
-                                fill
-                                className="object-contain p-2"
-                                sizes="(max-width: 768px) 96vw, 45vw"
-                                priority={idx === 0}
-                              />
-                            </CarouselItem>
-                          ))}
-                      </CarouselContent>
-                      {selectedProduct.loadedImages.length > 1 && (
-                        <>
-                          <CarouselPrevious className="left-2 top-1/2 z-20 size-9 border-border bg-background/95 shadow-md hover:bg-background disabled:opacity-40" />
-                          <CarouselNext className="right-2 top-1/2 z-20 size-9 border-border bg-background/95 shadow-md hover:bg-background disabled:opacity-40" />
-                        </>
-                      )}
-                    </Carousel>
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 py-8 text-muted-foreground">
-                      <ImageIcon className="size-16 opacity-50" />
-                      <span className="text-xs">Sin imagen disponible</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Right: Info — compacto */}
-                <div className="flex min-w-0 flex-col gap-2.5 overflow-y-auto p-3 sm:p-4 md:max-h-[min(92vh,40rem)]">
-                  <div>
-                    <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-wider text-primary">
-                      {selectedProduct.category}
-                    </span>
-                    <h2 className="line-clamp-2 text-base font-bold leading-snug text-foreground">
-                      {selectedProduct.name}
-                    </h2>
-                    <p className="mt-1 text-lg font-bold text-primary">
-                      {formatCurrency(selectedProduct.price)}
-                    </p>
-                  </div>
-
-                  {selectedProduct.description?.trim() ? (
-                    <div className="min-w-0">
-                      <h3 className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                        <FileText className="size-3.5 shrink-0 text-primary" />
-                        Descripción
-                      </h3>
-                      <ScrollArea className="max-h-28 rounded-md border border-border bg-muted/20">
-                        <p className="whitespace-pre-wrap p-2 pr-5 text-xs leading-relaxed text-muted-foreground">
-                          {selectedProduct.description}
-                        </p>
-                      </ScrollArea>
-                    </div>
-                  ) : null}
-
-                  <div className="h-px w-full shrink-0 bg-border" />
-
-                  <div className="min-w-0">
-                    <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-foreground">
-                      <Store className="size-3.5 shrink-0 text-primary" />
-                      Proveedor
-                    </h3>
-                    <div className="flex items-center gap-3 rounded-lg border border-border bg-secondary/30 p-2.5 text-xs text-muted-foreground">
-                      {storeInfo?.photo ? (
-                        <div className="relative size-9 shrink-0 overflow-hidden rounded-full border border-border">
-                          <Image
-                            src={getProfilePhotoUrl(storeInfo.photo)}
-                            alt={storeInfo.businessName}
-                            fill
-                            className="object-cover"
-                          />
-                        </div>
-                      ) : (
-                        <div className="flex size-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                          <Store className="size-4" />
-                        </div>
-                      )}
-                      <div className="flex min-w-0 flex-col justify-center">
-                        <span className="truncate font-semibold text-foreground">
-                          {storeInfo?.businessName || "Distribuidor Autorizado"}
-                        </span>
-                        <span className="inline-flex items-center gap-1 text-[10px]">
-                          <span className="size-1.5 rounded-full bg-green-500" />
-                          Vendedor verificado
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="mt-auto flex flex-col gap-2 pt-1 sm:flex-row">
-                    <Button
-                      className="flex-1 gap-2 h-9 text-xs shadow-md shadow-primary/15"
-                      disabled={selectedProduct.stock <= 0}
-                      onClick={() => {
-                        addToCart(selectedProduct.id)
-                        setSelectedProduct(null)
-                      }}
-                    >
-                      <ShoppingCart className="size-4" />
-                      {selectedProduct.stock <= 0 ? "Agotado" : "Agregar al carrito"}
-                    </Button>
-                  </div>
-                </div>
-              </div>
-            </>
-          )}
-        </DialogContent>
-      </Dialog>
 
       {!isLoading && (
         <StoreCheckoutBar

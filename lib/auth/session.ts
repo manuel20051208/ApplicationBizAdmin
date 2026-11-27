@@ -115,8 +115,12 @@ function readSession(role: AuthRole): UserData | null {
 function writeSession(role: AuthRole, user: UserData): void {
   if (typeof window === "undefined") return;
   localStorage.setItem(sessionKeyForRole(role), JSON.stringify(user));
-  localStorage.setItem(ACTIVE_ROLE_KEY, role);
-  localStorage.setItem(LEGACY_USER_STORAGE_KEY, JSON.stringify(user));
+  // Evita escrituras redundantes: cada setItem dispara "storage" en las otras pestañas.
+  if (localStorage.getItem(ACTIVE_ROLE_KEY) !== role) {
+    localStorage.setItem(ACTIVE_ROLE_KEY, role);
+  }
+  // La clave legacy no se escribe: migrateLegacySession() la movía y borraba
+  // en la siguiente lectura, generando tres escrituras extra por cada cambio.
 }
 
 function setAuthCookie(role: AuthRole): void {
@@ -150,12 +154,49 @@ export function getStoredUser(role?: AuthRole): UserData | null {
   return readSession("admin") ?? readSession("customer");
 }
 
+/**
+ * Intervalo mínimo entre escrituras de actividad. La inactividad se mide en
+ * minutos (SESSION_INACTIVITY_MS), así que 15 s de resolución sobra y evita
+ * escribir localStorage en cada scroll, clic o petición.
+ */
+const TOUCH_THROTTLE_MS = 15_000;
+
 export function touchSession(role?: AuthRole): void {
   const user = getStoredUser(role);
   if (!user) return;
+  // Una sesión ya vencida por inactividad no se revive con actividad posterior;
+  // SessionProvider se encarga de cerrarla.
+  if (isSessionInactive(user)) return;
+  const now = Date.now();
+  if (user.lastActivityAt && now - user.lastActivityAt < TOUCH_THROTTLE_MS) return;
   const r = role ?? user.role;
-  const updated: UserData = { ...user, lastActivityAt: Date.now() };
-  writeSession(r, updated);
+  writeSession(r, { ...user, lastActivityAt: now });
+  // La cookie dura SESSION_INACTIVITY_MS y antes solo se creaba al iniciar
+  // sesión: a los 30 min de entrar, aunque el usuario siguiera activo, proxy.ts
+  // lo mandaba a /login. Renovarla con la actividad mantiene ambos relojes iguales.
+  setAuthCookie(r);
+}
+
+/**
+ * Indica si un evento "storage" (cambio hecho en OTRA pestaña) modificó datos
+ * del perfil. Ignora los cambios que solo actualizan `lastActivityAt`: sin este
+ * filtro, dos pestañas abiertas se despertaban entre sí en un bucle infinito de
+ * peticiones de perfil.
+ */
+export function isProfileStorageChange(event: StorageEvent): boolean {
+  // key === null significa localStorage.clear() (por ejemplo, un logout).
+  if (event.key === null) return true;
+  if (event.key !== ADMIN_SESSION_KEY && event.key !== CLIENT_SESSION_KEY) return false;
+  const strip = (raw: string | null) => {
+    if (!raw) return raw;
+    try {
+      const { lastActivityAt: _ignored, ...rest } = JSON.parse(raw) as UserData;
+      return JSON.stringify(rest);
+    } catch {
+      return raw;
+    }
+  };
+  return strip(event.oldValue) !== strip(event.newValue);
 }
 
 export function isSessionInactive(user: UserData): boolean {

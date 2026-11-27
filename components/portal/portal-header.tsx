@@ -7,6 +7,7 @@ import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
+import { isProfileStorageChange } from "@/lib/auth/session"
 import { accentIdFromColorType, useAccentColor } from "@/components/accent-color-provider"
 import { fetchClientProfile, fetchClientProfilePhotoBlobUrl } from "@/lib/services/clientService"
 import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
@@ -98,12 +99,17 @@ export function PortalHeader() {
       loadUserData()
     }
 
+    // Solo recargar si otra pestaña cambió el perfil (no por cada toque de actividad).
+    const handleStorage = (event: StorageEvent) => {
+      if (isProfileStorageChange(event)) loadUserData()
+    }
+
     window.addEventListener("user-profile-updated", handleProfileUpdate)
-    window.addEventListener("storage", handleProfileUpdate)
+    window.addEventListener("storage", handleStorage)
 
     return () => {
       window.removeEventListener("user-profile-updated", handleProfileUpdate)
-      window.removeEventListener("storage", handleProfileUpdate)
+      window.removeEventListener("storage", handleStorage)
 
       if (currentHeaderBlobUrlRef.current) {
         URL.revokeObjectURL(currentHeaderBlobUrlRef.current)
@@ -142,7 +148,7 @@ export function PortalHeader() {
             <span className="hidden text-lg font-bold tracking-tight text-foreground sm:inline">BizShop</span>
           </Link>
           {pathname === "/portal" && (
-            <div className="relative w-[min(9.5rem,38vw)] sm:w-64">
+            <div className="relative w-[min(9.5rem,36vw)] sm:w-64 md:w-40 xl:w-52 2xl:w-64">
               <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
               <Input
                 value={storeSearch}
@@ -163,14 +169,17 @@ export function PortalHeader() {
               <Link
                 key={item.href}
                 href={item.href}
+                title={item.label}
+                aria-label={item.label}
+                aria-current={isActive ? "page" : undefined}
                 data-speculation={item.href === "/portal" ? "prerender" : "prefetch"}
-                className={`flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${isActive
+                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3 ${isActive
                     ? "bg-primary/10 text-primary"
                     : "text-muted-foreground hover:text-foreground hover:bg-muted"
                   }`}
               >
                 <item.icon className="size-4" />
-                {item.label}
+                <span className="hidden xl:inline">{item.label}</span>
               </Link>
             )
           })}
@@ -191,23 +200,24 @@ export function PortalHeader() {
             </Button>
           )}
 
-          <div className="flex items-center gap-2 rounded-full px-3 py-1.5 bg-muted">
+          <div className="flex min-w-0 items-center gap-2 rounded-full bg-muted px-1.5 py-1.5 sm:px-3">
             <Avatar className="size-7">
               <AvatarImage src={avatarUrl} alt={clientName} referrerPolicy="no-referrer" />
               <AvatarFallback className="bg-primary/20 text-primary text-[10px] font-bold uppercase">
                 {(clientName || "CL").substring(0, 2)}
               </AvatarFallback>
             </Avatar>
-            <span className="text-sm font-medium text-foreground hidden sm:inline">{clientName}</span>
+            <span className="hidden max-w-[10rem] truncate text-sm font-medium text-foreground 2xl:inline">{clientName}</span>
           </div>
           <Button
             variant="ghost"
             size="sm"
             onClick={handleLogout}
+            aria-label="Cerrar sesión"
             className="gap-1.5 text-sm text-muted-foreground hover:text-foreground"
           >
             <LogOut className="size-4" />
-            <span className="hidden sm:inline">Salir</span>
+            <span className="hidden sm:inline md:hidden xl:inline">Salir</span>
           </Button>
         </div>
       </div>
@@ -223,6 +233,7 @@ export function PortalHeader() {
             <Link
               key={item.href}
               href={item.href}
+              aria-current={isActive ? "page" : undefined}
               data-speculation={item.href === "/portal" ? "prerender" : "prefetch"}
                 className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition-colors ${isActive
                   ? "text-primary"

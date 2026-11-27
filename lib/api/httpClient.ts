@@ -14,6 +14,11 @@ export interface FetchOptions extends RequestInit {
   requireAuth?: boolean;
   /** Omite validación de sesión (login/register). */
   skipSessionCheck?: boolean;
+  /**
+   * Si true, no muestra el toast genérico de 403: el llamador muestra el
+   * mensaje del backend (p. ej. cupón exclusivo en la compra).
+   */
+  handleForbidden?: boolean;
 }
 
 export class ApiError extends Error {
@@ -51,6 +56,7 @@ export async function fetchClient(
   const {
     requireAuth = true,
     skipSessionCheck = false,
+    handleForbidden = false,
     ...customOptions
   } = options;
 
@@ -92,7 +98,7 @@ export async function fetchClient(
       if (response.status === 401 && requireAuth) {
         console.warn(`[HTTP 401] Petición no autorizada a ${url}`);
         toast.error("No tienes autorización o tu token no fue validado por el servidor.");
-      } else if (response.status === 403) {
+      } else if (response.status === 403 && !handleForbidden) {
         toast.error("No tienes permisos para realizar esta acción.");
       // Un 500 significa que Spring respondió, aunque haya fallado internamente.
       // Solo marcamos el backend como caído cuando el proxy devuelve un gateway error.

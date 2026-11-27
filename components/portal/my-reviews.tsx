@@ -2,11 +2,10 @@
 
 import { useCallback, useEffect, useState } from "react"
 import Link from "next/link"
-import { Loader2, Pencil, ShoppingBag, Star, Trash2 } from "lucide-react"
+import { Loader2, Star, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Textarea } from "@/components/ui/textarea"
 import {
   AlertDialog,
@@ -79,7 +78,9 @@ export function MyReviews({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
       setReviews(Array.isArray(data.content) ? data.content : [])
       setPage(data.number ?? targetPage)
       setTotalPages(data.totalPages || 1)
-      setTotalReviews(data.totalElements ?? 0)
+      const content = Array.isArray(data.content) ? data.content : []
+      // Algunas respuestas no traen totalElements; usar al menos lo que llegó en la página.
+      setTotalReviews(data.totalElements || content.length)
     } catch (err) {
       console.error("Error al cargar mis reseñas:", err)
       setError(err instanceof Error ? err.message : "No se pudieron cargar tus reseñas")
@@ -153,133 +154,114 @@ export function MyReviews({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <Heading className="flex items-center gap-2 text-xl font-bold text-foreground">
-            <Star className="size-5 text-amber-400" />
-            Mis reseñas
-          </Heading>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Edita o elimina las reseñas que publicaste. Solo puedes reseñar productos que hayas comprado.
-          </p>
-        </div>
-        {!loading && !error && (
-          <span className="rounded-full bg-muted px-3 py-1 text-xs font-semibold text-muted-foreground">
-            {totalReviews} {totalReviews === 1 ? "reseña" : "reseñas"}
-          </span>
-        )}
-      </div>
+    <div className="max-w-3xl">
+      <Heading className="text-xl font-bold text-foreground">Mis reseñas</Heading>
+      <p className="mt-1 text-sm text-muted-foreground">
+        {!loading && !error && totalReviews > 0
+          ? `Has publicado ${totalReviews} ${totalReviews === 1 ? "reseña" : "reseñas"}. Puedes editarlas o eliminarlas.`
+          : "Aquí aparecen las reseñas que publiques de los productos que compraste."}
+      </p>
 
-      {loading ? (
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {[0, 1, 2, 3].map((item) => (
-            <div key={item} className="h-40 animate-pulse rounded-xl bg-muted" />
-          ))}
-        </div>
-      ) : error ? (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-destructive/40 p-8 text-center">
-          <p className="text-sm font-medium text-destructive">No se pudieron cargar tus reseñas</p>
-          <p className="mt-1 break-words text-xs text-muted-foreground">{error}</p>
-          <Button variant="outline" size="sm" className="mt-3" onClick={() => void load(page)}>
-            Reintentar
-          </Button>
-        </div>
-      ) : reviews.length === 0 ? (
-        <div className="flex flex-col items-center rounded-xl border border-dashed border-border p-10 text-center">
-          <Star className="mb-2 size-9 text-muted-foreground/40" />
-          <p className="text-sm font-medium text-foreground">Todavía no has escrito reseñas</p>
-          <p className="mt-1 max-w-sm text-xs text-muted-foreground">
-            Compra un producto y cuéntanos qué te pareció desde su página de detalle.
-          </p>
-          <Button asChild className="mt-4 gap-2">
-            <Link href="/portal">
-              <ShoppingBag className="size-4" />
-              Ir a la tienda
-            </Link>
-          </Button>
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {reviews.map((review) => {
-              const edited = Boolean(review.updatedAt) && review.updatedAt !== review.createdAt
-              return (
-                <Card key={review.id} className="border-border bg-card">
-                  <CardContent className="flex h-full flex-col gap-2 p-4">
-                    <div className="flex items-start justify-between gap-2">
-                      <Link
-                        href={`/portal/producto/${review.productId}`}
-                        className="min-w-0 text-sm font-semibold text-foreground hover:text-primary hover:underline"
-                      >
-                        {review.productName || `Producto #${review.productId}`}
-                      </Link>
-                      <Stars stars={review.stars} />
+      <div className="mt-8">
+        {loading ? (
+          <div className="space-y-6">
+            {[0, 1, 2].map((item) => (
+              <div key={item} className="space-y-2">
+                <div className="h-4 w-40 animate-pulse rounded bg-muted" />
+                <div className="h-3 w-24 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-full animate-pulse rounded bg-muted" />
+              </div>
+            ))}
+          </div>
+        ) : error ? (
+          <div>
+            <p className="text-sm text-foreground">No se pudieron cargar tus reseñas.</p>
+            <p className="mt-1 break-words text-xs text-muted-foreground">{error}</p>
+            <Button variant="outline" size="sm" className="mt-3" onClick={() => void load(page)}>
+              Reintentar
+            </Button>
+          </div>
+        ) : reviews.length === 0 ? (
+          <div>
+            <p className="text-sm text-muted-foreground">
+              Todavía no has escrito reseñas. Compra un producto y cuéntanos qué te pareció desde su página.
+            </p>
+            <Button asChild variant="outline" size="sm" className="mt-3">
+              <Link href="/portal">Ir a la tienda</Link>
+            </Button>
+          </div>
+        ) : (
+          <>
+            <ul className="space-y-7">
+              {reviews.map((review) => {
+                const edited = Boolean(review.updatedAt) && review.updatedAt !== review.createdAt
+                return (
+                  <li key={review.id}>
+                    <Link
+                      href={`/portal/producto/${review.productId}`}
+                      className="text-sm font-semibold text-foreground underline-offset-4 hover:underline"
+                    >
+                      {review.productName || `Producto #${review.productId}`}
+                    </Link>
+                    <div className="mt-1 flex items-center gap-2">
+                      <Stars stars={review.stars} size="size-3.5" />
+                      <span className="text-xs text-muted-foreground">
+                        {formatDate(review.createdAt)}
+                        {edited ? ", editada" : ""}
+                      </span>
                     </div>
-
-                    <p className="flex-1 whitespace-pre-wrap text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-2 whitespace-pre-wrap break-words text-[0.95rem] leading-relaxed text-foreground">
                       {review.reviews}
                     </p>
-
-                    <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
-                      <span className="text-[11px] text-muted-foreground">
-                        {formatDate(review.createdAt)}
-                        {edited ? " · editada" : ""}
-                      </span>
-                      <div className="flex gap-1">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1.5 px-2 text-xs"
-                          onClick={() => openEdit(review)}
-                        >
-                          <Pencil className="size-3.5" />
-                          Editar
-                        </Button>
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          className="h-7 gap-1.5 px-2 text-xs text-destructive hover:text-destructive"
-                          onClick={() => setReviewToDelete(review)}
-                        >
-                          <Trash2 className="size-3.5" />
-                          Eliminar
-                        </Button>
-                      </div>
+                    <div className="mt-2 flex gap-4 text-sm">
+                      <button
+                        type="button"
+                        className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        onClick={() => openEdit(review)}
+                      >
+                        Editar
+                      </button>
+                      <button
+                        type="button"
+                        className="text-muted-foreground underline-offset-4 hover:text-foreground hover:underline"
+                        onClick={() => setReviewToDelete(review)}
+                      >
+                        Eliminar
+                      </button>
                     </div>
-                  </CardContent>
-                </Card>
-              )
-            })}
-          </div>
+                  </li>
+                )
+              })}
+            </ul>
 
-          {totalPages > 1 && (
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs text-muted-foreground">
-                Página {page + 1} de {totalPages}
-              </span>
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page <= 0 || loading}
-                  onClick={() => void load(page - 1)}
-                >
-                  Anterior
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  disabled={page + 1 >= totalPages || loading}
-                  onClick={() => void load(page + 1)}
-                >
-                  Siguiente
-                </Button>
+            {totalPages > 1 && (
+              <div className="mt-8 flex items-center justify-between gap-3">
+                <span className="text-xs text-muted-foreground">
+                  Página {page + 1} de {totalPages}
+                </span>
+                <div className="flex gap-2">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={page <= 0 || loading}
+                    onClick={() => void load(page - 1)}
+                  >
+                    Anterior
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    disabled={page + 1 >= totalPages || loading}
+                    onClick={() => void load(page + 1)}
+                  >
+                    Siguiente
+                  </Button>
+                </div>
               </div>
-            </div>
-          )}
-        </>
-      )}
+            )}
+          </>
+        )}
+      </div>
 
       {/* Editar reseña */}
       <Dialog open={editing != null} onOpenChange={(open) => { if (!open) closeEdit() }}>
@@ -328,7 +310,7 @@ export function MyReviews({ headingLevel = 1 }: { headingLevel?: 1 | 2 }) {
               Cancelar
             </Button>
             <Button onClick={() => void saveEdit()} disabled={saving} className="gap-2">
-              {saving ? <Loader2 className="size-4 animate-spin" /> : <Star className="size-4" />}
+              {saving && <Loader2 className="size-4 animate-spin" />}
               Guardar cambios
             </Button>
           </DialogFooter>

@@ -29,6 +29,7 @@ import { getImageUrl, type Product, type ProductImage } from "@/lib/services/pro
 import { FREE_SHIPPING_THRESHOLD, SHIPPING_FEE, type CartItem, type LinkedCard } from "@/lib/portal-store"
 import type { CouponAssignment } from "@/lib/services/couponService"
 import { ClientCouponList } from "@/components/portal/client-coupon-list"
+import { isCouponPurchaseError } from "@/lib/services/saleService"
 
 interface CheckoutDialogProps {
   open: boolean
@@ -39,6 +40,8 @@ interface CheckoutDialogProps {
   formatCurrency: (amount: number) => string
   linkedCard: LinkedCard | null
   couponCode: string | null
+  /** Mensaje del backend si rechazó el cupón al comprar. */
+  couponError?: string | null
   onCouponChange: (code: string | null) => void
   onLinkCard: () => void
   onPurchase: (card: LinkedCard) => Promise<void>
@@ -54,6 +57,7 @@ export function CheckoutDialog({
   formatCurrency,
   linkedCard,
   couponCode,
+  couponError = null,
   onCouponChange,
   onLinkCard,
   onPurchase,
@@ -99,8 +103,9 @@ export function CheckoutDialog({
     setIsSubmitting(true)
     try {
       await onPurchase(linkedCard)
-    } catch {
-      setStep(1)
+    } catch (error) {
+      // Si falló por el cupón, vuelve al resumen donde se ve el mensaje.
+      setStep(isCouponPurchaseError(error) ? 0 : 1)
     } finally {
       setIsSubmitting(false)
     }
@@ -142,7 +147,7 @@ export function CheckoutDialog({
                       <div className="relative size-12 shrink-0 overflow-hidden rounded-lg bg-muted">
                         {thumb && (thumb.url || thumb.filePath) ? (
                           <Image
-                            src={getImageUrl(thumb)}
+                            src={getImageUrl(thumb, 96)}
                             alt={product.name}
                             fill
                             className="object-contain p-1"
@@ -172,12 +177,16 @@ export function CheckoutDialog({
             {/* Cupón */}
             <div className="mt-4">
               {couponCode ? (
-                <div className="flex items-center justify-between rounded-xl border border-primary/30 bg-primary/5 px-3 py-2.5">
+                <div className={`flex items-center justify-between rounded-xl border px-3 ${couponError ? "border-destructive/40 bg-destructive/5" : "border-primary/30 bg-primary/5"} py-2.5`}>
                   <div className="flex items-center gap-2">
                     <BadgePercent className="size-4 shrink-0 text-primary" />
                     <div>
                       <p className="text-xs font-bold text-foreground">{couponCode}</p>
-                      <p className="text-[10px] text-muted-foreground">Se validará al comprar</p>
+                      {couponError ? (
+                        <p role="alert" className="text-[11px] text-destructive">{couponError}</p>
+                      ) : (
+                        <p className="text-[10px] text-muted-foreground">Se validará al comprar</p>
+                      )}
                     </div>
                   </div>
                   <button

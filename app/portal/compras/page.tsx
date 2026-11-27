@@ -224,9 +224,9 @@ export default function ComprasPage() {
 
       {/* ── Controles de paginación (size + orden enviados al backend) ── */}
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-3">
+        <div className="flex min-w-0 items-center gap-3">
           <Select value={String(sizePage)} onValueChange={(val) => setSizePage(Number(val))}>
-            <SelectTrigger className="w-[140px]">
+            <SelectTrigger className="w-[8.5rem] shrink-0">
               <SelectValue placeholder="Mostrar..." />
             </SelectTrigger>
             <SelectContent>
@@ -236,7 +236,7 @@ export default function ComprasPage() {
             </SelectContent>
           </Select>
           <Select value={sort} onValueChange={(val) => setSort(val as HistorySort)}>
-            <SelectTrigger className="w-[190px]">
+            <SelectTrigger className="min-w-0 flex-1 sm:w-[190px] sm:flex-none">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>

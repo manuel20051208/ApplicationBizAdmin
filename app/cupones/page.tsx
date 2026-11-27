@@ -102,6 +102,9 @@ export default function CuponesPage() {
   const [unlimitedQuantity, setUnlimitedQuantity] = useState(false)
   const [expiresAt, setExpiresAt] = useState("")
   const [allClients, setAllClients] = useState(true)
+  // Público = sin asignaciones: cualquiera con el código, 1 uso por cliente.
+  // Con clientes = exclusivo: solo los asignados, hasta su usageLimit.
+  const [isPublic, setIsPublic] = useState(false)
   const [selectedClients, setSelectedClients] = useState<number[]>([])
   const [usageLimit, setUsageLimit] = useState("")
   const [usageLimitMode, setUsageLimitMode] = useState<"global" | "custom">("global")
@@ -214,9 +217,10 @@ export default function CuponesPage() {
     const overridesOk = usageLimitMode === "custom"
       ? Object.values(clientLimits).every((raw) => raw.trim() === "" || parseUsageLimit(raw) != null)
       : true
-    const usageOk = editingCoupon != null || editingShCoupon != null || (globalLimitOk && overridesOk)
-    return Boolean(code.trim() && expiresAt && value > 0 && value <= 100 && (unlimitedQuantity || uses > 0) && effectiveCount > 0 && (allClients || selectedClients.length > 0) && usageOk)
-  }, [code, discount, quantity, unlimitedQuantity, expiresAt, effectiveCount, allClients, selectedClients.length, editingCoupon, editingShCoupon, usageLimit, usageLimitMode, clientLimits])
+    const isEditing = editingCoupon != null || editingShCoupon != null
+    const audienceOk = isEditing || isPublic || ((allClients || selectedClients.length > 0) && globalLimitOk && overridesOk)
+    return Boolean(code.trim() && expiresAt && value > 0 && value <= 100 && (unlimitedQuantity || uses > 0) && effectiveCount > 0 && audienceOk)
+  }, [code, discount, quantity, unlimitedQuantity, expiresAt, effectiveCount, allClients, selectedClients.length, editingCoupon, editingShCoupon, usageLimit, usageLimitMode, clientLimits, isPublic])
 
   const resetForm = () => {
     setCode("")
@@ -228,6 +232,7 @@ export default function CuponesPage() {
     setAllProducts(true)
     setProductLimit("")
     setAllClients(true)
+    setIsPublic(false)
     setSelectedClients([])
     setUsageLimit("")
     setUsageLimitMode("global")
@@ -314,7 +319,7 @@ export default function CuponesPage() {
             productIds: effectiveProductIds,
           })
         const globalLimit = parseUsageLimit(usageLimit)
-        const assignRequests = usageLimitMode === "custom"
+        const assignRequests = isPublic ? [] : usageLimitMode === "custom"
           ? (() => {
               const targets = allClients ? clients.map((c) => Number(c.id)) : selectedClients
               const byLimit = new Map<number, number[]>()
@@ -591,10 +596,31 @@ export default function CuponesPage() {
 
                   <div className="space-y-3 rounded-xl border border-border bg-muted/20 p-3">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="flex min-w-0 items-center gap-2">
-                        <Label>Clientes</Label>
-                        <span className="truncate text-xs text-muted-foreground">{allClients ? "Todos" : `${selectedClients.length} seleccionados`}</span>
+                      <Label>Quién puede usarlo</Label>
+                      <div className="inline-flex rounded-lg border border-border bg-muted/20 p-0.5">
+                        <button
+                          type="button"
+                          aria-pressed={isPublic}
+                          onClick={() => setIsPublic(true)}
+                          className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${isPublic ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                        >
+                          Público
+                        </button>
+                        <button
+                          type="button"
+                          aria-pressed={!isPublic}
+                          onClick={() => setIsPublic(false)}
+                          className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors ${!isPublic ? "bg-background text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"}`}
+                        >
+                          Clientes
+                        </button>
                       </div>
+                    </div>
+                    {isPublic ? (
+                      <p className="text-xs text-muted-foreground">Cualquiera con el código, 1 vez por cliente.</p>
+                    ) : (<>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="truncate text-xs text-muted-foreground">Exclusivo · {allClients ? "todos los clientes" : `${selectedClients.length} seleccionados`}</span>
                       <Button type="button" size="sm" variant={allClients ? "default" : "outline"} onClick={() => { setAllClients(true); setSelectedClients([]) }}>Todos</Button>
                     </div>
                     <div className="grid gap-2">
@@ -645,6 +671,7 @@ export default function CuponesPage() {
                         </label>
                       })}
                     </div>
+                    </>)}
                   </div>
 
                   <Button type="submit" className="w-full gap-2" disabled={saving || loading || !canSubmit}>
@@ -731,7 +758,7 @@ export default function CuponesPage() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Send className="size-5" /> Enviar cupón</DialogTitle>
             <DialogDescription>
-              Envía <span className="font-mono font-semibold text-foreground">{couponToSend ? (couponToSend.isSh ? (couponToSend.coupon as ShProductCoupon).shCuponCode : (couponToSend.coupon as ProductCoupon).cuponCode) : ""}</span> a un cliente. Si ya lo tiene, no se duplica.
+              Envía <span className="font-mono font-semibold text-foreground">{couponToSend ? (couponToSend.isSh ? (couponToSend.coupon as ShProductCoupon).shCuponCode : (couponToSend.coupon as ProductCoupon).cuponCode) : ""}</span> a un cliente. Si ya lo tiene, no se duplica. Si era público, pasa a ser exclusivo.
             </DialogDescription>
           </DialogHeader>
           <Label>Cliente</Label>
@@ -775,7 +802,11 @@ export default function CuponesPage() {
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2"><Users className="size-5" /> Clientes con el cupón {assignmentsCoupon ? <span className="font-mono font-semibold text-foreground">{assignmentsCoupon.couponCode}</span> : ""}</DialogTitle>
             <DialogDescription>
-              Usos por cliente.
+              {assignmentsCoupon && !loadingAssignments && !assignmentsError
+                ? assignmentsCoupon.rows.length > 0
+                  ? "Exclusivo: solo estos clientes, hasta su límite de usos."
+                  : "Público: cualquiera con el código, 1 vez por cliente."
+                : "Usos por cliente."}
             </DialogDescription>
           </DialogHeader>
           {assignmentsCoupon && !loadingAssignments && assignmentsCoupon.rows.length > 0 && (
@@ -807,8 +838,8 @@ export default function CuponesPage() {
           ) : assignmentsCoupon && assignmentsCoupon.rows.length === 0 ? (
             <div className="rounded-xl border border-dashed border-border px-4 py-10 text-center">
               <Users className="mx-auto mb-3 size-8 text-muted-foreground" />
-              <p className="font-medium">Aún no hay clientes asignados</p>
-              <p className="mt-1 text-sm text-muted-foreground">Envía el cupón o créalo con clientes.</p>
+              <p className="font-medium">Sin clientes asignados</p>
+              <p className="mt-1 text-sm text-muted-foreground">Al enviarlo a un cliente se vuelve exclusivo.</p>
             </div>
           ) : assignmentsCoupon ? (
             <div className="max-h-80 space-y-2 overflow-y-auto pr-1">

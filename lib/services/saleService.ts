@@ -151,6 +151,48 @@ export interface PurchaseResponseDTO {
   items?: PurchaseItemView[];
 }
 
+/**
+ * Error de compra con el estado HTTP y el `message` del ApiError del backend
+ * (`{ timestamp, status, error, message, path }`), listo para mostrar tal cual.
+ */
+export class PurchaseError extends Error {
+  readonly status: number
+
+  constructor(status: number, message: string) {
+    super(message)
+    this.name = "PurchaseError"
+    this.status = status
+  }
+}
+
+async function toPurchaseError(res: Response): Promise<PurchaseError> {
+  const text = await res.text().catch(() => "")
+  let message = text.trim()
+  try {
+    const data: unknown = JSON.parse(text)
+    if (data && typeof data === "object") {
+      const body = data as Record<string, unknown>
+      const detail = body.message ?? body.error ?? body.detail
+      if (typeof detail === "string" && detail.trim()) message = detail.trim()
+    }
+  } catch {
+    // Cuerpo no JSON: se usa el texto plano.
+  }
+  return new PurchaseError(res.status, message || "No se pudo procesar la compra.")
+}
+
+/**
+ * True si el backend rechazó la compra por el cupón (403 exclusivo no asignado,
+ * 409 ya usado / usos agotados / expirado / no existe / no aplica).
+ */
+export function isCouponPurchaseError(error: unknown): error is PurchaseError {
+  return (
+    error instanceof PurchaseError &&
+    (error.status === 403 || error.status === 409) &&
+    /cup[oó]n/i.test(error.message)
+  )
+}
+
 export async function purchase(request: PurchaseRequestDTO): Promise<PurchaseResponseDTO> {
   const normalizedRequest = {
     clientId: Number(request.clientId),
@@ -174,6 +216,7 @@ export async function purchase(request: PurchaseRequestDTO): Promise<PurchaseRes
 
   const res = await fetchClient("api/sale/purchase", {
     method: "POST",
+    handleForbidden: true,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
     },
@@ -181,8 +224,7 @@ export async function purchase(request: PurchaseRequestDTO): Promise<PurchaseRes
   })
 
   if (!res.ok) {
-    const text = await res.text();
-    throw new Error(`Error al procesar la compra: ${text}`);
+    throw await toPurchaseError(res);
   }
 
   const contentType = res.headers.get("content-type");

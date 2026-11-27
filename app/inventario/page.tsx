@@ -883,7 +883,7 @@ for (const file of Array.from(files)) {
                         const previewImage = storePreview.images.find((img) => Boolean(img?.url || img?.filePath))
                         return previewImage ? (
                           <Image
-                            src={getImageUrl(previewImage)}
+                            src={getImageUrl(previewImage, 416)}
                             alt={storePreview.name}
                             fill
                             className="object-contain p-1"

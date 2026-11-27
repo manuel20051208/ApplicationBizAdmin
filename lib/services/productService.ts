@@ -187,7 +187,7 @@ export function getImageUrl(imageOrPath: ProductImage | string, width?: number):
     if (imageOrPath.url) {
       return optimizeCloudinaryUrl(resolveMediaUrl(imageOrPath.url), { width });
     }
-    return getImageUrl(imageOrPath.filePath ?? "");
+    return getImageUrl(imageOrPath.filePath ?? "", width);
   }
 
   const filePath = toProxiedUploadPath(imageOrPath);

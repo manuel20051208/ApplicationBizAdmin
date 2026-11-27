@@ -31,6 +31,7 @@ import {
 } from "@/components/ui/sidebar"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
+import { isProfileStorageChange } from "@/lib/auth/session"
 import { fetchAdminProfile, getProfilePhotoUrl } from "@/lib/services/adminService"
 
 import { warmCache, CACHE_KEYS, CACHE_TTL } from "@/lib/api/apiCache"
@@ -158,12 +159,17 @@ export function AppSidebar() {
       loadUserData()
     }
 
+    // Solo recargar si otra pestaña cambió el perfil (no por cada toque de actividad).
+    const handleStorage = (event: StorageEvent) => {
+      if (isProfileStorageChange(event)) loadUserData()
+    }
+
     window.addEventListener("user-profile-updated", handleProfileUpdate)
-    window.addEventListener("storage", handleProfileUpdate)
+    window.addEventListener("storage", handleStorage)
 
     return () => {
       window.removeEventListener("user-profile-updated", handleProfileUpdate)
-      window.removeEventListener("storage", handleProfileUpdate)
+      window.removeEventListener("storage", handleStorage)
     }
   }, [])
 

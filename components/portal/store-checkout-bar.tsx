@@ -15,7 +15,7 @@ import {
 import { toast } from "sonner"
 import { getStoredUser } from "@/lib/services/authService"
 import { type Product, type ProductImage } from "@/lib/services/productService"
-import { purchase, type PurchaseRequestDTO, type PurchaseResponseDTO } from "@/lib/services/saleService"
+import { isCouponPurchaseError, PurchaseError, purchase, type PurchaseRequestDTO, type PurchaseResponseDTO } from "@/lib/services/saleService"
 import {
   getLinkedCard,
   FREE_SHIPPING_THRESHOLD,
@@ -65,6 +65,8 @@ export function StoreCheckoutBar({
   const [linkedCard, setLinkedCard] = useState<LinkedCard | null>(null)
   const [lastOrderId, setLastOrderId] = useState<string | null>(null)
   const [couponCode, setCouponCode] = useState<string | null>(null)
+  // Mensaje del backend cuando rechaza el cupón (403/409); se muestra inline.
+  const [couponError, setCouponError] = useState<string | null>(null)
   const [clientCoupons, setClientCoupons] = useState<CouponAssignment[]>([])
   const [lastPurchase, setLastPurchase] = useState<PurchaseResponseDTO | null>(null)
 
@@ -99,6 +101,7 @@ export function StoreCheckoutBar({
 
   const handleCouponChange = (next: string | null) => {
     setCouponCode(next)
+    setCouponError(null)
   }
 
   // La barra permanece visible al principio y se oculta hacia abajo después
@@ -203,6 +206,7 @@ const request: PurchaseRequestDTO = {
 
       onCartChange([])
       setCouponCode(null)
+      setCouponError(null)
 
       setLastPurchase(response)
       setLastOrderId(String(orderId))
@@ -221,25 +225,23 @@ const request: PurchaseRequestDTO = {
       setSuccessOpen(true)
       return
 
-    } catch (err: any) {
+    } catch (err: unknown) {
       console.error("Error al ejecutar compra:", err)
-      
-      try {
-        // Intentar parsear el error JSON del backend
-        const errorString = err.message.replace("Error al procesar la compra: ", "")
-        const errorJson = JSON.parse(errorString)
-        
-        if (errorJson.status === 402 || errorJson.message?.includes("tarjeta activa")) {
-          // El cliente no tiene una tarjeta activa o el pago es requerido.
-          // Forzamos a que vuelva a vincular/crear una tarjeta.
-          setLinkCardOpen(true)
-          return
-        }
-      } catch (e) {
-        // Si falla el parseo, continuamos con el alert normal
+
+      // Cupón rechazado: el mensaje se muestra junto al cupón, sin toast.
+      if (isCouponPurchaseError(err)) {
+        setCouponError(err.message)
+        throw err
       }
 
-      toast.error(`Hubo un error al procesar la compra: ${err.message}`)
+      if (err instanceof PurchaseError && (err.status === 402 || err.message.includes("tarjeta activa"))) {
+        // El cliente no tiene una tarjeta activa: debe vincular una.
+        setLinkCardOpen(true)
+        return
+      }
+
+      const message = err instanceof Error ? err.message : "Inténtalo de nuevo."
+      toast.error(`No se pudo procesar la compra: ${message}`)
       throw err
     }
   }
@@ -255,7 +257,7 @@ const request: PurchaseRequestDTO = {
   return (
     <>
       {portalMounted && createPortal(
-        <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[120] flex justify-center px-2 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-3">
+        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[120] flex justify-center px-2 pb-2 pt-2 sm:px-3 md:bottom-0 md:pb-[max(1rem,env(safe-area-inset-bottom))]">
         {barCollapsed ? (
           <Button
             type="button"
@@ -315,6 +317,7 @@ const request: PurchaseRequestDTO = {
         onRemove={removeFromCart}
         formatCurrency={formatCurrency}
         couponCode={couponCode}
+        couponError={couponError}
         onCouponChange={handleCouponChange}
         clientCoupons={clientCoupons}
       />
@@ -328,6 +331,7 @@ const request: PurchaseRequestDTO = {
         formatCurrency={formatCurrency}
         linkedCard={linkedCard}
         couponCode={couponCode}
+        couponError={couponError}
         onCouponChange={handleCouponChange}
         onLinkCard={() => setLinkCardOpen(true)}
         onPurchase={(card) => simulatePurchase(card)}
