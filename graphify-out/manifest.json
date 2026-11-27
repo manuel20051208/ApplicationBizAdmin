@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "app/configuracion/page.tsx": {
-    "mtime": 1789541892.7445643,
-    "ast_hash": "beb48df068683bb00aca60cb25cc34ad",
+    "mtime": 1795742888.4553878,
+    "ast_hash": "0c898cc42087158f92c13bbcd9ab1633",
     "semantic_hash": ""
   },
   "app/inventario/page.tsx": {
@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/portal/configuracion/page.tsx": {
-    "mtime": 1793827304.628192,
-    "ast_hash": "84ee65ee7881625a7efa731a7a64e070",
+    "mtime": 1795742917.0095239,
+    "ast_hash": "8e78ce8a090e2bc6c739d6c8575fa597",
     "semantic_hash": ""
   },
   "app/portal/layout.tsx": {
@@ -280,8 +280,8 @@
     "semantic_hash": ""
   },
   "lib/api-errors.tsx": {
-    "mtime": 1795734331.498433,
-    "ast_hash": "822af94fe5831a8902d2d522969e1c33",
+    "mtime": 1795742874.233112,
+    "ast_hash": "fc71539b828becd22e9c4ad03c16e3cd",
     "semantic_hash": ""
   },
   "lib/api/httpClient.ts": {
@@ -310,8 +310,8 @@
     "semantic_hash": ""
   },
   "lib/services/adminService.ts": {
-    "mtime": 1794487748.5570376,
-    "ast_hash": "b113c907be90b137f7acd3ace2ed8563",
+    "mtime": 1795742888.4152324,
+    "ast_hash": "c89ddfb285325ecb227703df69ddc92c",
     "semantic_hash": ""
   },
   "lib/services/authService.ts": {
@@ -320,8 +320,8 @@
     "semantic_hash": "7bde27c9a80a91d48daf7afe2704d839"
   },
   "lib/services/clientService.ts": {
-    "mtime": 1789581135.675236,
-    "ast_hash": "cf2cc03a5a5fb6a6ce68522256741b67",
+    "mtime": 1795742874.2346513,
+    "ast_hash": "2a658285415460c2a9e1ec1625519671",
     "semantic_hash": ""
   },
   "lib/services/cloudinaryService.ts": {
@@ -350,13 +350,13 @@
     "semantic_hash": "d5fc3afa79f0c3df711898805e5da7b2"
   },
   "next-env.d.ts": {
-    "mtime": 1795734475.2256947,
+    "mtime": 1795742947.5870144,
     "ast_hash": "29f60a376e12bf72b67d4994fcc84214",
     "semantic_hash": "29f60a376e12bf72b67d4994fcc84214"
   },
   "next.config.mjs": {
-    "mtime": 1789361128.6864033,
-    "ast_hash": "a2d9e882726a0ea48d751e3b11b29f6e",
+    "mtime": 1795741768.538751,
+    "ast_hash": "5da2a98760de40e1333c0ed67b5f46eb",
     "semantic_hash": ""
   },
   "package.json": {
@@ -535,8 +535,8 @@
     "semantic_hash": ""
   },
   "lib/config.ts": {
-    "mtime": 1789363421.5867286,
-    "ast_hash": "a10444cc9d195f99ffc61b269a822a37",
+    "mtime": 1795741768.4799006,
+    "ast_hash": "f7c21568cdda9fd018468c6eb21046bd",
     "semantic_hash": ""
   },
   "lib/coupons.ts": {
@@ -650,8 +650,8 @@
     "semantic_hash": ""
   },
   "README.md": {
-    "mtime": 1795734443.317942,
-    "ast_hash": "63a70a326249fb2ee27ce06e8862ed5b",
+    "mtime": 1795742932.8814166,
+    "ast_hash": "039e9e91231786a4b391d5f4078861fb",
     "semantic_hash": ""
   },
   "docs/cupones.md": {

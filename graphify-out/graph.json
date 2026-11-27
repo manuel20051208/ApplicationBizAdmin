@@ -3391,7 +3391,7 @@
       "label": "readBackendMessage()",
       "file_type": "code",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -3399,7 +3399,7 @@
       "label": "getLoginErrorMessage()",
       "file_type": "code",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -3407,7 +3407,7 @@
       "label": "getRegisterErrorMessage()",
       "file_type": "code",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "_origin": "ast"
     },
     {
@@ -3415,7 +3415,7 @@
       "label": "getNetworkErrorMessage()",
       "file_type": "code",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "_origin": "ast"
     },
     {
@@ -3423,7 +3423,7 @@
       "label": "triggerOfflineNotification()",
       "file_type": "code",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L67",
+      "source_location": "L68",
       "_origin": "ast"
     },
     {
@@ -4499,19 +4499,11 @@
       "_origin": "ast"
     },
     {
-      "id": "lib_services_adminservice_updateprofilephotourl",
-      "label": "updateProfilePhotoUrl()",
-      "file_type": "code",
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L157",
-      "_origin": "ast"
-    },
-    {
       "id": "lib_services_adminservice_updatecolortypes",
       "label": "updateColorTypes()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L181",
+      "source_location": "L156",
       "_origin": "ast"
     },
     {
@@ -4519,7 +4511,7 @@
       "label": "uploadProfilePhoto()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L197",
+      "source_location": "L166",
       "_origin": "ast"
     },
     {
@@ -4527,7 +4519,7 @@
       "label": "getProfilePhotoUrl()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L215",
+      "source_location": "L184",
       "_origin": "ast"
     },
     {
@@ -4535,7 +4527,7 @@
       "label": "fetchDashboardData()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L233",
+      "source_location": "L202",
       "_origin": "ast"
     },
     {
@@ -4543,7 +4535,7 @@
       "label": "fetchDashboardExcel()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L248",
+      "source_location": "L217",
       "_origin": "ast"
     },
     {
@@ -4551,7 +4543,7 @@
       "label": "fetchDashboardPdf()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L260",
+      "source_location": "L229",
       "_origin": "ast"
     },
     {
@@ -4559,7 +4551,7 @@
       "label": "fetchDashboardSum()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L268",
+      "source_location": "L237",
       "_origin": "ast"
     },
     {
@@ -4567,7 +4559,7 @@
       "label": "fetchBestClients()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L273",
+      "source_location": "L242",
       "_origin": "ast"
     },
     {
@@ -4575,7 +4567,7 @@
       "label": "fetchBestProducts()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L279",
+      "source_location": "L248",
       "_origin": "ast"
     },
     {
@@ -4583,7 +4575,7 @@
       "label": "fetchDashboardStock()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L285",
+      "source_location": "L254",
       "_origin": "ast"
     },
     {
@@ -4591,7 +4583,7 @@
       "label": "fetchDashboardClientCount()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L290",
+      "source_location": "L259",
       "_origin": "ast"
     },
     {
@@ -4599,7 +4591,7 @@
       "label": "MONTH_LABELS",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L295",
+      "source_location": "L264",
       "_origin": "ast"
     },
     {
@@ -4607,7 +4599,7 @@
       "label": "RevenueDataPoint",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L300",
+      "source_location": "L269",
       "_origin": "ast"
     },
     {
@@ -4615,7 +4607,7 @@
       "label": "fetchDashboardGraphic()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L305",
+      "source_location": "L274",
       "_origin": "ast"
     },
     {
@@ -4623,7 +4615,7 @@
       "label": "fetchDashboardLatestSales()",
       "file_type": "code",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L313",
+      "source_location": "L282",
       "_origin": "ast"
     },
     {
@@ -4703,7 +4695,7 @@
       "label": "ClientsSummaryView",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "_origin": "ast"
     },
     {
@@ -4711,7 +4703,7 @@
       "label": "ClientsSummaryPage",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L27",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -4719,7 +4711,7 @@
       "label": "normalizeClientsPage()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L38",
+      "source_location": "L39",
       "_origin": "ast"
     },
     {
@@ -4727,7 +4719,7 @@
       "label": "fetchClientsSummary()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L69",
+      "source_location": "L70",
       "_origin": "ast"
     },
     {
@@ -4735,7 +4727,7 @@
       "label": "fetchClientsSummaryPage()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L88",
+      "source_location": "L89",
       "_origin": "ast"
     },
     {
@@ -4743,7 +4735,7 @@
       "label": "fetchClientsSummaryByName()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L95",
+      "source_location": "L96",
       "_origin": "ast"
     },
     {
@@ -4751,7 +4743,7 @@
       "label": "fetchClientsSummaryByEmail()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L103",
+      "source_location": "L104",
       "_origin": "ast"
     },
     {
@@ -4759,7 +4751,7 @@
       "label": "PaymentCardRequestDTO",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L113",
+      "source_location": "L114",
       "_origin": "ast"
     },
     {
@@ -4767,7 +4759,7 @@
       "label": "PaymentCardResponseDTO",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L120",
+      "source_location": "L121",
       "_origin": "ast"
     },
     {
@@ -4775,7 +4767,7 @@
       "label": "addPaymentCard()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L130",
+      "source_location": "L131",
       "_origin": "ast"
     },
     {
@@ -4783,7 +4775,7 @@
       "label": "getPaymentCards()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L139",
+      "source_location": "L140",
       "_origin": "ast"
     },
     {
@@ -4791,7 +4783,7 @@
       "label": "updatePaymentCardStatus()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L145",
+      "source_location": "L146",
       "_origin": "ast"
     },
     {
@@ -4799,7 +4791,7 @@
       "label": "PaymentCardInProfile",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L159",
+      "source_location": "L160",
       "_origin": "ast"
     },
     {
@@ -4807,7 +4799,7 @@
       "label": "ClientProfile",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L168",
+      "source_location": "L169",
       "_origin": "ast"
     },
     {
@@ -4815,7 +4807,7 @@
       "label": "fetchClientProfile()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L180",
+      "source_location": "L181",
       "_origin": "ast"
     },
     {
@@ -4823,7 +4815,7 @@
       "label": "ClientUpdatePayload",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L186",
+      "source_location": "L191",
       "_origin": "ast"
     },
     {
@@ -4831,7 +4823,23 @@
       "label": "updateClientProfile()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L195",
+      "source_location": "L199",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_clientservice_changepasswordpayload",
+      "label": "ChangePasswordPayload",
+      "file_type": "code",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L211",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_clientservice_changeclientpassword",
+      "label": "changeClientPassword()",
+      "file_type": "code",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L221",
       "_origin": "ast"
     },
     {
@@ -4839,7 +4847,7 @@
       "label": "updateClientColorTypes()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L208",
+      "source_location": "L235",
       "_origin": "ast"
     },
     {
@@ -4847,7 +4855,7 @@
       "label": "ClientHistoryProjection",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L218",
+      "source_location": "L249",
       "_origin": "ast"
     },
     {
@@ -4855,7 +4863,7 @@
       "label": "ClientHistoryPage",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L244",
+      "source_location": "L275",
       "_origin": "ast"
     },
     {
@@ -4863,7 +4871,7 @@
       "label": "HistorySort",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L256",
+      "source_location": "L287",
       "_origin": "ast"
     },
     {
@@ -4871,7 +4879,7 @@
       "label": "fetchClientHistoryPage()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L258",
+      "source_location": "L289",
       "_origin": "ast"
     },
     {
@@ -4879,7 +4887,7 @@
       "label": "fetchClientHistory()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L297",
+      "source_location": "L328",
       "_origin": "ast"
     },
     {
@@ -4887,7 +4895,7 @@
       "label": "uploadClientProfilePhoto()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L309",
+      "source_location": "L340",
       "_origin": "ast"
     },
     {
@@ -4895,7 +4903,7 @@
       "label": "fetchClientProfilePhotoBlobUrl()",
       "file_type": "code",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L328",
+      "source_location": "L359",
       "_origin": "ast"
     },
     {
@@ -6779,11 +6787,19 @@
       "_origin": "ast"
     },
     {
+      "id": "readme_perfil_y_contraseña",
+      "label": "Perfil y contraseña",
+      "file_type": "document",
+      "source_file": "README.md",
+      "source_location": "L74",
+      "_origin": "ast"
+    },
+    {
       "id": "readme_verificación",
       "label": "Verificación",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L74",
+      "source_location": "L91",
       "_origin": "ast"
     },
     {
@@ -6791,7 +6807,7 @@
       "label": "Despliegue",
       "file_type": "document",
       "source_file": "README.md",
-      "source_location": "L85",
+      "source_location": "L102",
       "_origin": "ast"
     },
     {
@@ -8520,17 +8536,6 @@
     {
       "source": "app_configuracion_page",
       "target": "lib_services_adminservice_updateadminprofile",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L58",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page",
-      "target": "lib_services_adminservice_updateprofilephotourl",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -12460,6 +12465,17 @@
     {
       "source": "app_portal_configuracion_page",
       "target": "lib_services_clientservice_updateclientcolortypes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page",
+      "target": "lib_services_clientservice_changeclientpassword",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -25106,7 +25122,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25116,7 +25132,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25126,7 +25142,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L50",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25136,7 +25152,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25147,7 +25163,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25157,7 +25173,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L67",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25168,7 +25184,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25179,29 +25195,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
-      "source_location": "L45",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "lib_api_errors_getregistererrormessage",
       "target": "lib_api_errors_isbackendunreachableresponse",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/api-errors.tsx",
-      "source_location": "L51",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_api_errors_getregistererrormessage",
-      "target": "lib_api_errors_readbackendmessage",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api-errors.tsx",
       "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_api_errors_getregistererrormessage",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/api-errors.tsx",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27419,21 +27435,11 @@
     },
     {
       "source": "lib_services_adminservice",
-      "target": "lib_services_adminservice_updateprofilephotourl",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L157",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_adminservice",
       "target": "lib_services_adminservice_updatecolortypes",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L181",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27443,7 +27449,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L197",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27453,7 +27459,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L215",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27463,7 +27469,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L233",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27473,7 +27479,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L248",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27483,7 +27489,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L260",
+      "source_location": "L229",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27493,7 +27499,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L268",
+      "source_location": "L237",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27503,7 +27509,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L273",
+      "source_location": "L242",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27513,7 +27519,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L279",
+      "source_location": "L248",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27523,7 +27529,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L285",
+      "source_location": "L254",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27533,7 +27539,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L290",
+      "source_location": "L259",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27543,7 +27549,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L295",
+      "source_location": "L264",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27553,7 +27559,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L300",
+      "source_location": "L269",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27563,7 +27569,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L305",
+      "source_location": "L274",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27573,18 +27579,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L313",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_adminservice_updateprofilephotourl",
-      "target": "lib_services_adminservice_fetchadminprofile",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L162",
+      "source_location": "L282",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27595,7 +27590,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L182",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_adminservice_updatecolortypes",
+      "target": "lib_services_adminservice_updateadminprofile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/adminService.ts",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27606,7 +27612,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L269",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27617,7 +27623,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L286",
+      "source_location": "L255",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27628,7 +27634,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L291",
+      "source_location": "L260",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27639,7 +27645,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L306",
+      "source_location": "L275",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27650,7 +27656,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L314",
+      "source_location": "L283",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28014,11 +28020,33 @@
     },
     {
       "source": "lib_services_clientservice",
+      "target": "lib_api_errors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice",
       "target": "lib_services_clientservice_clientssummaryview",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28028,7 +28056,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28038,7 +28066,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28048,7 +28076,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28058,7 +28086,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L88",
+      "source_location": "L89",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28068,7 +28096,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L95",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28078,7 +28106,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L103",
+      "source_location": "L104",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28088,7 +28116,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28098,7 +28126,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L120",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28108,7 +28136,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L130",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28118,7 +28146,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L139",
+      "source_location": "L140",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28128,7 +28156,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L145",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28138,7 +28166,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L159",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28148,7 +28176,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L168",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28158,7 +28186,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L180",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28168,7 +28196,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L186",
+      "source_location": "L191",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28178,7 +28206,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L195",
+      "source_location": "L199",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice",
+      "target": "lib_services_clientservice_changepasswordpayload",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L211",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice",
+      "target": "lib_services_clientservice_changeclientpassword",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L221",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28188,7 +28236,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L208",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28198,7 +28246,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L218",
+      "source_location": "L249",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28208,7 +28256,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L244",
+      "source_location": "L275",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28218,7 +28266,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L256",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28228,7 +28276,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L258",
+      "source_location": "L289",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28238,7 +28286,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L297",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28248,7 +28296,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L309",
+      "source_location": "L340",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28258,7 +28306,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L328",
+      "source_location": "L359",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28269,7 +28317,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28280,7 +28328,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L209",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28291,7 +28339,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L210",
+      "source_location": "L238",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28302,7 +28350,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L301",
+      "source_location": "L332",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31317,7 +31365,7 @@
     },
     {
       "source": "readme_bizadmin_frontend",
-      "target": "readme_verificación",
+      "target": "readme_perfil_y_contraseña",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
@@ -31327,11 +31375,21 @@
     },
     {
       "source": "readme_bizadmin_frontend",
+      "target": "readme_verificación",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "README.md",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "readme_bizadmin_frontend",
       "target": "readme_despliegue",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "README.md",
-      "source_location": "L85",
+      "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33235,25 +33293,13 @@
     },
     {
       "source": "app_configuracion_page_configuracionpage",
-      "target": "lib_services_adminservice_updateprofilephotourl",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L421",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page_configuracionpage",
       "target": "components_accent_color_provider_colortypefromaccent",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L462",
+      "source_location": "L459",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33265,7 +33311,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L465",
+      "source_location": "L462",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -33943,31 +33989,19 @@
     },
     {
       "source": "app_portal_configuracion_page_configuracionclientepage",
+      "target": "lib_services_clientservice_changeclientpassword",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L301",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page_configuracionclientepage",
       "target": "lib_services_clientservice_updateclientprofile",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L300",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_portal_configuracion_page_configuracionclientepage",
-      "target": "components_accent_color_provider_colortypefromaccent",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L330",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_portal_configuracion_page_configuracionclientepage",
-      "target": "lib_services_clientservice_updateclientcolortypes",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
@@ -33979,13 +34013,37 @@
     },
     {
       "source": "app_portal_configuracion_page_configuracionclientepage",
+      "target": "components_accent_color_provider_colortypefromaccent",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L362",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page_configuracionclientepage",
+      "target": "lib_services_clientservice_updateclientcolortypes",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L364",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page_configuracionclientepage",
       "target": "lib_services_clientservice_updatepaymentcardstatus",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L634",
+      "source_location": "L666",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35526,42 +35584,6 @@
       "_origin": "ast"
     },
     {
-      "source": "lib_services_adminservice_updateprofilephotourl",
-      "target": "lib_auth_session_getstoreduser",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L158",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_adminservice_updateprofilephotourl",
-      "target": "lib_api_httpclient_fetchclient",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L164",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_adminservice_updatecolortypes",
-      "target": "lib_api_httpclient_fetchclient",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/services/adminService.ts",
-      "source_location": "L184",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
       "source": "lib_services_adminservice_uploadprofilephoto",
       "target": "lib_api_httpclient_fetchclient",
       "relation": "calls",
@@ -35569,7 +35591,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L201",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35581,7 +35603,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L218",
+      "source_location": "L187",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35593,7 +35615,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L218",
+      "source_location": "L187",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35605,7 +35627,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L234",
+      "source_location": "L203",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35617,7 +35639,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L249",
+      "source_location": "L218",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35629,7 +35651,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L261",
+      "source_location": "L230",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35641,7 +35663,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L274",
+      "source_location": "L243",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35653,7 +35675,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/adminService.ts",
-      "source_location": "L280",
+      "source_location": "L249",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35713,7 +35735,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L75",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35725,7 +35747,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L90",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35737,7 +35759,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L97",
+      "source_location": "L98",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35749,7 +35771,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35761,7 +35783,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L131",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35773,7 +35795,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L140",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35785,7 +35807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L150",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35797,7 +35819,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L181",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35809,7 +35831,43 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L196",
+      "source_location": "L200",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice_updateclientprofile",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L206",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice_changeclientpassword",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L222",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_clientservice_changeclientpassword",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/clientService.ts",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35821,7 +35879,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L265",
+      "source_location": "L296",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35833,7 +35891,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L313",
+      "source_location": "L344",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35845,7 +35903,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L329",
+      "source_location": "L360",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36721,7 +36779,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/clientService.ts",
-      "source_location": "L264",
+      "source_location": "L295",
       "weight": 1.0,
       "_origin": "ast"
     },

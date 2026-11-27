@@ -150,50 +150,19 @@ export interface BestProductRanking {
 }
 
 /**
- * Actualiza la foto de perfil del administrador enviando una URL externa
- * (puede ser de Google OAuth2 o de Cloudinary).
- * El backend la guarda en el campo profilePhoto del entity UserAdmin.
- */
-export async function updateProfilePhotoUrl(photoUrl: string): Promise<AdminProfile> {
-  const user = getStoredUser("admin");
-  if (!user?.id) throw new Error("Usuario no autenticado");
-
-  // Traemos el perfil actual para hacer un PATCH parcial sin pisar otros campos
-  const current = await fetchAdminProfile();
-
-  const res = await fetchClient(`api/user/modify`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      ...current,
-      profilePhoto: photoUrl,     // Cloudinary URL o URL de Google
-      profilePhotoUrl: photoUrl,  // También se guarda aquí para OAuth2
-    }),
-  });
-
-  if (!res.ok) throw new Error("Error al actualizar la foto de perfil");
-  return res.json();
-}
-
-/**
  * Actualiza el color de acento (field colorTypes -> enum ColorTypes) del administrador.
  * Trae el perfil actual para hacer un PATCH parcial sin pisar otros campos.
  */
 export async function updateColorTypes(colorTypes: string): Promise<AdminProfile> {
   const current = await fetchAdminProfile();
-
-  const res = await fetchClient(`api/user/modify`, {
-    method: "PATCH",
-    body: JSON.stringify({
-      ...current,
-      colorTypes,
-    }),
-  });
-
-  if (!res.ok) throw new Error("Error al actualizar el color de la interfaz");
-  return res.json();
+  // updateAdminProfile manda solo { fullName, email, phone, businessName, colorTypes }.
+  return updateAdminProfile({ ...current, colorTypes });
 }
 
-/** Sube la foto de perfil al backend; el backend se encarga de Cloudinary. */
+/**
+ * Sube la foto de perfil (multipart, campo `profilePhoto`). Es la única vía que
+ * guarda la foto: PATCH /api/user/modify la ignora.
+ */
 export async function uploadProfilePhoto(file: File): Promise<AdminProfile> {
   const formData = new FormData();
   formData.append("profilePhoto", file);

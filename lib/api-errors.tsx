@@ -12,7 +12,7 @@ export function isNetworkOrApiDown(error: unknown): boolean {
   return false
 }
 
-/** Respuesta HTTP cuando el backend no responde (proxy Next → :8080 caído) */
+/** Respuesta HTTP cuando el backend no responde (proxy Next → backend caído) */
 export function isBackendUnreachableResponse(response: Response): boolean {
   if (response.status === 0 || GATEWAY_STATUSES.includes(response.status)) {
     return true
@@ -22,7 +22,8 @@ export function isBackendUnreachableResponse(response: Response): boolean {
   return false
 }
 
-async function readBackendMessage(response: Response): Promise<string | null> {
+/** Lee el `message` del ApiError del backend (o el texto plano), si lo hay. */
+export async function readBackendMessage(response: Response): Promise<string | null> {
   try {
     const data = await response.json()
     if (typeof data === "string" && data.trim()) return data

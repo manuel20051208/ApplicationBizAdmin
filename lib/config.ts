@@ -15,13 +15,13 @@
  *
  * Si ni `BACKEND_API_URL` ni `NEXT_PUBLIC_API_URL` están definidas:
  *   - En producción el fallback es el backend real (https://bizadmin.duckdns.org).
- *   - En desarrollo el fallback sigue siendo http://localhost:8080 (backend local).
+ *   - En desarrollo el fallback es http://localhost:8081 (la API ya no usa el 8080).
  */
 
 const DEFAULT_BACKEND_URL =
   process.env.NODE_ENV === "production"
     ? "https://bizadmin.duckdns.org"
-    : "http://localhost:8080";
+    : "http://localhost:8081";
 
 /** Base vacía = las rutas usan prefijo `api/...` y Next rewrites al backend de config. */
 export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");

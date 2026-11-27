@@ -23,7 +23,7 @@ import {
 import { toast } from "sonner"
 import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
 import { toHttps, optimizeCloudinaryUrl } from "@/lib/config"
-import { fetchClientProfilePhotoBlobUrl, uploadClientProfilePhoto, getPaymentCards, updatePaymentCardStatus, fetchClientProfile, updateClientProfile, updateClientColorTypes, type PaymentCardResponseDTO } from "@/lib/services/clientService"
+import { fetchClientProfilePhotoBlobUrl, uploadClientProfilePhoto, getPaymentCards, updatePaymentCardStatus, fetchClientProfile, updateClientProfile, updateClientColorTypes, changeClientPassword, type PaymentCardResponseDTO } from "@/lib/services/clientService"
 import { AccentColorPicker, useAccentColor, accentIdFromColorType, colorTypeFromAccent, type AccentId } from "@/components/accent-color-provider"
 import {
   Dialog,
@@ -284,6 +284,38 @@ export default function ConfiguracionClientePage() {
     newPassword: "",
     confirmPassword: "",
   })
+  const [isChangingPassword, setIsChangingPassword] = useState(false)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
+
+  const canChangePassword = Boolean(security.currentPassword && security.newPassword && security.confirmPassword)
+
+  const handleChangePassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (security.newPassword !== security.confirmPassword) {
+      setPasswordError("Las contraseñas nuevas no coinciden")
+      return
+    }
+    setPasswordError(null)
+    setIsChangingPassword(true)
+    try {
+      await changeClientPassword({
+        currentPassword: security.currentPassword,
+        newPassword: security.newPassword,
+      })
+      setSecurity({ currentPassword: "", newPassword: "", confirmPassword: "" })
+      toast.success("Contraseña actualizada")
+    } catch (err) {
+      // El backend responde 400 con el motivo (contraseña actual incorrecta, etc.).
+      setPasswordError(err instanceof Error ? err.message : "No se pudo cambiar la contraseña")
+    } finally {
+      setIsChangingPassword(false)
+    }
+  }
+
+  const updateSecurityField = (field: keyof typeof security, value: string) => {
+    setSecurity((prev) => ({ ...prev, [field]: value }))
+    setPasswordError(null)
+  }
 
   const [notifications, setNotifications] = useState({
     orderUpdates: true,
@@ -320,7 +352,7 @@ export default function ConfiguracionClientePage() {
       toast.success("Perfil actualizado correctamente")
     } catch (err) {
       console.error("Error al guardar perfil:", err)
-      toast.error("No se pudo guardar el perfil")
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar el perfil")
     } finally {
       setIsSaving(false)
     }
@@ -679,11 +711,11 @@ export default function ConfiguracionClientePage() {
 
           {/* ============ SEGURIDAD ============ */}
           {activeTab === "seguridad" && (
-            <>
+            <form onSubmit={(e) => void handleChangePassword(e)} className="space-y-6">
               <Card className="border border-border bg-card">
                 <CardHeader>
                   <CardTitle className="text-lg text-foreground">Cambiar Contraseña</CardTitle>
-                  <CardDescription>Actualiza tu contraseña para mantener tu cuenta segura</CardDescription>
+                  <CardDescription>Mínimo 8 caracteres.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-5 max-w-md">
                   <div className="space-y-2">
@@ -692,7 +724,7 @@ export default function ConfiguracionClientePage() {
                       <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                       <Input type={showPassword ? "text" : "password"} className="pl-10 pr-10"
                         placeholder="••••••••" value={security.currentPassword}
-                        onChange={(e) => setSecurity({ ...security, currentPassword: e.target.value })} />
+                        autoComplete="current-password" onChange={(e) => updateSecurityField("currentPassword", e.target.value)} />
                       <button type="button" onClick={() => setShowPassword(!showPassword)}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                         {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
@@ -706,7 +738,7 @@ export default function ConfiguracionClientePage() {
                       <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                       <Input type="password" className="pl-10" placeholder="••••••••"
                         value={security.newPassword}
-                        onChange={(e) => setSecurity({ ...security, newPassword: e.target.value })} />
+                        autoComplete="new-password" minLength={8} onChange={(e) => updateSecurityField("newPassword", e.target.value)} />
                     </div>
                   </div>
                   <div className="space-y-2">
@@ -715,24 +747,22 @@ export default function ConfiguracionClientePage() {
                       <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                       <Input type="password" className="pl-10" placeholder="••••••••"
                         value={security.confirmPassword}
-                        onChange={(e) => setSecurity({ ...security, confirmPassword: e.target.value })} />
+                        autoComplete="new-password" onChange={(e) => updateSecurityField("confirmPassword", e.target.value)} />
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
-              {/* Remove hardcoded Metodos de Pago in Seguridad because we now use the Pagos tab */}
+              {passwordError && (
+                <p role="alert" className="text-sm text-destructive">{passwordError}</p>
+              )}
 
               <div className="flex justify-end">
-                <Button className="gap-2 px-8" onClick={handleSave} disabled={isSaving}>
-                  {isSaving ? (
-                    <><span className="size-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground" /> Guardando...</>
-                  ) : (
-                    <><Save className="size-4" /> Guardar Cambios</>
-                  )}
+                <Button type="submit" className="gap-2 px-8" disabled={!canChangePassword || isChangingPassword}>
+                  {isChangingPassword ? "Cambiando..." : "Cambiar contraseña"}
                 </Button>
               </div>
-            </>
+            </form>
           )}
 
           {/* ============ NOTIFICACIONES ============ */}

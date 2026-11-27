@@ -1,4 +1,5 @@
 import { fetchClient } from "../api/httpClient";
+import { readBackendMessage } from "../api-errors";
 
 const CLIENTS_SUMMARY_API = "api/client-show-summary";
 
@@ -183,10 +184,13 @@ export async function fetchClientProfile(): Promise<ClientProfile> {
   return res.json();
 }
 
+/**
+ * Body de PATCH /api/client/modify. La contraseña NO va aquí: se cambia con
+ * `changeClientPassword` (PATCH /api/client/change-password).
+ */
 export interface ClientUpdatePayload {
   fullName: string;
   email?: string;
-  password?: string;
   phone?: number | null;
   address?: string | null;
   colorTypes?: string;
@@ -197,8 +201,31 @@ export async function updateClientProfile(payload: ClientUpdatePayload): Promise
     method: "PATCH",
     body: JSON.stringify(payload),
   });
-  if (!res.ok) throw new Error("Error al actualizar perfil del cliente");
+  if (!res.ok) {
+    // 400 nombre vacío, 409 "El email ya esta registrado".
+    throw new Error((await readBackendMessage(res)) ?? "No se pudo guardar el perfil");
+  }
   return res.json();
+}
+
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+}
+
+/**
+ * Cambia la contraseña del cliente autenticado (204 sin cuerpo).
+ * Los errores llegan como 400 con un `message` listo para mostrar
+ * (contraseña actual incorrecta, menos de 8 caracteres, cuenta de Google…).
+ */
+export async function changeClientPassword(payload: ChangePasswordPayload): Promise<void> {
+  const res = await fetchClient("api/client/change-password", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error((await readBackendMessage(res)) ?? "No se pudo cambiar la contraseña");
+  }
 }
 
 /**
@@ -207,8 +234,12 @@ export async function updateClientProfile(payload: ClientUpdatePayload): Promise
  */
 export async function updateClientColorTypes(colorTypes: string): Promise<ClientProfile> {
   const current = await fetchClientProfile();
+  // Se reenvían los datos actuales para no vaciar campos en el PATCH.
   return updateClientProfile({
     fullName: current.fullName,
+    email: current.email,
+    phone: current.phone ?? null,
+    address: current.address ?? null,
     colorTypes,
   });
 }

@@ -105,8 +105,8 @@
     "semantic_hash": ""
   },
   "components/portal/cart-sheet.tsx": {
-    "mtime": 1794488245.171839,
-    "ast_hash": "7b4c8b549fbe70ab2167d0f59b1069c5",
+    "mtime": 1795734354.1310956,
+    "ast_hash": "8fab3f4954e34c88f21e6d4030cc7b0b",
     "semantic_hash": ""
   },
   "components/portal/credit-card-visual.tsx": {
@@ -125,8 +125,8 @@
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
-    "mtime": 1794488421.7583983,
-    "ast_hash": "6c88faab1f4a46090d17d891253ce6ee",
+    "mtime": 1795734347.8092704,
+    "ast_hash": "5375d09f7e6a60c373f8bf5be2167fff",
     "semantic_hash": ""
   },
   "components/session-provider.tsx": {
@@ -280,13 +280,13 @@
     "semantic_hash": ""
   },
   "lib/api-errors.tsx": {
-    "mtime": 1789178333.2981393,
-    "ast_hash": "f03c23c72399ca57a1de8e94500195da",
+    "mtime": 1795734331.498433,
+    "ast_hash": "822af94fe5831a8902d2d522969e1c33",
     "semantic_hash": ""
   },
   "lib/api/httpClient.ts": {
-    "mtime": 1787764900.6091359,
-    "ast_hash": "f6d3be6401c181a3189cb3a60656ca26",
+    "mtime": 1795734331.496436,
+    "ast_hash": "96ac7b7f93bc456a1b522566e9d4f694",
     "semantic_hash": ""
   },
   "lib/auth/constants.ts": {
@@ -340,8 +340,8 @@
     "semantic_hash": ""
   },
   "lib/services/saleService.ts": {
-    "mtime": 1789539923.349849,
-    "ast_hash": "67ddc1ad6344f4dcf1ca13f3485ec831",
+    "mtime": 1795734331.497432,
+    "ast_hash": "0a53a35b1dcc6995185483f72da3590f",
     "semantic_hash": ""
   },
   "lib/utils.ts": {
@@ -350,7 +350,7 @@
     "semantic_hash": "d5fc3afa79f0c3df711898805e5da7b2"
   },
   "next-env.d.ts": {
-    "mtime": 1794488561.8471248,
+    "mtime": 1795734475.2256947,
     "ast_hash": "29f60a376e12bf72b67d4994fcc84214",
     "semantic_hash": "29f60a376e12bf72b67d4994fcc84214"
   },
@@ -430,8 +430,8 @@
     "semantic_hash": "1e533b7b4545d1d605144ce893afc601"
   },
   "app/cupones/page.tsx": {
-    "mtime": 1793422509.9361572,
-    "ast_hash": "3df14e233013edda11bb69357692731a",
+    "mtime": 1795734391.3128521,
+    "ast_hash": "889f592656d34a1eedea4ef6a7ba324a",
     "semantic_hash": ""
   },
   "app/portal/loading.tsx": {
@@ -440,8 +440,8 @@
     "semantic_hash": ""
   },
   "app/portal/producto/[id]/page.tsx": {
-    "mtime": 1794487748.514505,
-    "ast_hash": "f79480106eb58eabeafa32f72ac65d01",
+    "mtime": 1794488904.2551253,
+    "ast_hash": "ea8429b9eac5a7d9be839167a6fe915f",
     "semantic_hash": ""
   },
   "app/portal/template.tsx": {
@@ -480,8 +480,8 @@
     "semantic_hash": ""
   },
   "components/portal/checkout-dialog.tsx": {
-    "mtime": 1794488245.173944,
-    "ast_hash": "5be922f21cf1e0c7568daa687557e20a",
+    "mtime": 1795734354.194899,
+    "ast_hash": "6c2a00371036da304e4bf33263d312f7",
     "semantic_hash": ""
   },
   "components/portal/client-coupon-list.tsx": {
@@ -645,8 +645,18 @@
     "semantic_hash": ""
   },
   "components/portal/my-reviews.tsx": {
-    "mtime": 1793827301.8470993,
-    "ast_hash": "83ce932f423ce7492a45b2021f793aad",
+    "mtime": 1794488993.5986776,
+    "ast_hash": "f16c06bb094f0fc9154a7da135993a07",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1795734443.317942,
+    "ast_hash": "63a70a326249fb2ee27ce06e8862ed5b",
+    "semantic_hash": ""
+  },
+  "docs/cupones.md": {
+    "mtime": 1795734443.4527617,
+    "ast_hash": "ed74d0ad2df62b39980f02c054b31d43",
     "semantic_hash": ""
   }
 }

@@ -55,7 +55,7 @@ import {
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
-import { fetchAdminProfile, updateAdminProfile, updateProfilePhotoUrl, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
+import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
 
 interface UserProfile {
@@ -275,7 +275,7 @@ export default function ConfiguracionPage() {
       toast.success("Nombre actualizado");
     } catch (err) {
       console.error("Error al guardar nombre", err);
-      toast.error("No se pudo guardar el nombre");
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar el nombre");
     }
   }
 
@@ -299,7 +299,7 @@ export default function ConfiguracionPage() {
       toast.success("Nombre del negocio actualizado")
     } catch (err) {
       console.error("Error al guardar nombre del negocio", err)
-      toast.error("No se pudo guardar el nombre del negocio")
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar el nombre del negocio")
     }
   }
 
@@ -322,7 +322,7 @@ export default function ConfiguracionPage() {
       return true;
     } catch (err) {
       console.error("Error al guardar teléfono", err);
-      toast.error("No se pudo guardar el teléfono");
+      toast.error(err instanceof Error ? err.message : "No se pudo guardar el teléfono");
       return false;
     }
   }
@@ -417,11 +417,8 @@ export default function ConfiguracionPage() {
   }
 
   const handleDeleteAvatar = async () => {
-    try {
-      await updateProfilePhotoUrl("")
-    } catch {
-      // silencioso — limpiamos local igual
-    }
+    // El backend no tiene endpoint para borrar la foto (PATCH /api/user/modify
+    // la ignora); por ahora solo se quita en este navegador.
     setProfile(prev => ({ ...prev, avatar: null }))
     setSelectedFile(null)
     setPreviewImage(null)

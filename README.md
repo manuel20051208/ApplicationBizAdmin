@@ -23,13 +23,13 @@ pnpm dev              # http://localhost:3000
 
 | Variable | Dónde se usa | Valor |
 | --- | --- | --- |
-| `BACKEND_API_URL` | `next.config.mjs` (rewrites, solo servidor) | Local: `http://localhost:8080`. Producción (Vercel): `https://bizadmin.duckdns.org`. |
+| `BACKEND_API_URL` | `next.config.mjs` (rewrites, solo servidor) | `https://bizadmin.duckdns.org` (API de la VM vía nginx → 8081). Backend local: `http://localhost:8081`. **Nunca `:8080`**: en la VM ese puerto es de otro servicio. |
 | `NEXT_PUBLIC_API_URL` | `lib/config.ts` | **No definir.** Fallback heredado; se expone en el bundle. |
 | `NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME` | `lib/services/cloudinaryService.ts` | Opcional, subida directa a Cloudinary. |
 | `NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET` | `lib/services/cloudinaryService.ts` | Opcional. |
 
 Si no hay ninguna URL definida, se usa `https://bizadmin.duckdns.org` en producción
-y `http://localhost:8080` en desarrollo.
+y `http://localhost:8081` en desarrollo.
 
 ## Estructura
 
@@ -70,6 +70,23 @@ Detalle completo en [`docs/cupones.md`](docs/cupones.md). Resumen:
   `usageLimit`. Asignar o enviar un cupón público lo vuelve exclusivo.
 - En el checkout, si el backend rechaza el cupón (403/409), el mensaje aparece junto
   al cupón y el cliente vuelve al resumen para quitarlo o cambiarlo.
+
+## Perfil y contraseña
+
+| Acción | Endpoint | Servicio | Errores que se muestran tal cual |
+| --- | --- | --- | --- |
+| Perfil del cliente | `PATCH /api/client/modify` con `{ fullName, email, phone, address, colorTypes }` | `updateClientProfile` | 400 nombre vacío, 409 "El email ya esta registrado" |
+| Contraseña del cliente | `PATCH /api/client/change-password` con `{ currentPassword, newPassword }` → 204 | `changeClientPassword` | 400 con el motivo (actual incorrecta, menos de 8 caracteres, igual a la actual, cuenta de Google) |
+| Perfil del admin | `PATCH /api/user/modify` con `{ fullName, email, phone, businessName, colorTypes }` | `updateAdminProfile` | 409 "El email ya esta registrado" |
+| Foto del admin | `PATCH /api/user/upload-profile` (multipart, campo `profilePhoto`) | `uploadProfilePhoto` | — |
+
+- La contraseña **no** viaja en `/modify`; el backend la ignora. En
+  `/portal/configuracion` → Seguridad, "Cambiar contraseña" es una acción aparte de
+  "Guardar perfil": valida en el front que las dos contraseñas nuevas coincidan,
+  muestra el error del backend debajo del formulario y limpia los campos con 204.
+- Los errores de contraseña son 400 (no 401), así `fetchClient` no cierra la sesión.
+- La foto del admin solo se guarda con `upload-profile`. No hay endpoint para
+  borrarla: "Eliminar foto" la quita solo en el navegador.
 
 ## Verificación
 
