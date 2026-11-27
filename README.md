@@ -1,19 +1,6 @@
 <div align="center">
 
-<h1>BizAdmin &middot; Frontend</h1>
-
-<p>
-  <b>Panel para vendedores y tienda para clientes de BizShop</b><br>
-  Marketplace colombiano multivendedor: un carrito, muchos vendedores.
-</p>
-
-<p>
-  <a href="https://nextjs.org"><img alt="Next.js 16.2" src="https://img.shields.io/badge/Next.js-16.2-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"></a>
-  <a href="https://react.dev"><img alt="React 19.2" src="https://img.shields.io/badge/React-19.2-149ECA?style=for-the-badge&logo=react&logoColor=white"></a>
-  <a href="https://www.typescriptlang.org"><img alt="TypeScript 5.7" src="https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript&logoColor=white"></a>
-  <a href="https://tailwindcss.com"><img alt="Tailwind 4" src="https://img.shields.io/badge/Tailwind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"></a>
-  <a href="https://pnpm.io"><img alt="pnpm" src="https://img.shields.io/badge/pnpm-only-F69220?style=for-the-badge&logo=pnpm&logoColor=white"></a>
-</p>
+<img src="docs/readme/banner.svg" width="100%" alt="BizAdmin frontend: panel para vendedores y tienda para clientes de BizShop, marketplace colombiano multivendedor. Next.js 16.2, React 19.2, TypeScript 5.7, Tailwind 4, pnpm.">
 
 <p>
   <a href="#puesta-en-marcha">Empezar</a> &nbsp;|&nbsp;
@@ -30,34 +17,7 @@
 
 <h2>Qué hay adentro</h2>
 
-<table width="100%">
-  <tr>
-    <th width="50%" align="left">Panel del vendedor</th>
-    <th width="50%" align="left">Tienda del cliente</th>
-  </tr>
-  <tr>
-    <td valign="top">
-      <ul>
-        <li>Dashboard con ventas y rankings</li>
-        <li>Inventario con vista previa de la tienda</li>
-        <li>Ventas y resumen de clientes</li>
-        <li>Cupones públicos o exclusivos</li>
-        <li>Productos de segunda mano</li>
-        <li>Perfil, foto y color de interfaz</li>
-      </ul>
-    </td>
-    <td valign="top">
-      <ul>
-        <li>Catálogo de varios vendedores</li>
-        <li>Carrito y checkout con cupón</li>
-        <li>Reseñas de productos</li>
-        <li>Mis compras con paginación</li>
-        <li>Tarjetas vinculadas</li>
-        <li>Cambio de contraseña</li>
-      </ul>
-    </td>
-  </tr>
-</table>
+<img src="docs/readme/features.svg" width="100%" alt="Panel del vendedor: dashboard con ventas y rankings, inventario con vista previa, ventas y resumen de clientes, cupones públicos o exclusivos, segunda mano, perfil y color de interfaz. Tienda del cliente: catálogo de varios vendedores, carrito y checkout con cupón, reseñas, mis compras con paginación, tarjetas vinculadas y cambio de contraseña.">
 
 <h2 id="puesta-en-marcha">Puesta en marcha</h2>
 
@@ -113,12 +73,7 @@ pnpm dev                   # http://localhost:3000</code></pre>
   y Next.js reenvía al backend: sin CORS y sin la URL del backend en el bundle.
 </p>
 
-```mermaid
-flowchart LR
-    U([Navegador]) -->|/api/...| N[Next.js<br/>rewrites]
-    N -->|HTTPS| X[nginx<br/>bizadmin.duckdns.org]
-    X -->|:8081| A[(API Spring Boot)]
-```
+<img src="docs/readme/architecture.svg" width="100%" alt="Navegador llama a /api en el mismo origen; Next.js reenvía por HTTPS a nginx en bizadmin.duckdns.org; nginx pasa al puerto 8081 de la API Spring Boot.">
 
 <details>
 <summary><b>Estructura de carpetas</b></summary>
@@ -169,25 +124,7 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
 
 <h2 id="cupones">Cupones</h2>
 
-<table width="100%">
-  <tr>
-    <th align="left">Tipo</th>
-    <th align="left">Cuándo</th>
-    <th align="left">Quién lo usa</th>
-  </tr>
-  <tr>
-    <td><b>Público</b></td>
-    <td>Sin clientes asignados</td>
-    <td>Cualquiera con el código, <b>1 vez por cliente</b></td>
-  </tr>
-  <tr>
-    <td><b>Exclusivo</b></td>
-    <td>Con al menos un cliente asignado</td>
-    <td>Solo los asignados, hasta su <code>usageLimit</code></td>
-  </tr>
-</table>
-
-<p><b>Nota:</b> asignar o enviar un cupón público lo vuelve exclusivo.</p>
+<img src="docs/readme/coupons.svg" width="100%" alt="Cupón público: sin clientes asignados, cualquiera con el código lo usa una vez. Cupón exclusivo: con al menos un cliente asignado, solo ellos lo usan hasta su usageLimit. Asignar o enviar un cupón público lo vuelve exclusivo.">
 
 <p>
   Si el backend rechaza el cupón en el checkout (<code>403</code> / <code>409</code>), el motivo aparece en rojo

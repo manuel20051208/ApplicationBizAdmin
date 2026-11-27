@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="BizAdmin Frontend: panel para vendedores y tienda para clientes de BizShop">
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+    .eyebrow { font-size: 13px; letter-spacing: 3px; fill: #8a8a8f; }
+    .title { font-size: 68px; font-weight: 800; fill: #fafafa; letter-spacing: -2px; }
+    .title-soft { fill: #5c5c62; font-weight: 300; }
+    .lead { font-size: 20px; fill: #c9c9ce; }
+    .chip-bg { fill: #161618; stroke: #2a2a2e; }
+    .chip { font-size: 14px; fill: #e4e4e7; }
+    .bar { fill: url(#barGrad); }
+  </style>
+  <defs>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#ffffff" stroke-opacity="0.04"/>
+    </pattern>
+    <radialGradient id="glow" cx="78%" cy="20%" r="60%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="barGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f4f4f5"/>
+      <stop offset="1" stop-color="#52525b"/>
+    </linearGradient>
+    <clipPath id="round"><rect width="1200" height="340" rx="18"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#round)">
+    <rect width="1200" height="340" fill="#0a0a0b"/>
+    <rect width="1200" height="340" fill="url(#grid)"/>
+    <rect width="1200" height="340" fill="url(#glow)"/>
+  </g>
+  <rect x="0.5" y="0.5" width="1199" height="339" rx="18" fill="none" stroke="#26262a"/>
+
+  <g><text x="60" y="78" class="mono eyebrow">BIZSHOP  /  MARKETPLACE COLOMBIANO</text></g>
+  <g><text x="56" y="156" class="sans title">BizAdmin<tspan class="title-soft"> frontend</tspan></text></g>
+  <g>
+    <text x="60" y="200" class="sans lead">Panel para vendedores y tienda para clientes.</text>
+    <text x="60" y="228" class="sans lead">Un carrito, muchos vendedores.</text>
+  </g>
+
+  <g class="mono">
+    <rect class="chip-bg" x="60"  y="262" width="130" height="34" rx="17"/><text class="chip" x="125" y="284" text-anchor="middle">Next.js 16.2</text>
+    <rect class="chip-bg" x="202" y="262" width="116" height="34" rx="17"/><text class="chip" x="260" y="284" text-anchor="middle">React 19.2</text>
+    <rect class="chip-bg" x="330" y="262" width="150" height="34" rx="17"/><text class="chip" x="405" y="284" text-anchor="middle">TypeScript 5.7</text>
+    <rect class="chip-bg" x="492" y="262" width="116" height="34" rx="17"/><text class="chip" x="550" y="284" text-anchor="middle">Tailwind 4</text>
+    <rect class="chip-bg" x="620" y="262" width="78"  height="34" rx="17"/><text class="chip" x="659" y="284" text-anchor="middle">pnpm</text>
+  </g>
+
+  <!-- mini dashboard -->
+  <g transform="translate(790 60)">
+    <rect width="350" height="220" rx="14" fill="#111113" stroke="#2a2a2e"/>
+    <circle cx="22" cy="22" r="5" fill="#3f3f46"/><circle cx="40" cy="22" r="5" fill="#3f3f46"/><circle cx="58" cy="22" r="5" fill="#3f3f46"/>
+    <text x="330" y="27" text-anchor="end" class="mono" font-size="11" fill="#71717a">ventas / semana</text>
+    <line x1="20" y1="44" x2="330" y2="44" stroke="#232326"/>
+    <text x="22" y="76" class="sans" font-size="12" fill="#8a8a8f">Total</text>
+    <text x="22" y="102" class="sans" font-size="26" font-weight="700" fill="#fafafa">$ 4.820.000</text>
+    <text x="196" y="102" class="mono" font-size="12" fill="#a1a1aa">COP</text>
+    <g>
+      <rect class="bar" x="30"  y="160" width="26" height="40" rx="4"/>
+      <rect class="bar" x="72"  y="140" width="26" height="60" rx="4"/>
+      <rect class="bar" x="114" y="150" width="26" height="50" rx="4"/>
+      <rect class="bar" x="156" y="125" width="26" height="75" rx="4"/>
+      <rect class="bar" x="198" y="135" width="26" height="65" rx="4"/>
+      <rect class="bar" x="240" y="115" width="26" height="85" rx="4"/>
+      <rect class="bar" x="282" y="122" width="26" height="78" rx="4"/>
+    </g>
+    <polyline points="43,150 85,130 127,140 169,112 211,124 253,100 295,108" fill="none" stroke="#fafafa" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="20" y1="200.5" x2="330" y2="200.5" stroke="#2a2a2e"/>
+  </g>
+</svg>

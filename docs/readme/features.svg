@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-label="Panel del vendedor: dashboard, inventario, ventas, cupones, segunda mano y perfil. Tienda del cliente: catálogo, carrito y checkout, reseñas, mis compras, tarjetas y cambio de contraseña.">
+  <style>
+    .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', Menlo, monospace; }
+    .card { fill: #0d0d0f; stroke: #26262a; }
+    .num { font-size: 13px; fill: #71717a; letter-spacing: 2px; }
+    .h { font-size: 28px; font-weight: 700; fill: #fafafa; letter-spacing: -.5px; }
+    .sub { font-size: 15px; fill: #8a8a8f; }
+    .item { font-size: 18px; fill: #d4d4d8; }
+    .tag { font-size: 12px; fill: #a1a1aa; }
+    .dot { fill: #fafafa; }
+  </style>
+
+  <!-- vendedor -->
+  <g>
+    <rect class="card" x="0.5" y="0.5" width="584" height="419" rx="16"/>
+    <text x="36" y="52" class="mono num">01 / ADMIN</text>
+    <text x="36" y="94" class="sans h">Panel del vendedor</text>
+    <text x="36" y="122" class="sans sub">Para quien vende en BizShop</text>
+    <line x1="36" y1="146" x2="548" y2="146" stroke="#232326"/>
+    <g><rect class="dot" x="36" y="175" width="8" height="8" rx="2"/><text x="60" y="185" class="sans item">Dashboard con ventas y rankings</text><text x="548" y="185" text-anchor="end" class="mono tag">/</text></g>
+    <g><rect class="dot" x="36" y="215" width="8" height="8" rx="2"/><text x="60" y="225" class="sans item">Inventario con vista previa de la tienda</text><text x="548" y="225" text-anchor="end" class="mono tag">/inventario</text></g>
+    <g><rect class="dot" x="36" y="255" width="8" height="8" rx="2"/><text x="60" y="265" class="sans item">Ventas y resumen de clientes</text><text x="548" y="265" text-anchor="end" class="mono tag">/ventas</text></g>
+    <g><rect class="dot" x="36" y="295" width="8" height="8" rx="2"/><text x="60" y="305" class="sans item">Cupones públicos o exclusivos</text><text x="548" y="305" text-anchor="end" class="mono tag">/cupones</text></g>
+    <g><rect class="dot" x="36" y="335" width="8" height="8" rx="2"/><text x="60" y="345" class="sans item">Productos de segunda mano</text><text x="548" y="345" text-anchor="end" class="mono tag">/segunda-mano</text></g>
+    <g><rect class="dot" x="36" y="375" width="8" height="8" rx="2"/><text x="60" y="385" class="sans item">Perfil, foto y color de interfaz</text><text x="548" y="385" text-anchor="end" class="mono tag">/configuracion</text></g>
+  </g>
+
+  <!-- cliente -->
+  <g transform="translate(615 0)">
+    <rect class="card" x="0.5" y="0.5" width="584" height="419" rx="16"/>
+    <text x="36" y="52" class="mono num">02 / PORTAL</text>
+    <text x="36" y="94" class="sans h">Tienda del cliente</text>
+    <text x="36" y="122" class="sans sub">Para quien compra a varios vendedores</text>
+    <line x1="36" y1="146" x2="548" y2="146" stroke="#232326"/>
+    <g><rect class="dot" x="36" y="175" width="8" height="8" rx="2"/><text x="60" y="185" class="sans item">Catálogo de varios vendedores</text><text x="548" y="185" text-anchor="end" class="mono tag">/portal</text></g>
+    <g><rect class="dot" x="36" y="215" width="8" height="8" rx="2"/><text x="60" y="225" class="sans item">Carrito y checkout con cupón</text><text x="548" y="225" text-anchor="end" class="mono tag">carrito</text></g>
+    <g><rect class="dot" x="36" y="255" width="8" height="8" rx="2"/><text x="60" y="265" class="sans item">Reseñas de productos</text><text x="548" y="265" text-anchor="end" class="mono tag">/producto/[id]</text></g>
+    <g><rect class="dot" x="36" y="295" width="8" height="8" rx="2"/><text x="60" y="305" class="sans item">Mis compras con paginación</text><text x="548" y="305" text-anchor="end" class="mono tag">/compras</text></g>
+    <g><rect class="dot" x="36" y="335" width="8" height="8" rx="2"/><text x="60" y="345" class="sans item">Tarjetas vinculadas</text><text x="548" y="345" text-anchor="end" class="mono tag">/configuracion</text></g>
+    <g><rect class="dot" x="36" y="375" width="8" height="8" rx="2"/><text x="60" y="385" class="sans item">Cambio de contraseña</text><text x="548" y="385" text-anchor="end" class="mono tag">seguridad</text></g>
+  </g>
+</svg>
