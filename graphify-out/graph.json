@@ -11,32 +11,6 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "pnpm-workspace.yaml"
-    },
-    {
-      "id": "public_icon_glyph_form",
-      "label": "Icon glyph forms the site icon",
-      "nodes": [
-        "public_icon_brand_logo",
-        "public_icon_site_icon"
-      ],
-      "relation": "form",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/icon.svg"
-    },
-    {
-      "id": "app_icon_asset_set",
-      "label": "App Icon Asset Set",
-      "nodes": [
-        "public_apple_icon_png_apple_icon",
-        "public_icon_svg_icon",
-        "public_icon_dark_32x32_png_icon_dark",
-        "public_icon_light_32x32_png_icon_light"
-      ],
-      "relation": "participate_in",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/apple-icon.png"
     }
   ],
   "input_tokens": 0,
@@ -3575,7 +3549,7 @@
       "label": "buildUrl()",
       "file_type": "code",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L35",
+      "source_location": "L39",
       "_origin": "ast"
     },
     {
@@ -3583,7 +3557,7 @@
       "label": "ensureValidSession()",
       "file_type": "code",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L40",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -3591,7 +3565,7 @@
       "label": "fetchClient()",
       "file_type": "code",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L52",
+      "source_location": "L56",
       "_origin": "ast"
     },
     {
@@ -3599,7 +3573,7 @@
       "label": "fetchJson()",
       "file_type": "code",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L125",
+      "source_location": "L135",
       "_origin": "ast"
     },
     {
@@ -6719,7 +6693,7 @@
       "label": "Instalación y verificación (pnpm)",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L23",
+      "source_location": "L24",
       "_origin": "ast"
     },
     {
@@ -6727,7 +6701,7 @@
       "label": "Git y publicación",
       "file_type": "document",
       "source_file": "AGENTS.md",
-      "source_location": "L28",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -6736,78 +6710,6 @@
       "file_type": "document",
       "source_file": "README.md",
       "source_location": "L1",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_bizadmin_frontend",
-      "label": "BizAdmin — Frontend",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L1",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_puesta_en_marcha",
-      "label": "Puesta en marcha",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L14",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_variables_de_entorno",
-      "label": "Variables de entorno",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L22",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_estructura",
-      "label": "Estructura",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L34",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_reglas_que_sigue_el_código",
-      "label": "Reglas que sigue el código",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L54",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_cupones",
-      "label": "Cupones",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L64",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_perfil_y_contraseña",
-      "label": "Perfil y contraseña",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L74",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_verificación",
-      "label": "Verificación",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L91",
-      "_origin": "ast"
-    },
-    {
-      "id": "readme_despliegue",
-      "label": "Despliegue",
-      "file_type": "document",
-      "source_file": "README.md",
-      "source_location": "L102",
       "_origin": "ast"
     },
     {
@@ -6876,7 +6778,7 @@
       "author": null,
       "contributor": null,
       "id": "pnpm_workspace_workspace",
-      "community": 89,
+      "community": 55,
       "norm_label": "pnpm workspace",
       "_origin": "semantic"
     },
@@ -6890,233 +6792,79 @@
       "author": null,
       "contributor": null,
       "id": "pnpm_workspace_sharp",
-      "community": 89,
+      "community": 55,
       "norm_label": "sharp (npm package)",
       "_origin": "semantic"
     },
     {
-      "label": "Site icon (SVG brand logo for ApplicationBizAdmin)",
-      "file_type": "image",
-      "source_file": "public/icon.svg",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_site_icon",
-      "community": 33,
-      "norm_label": "site icon (svg brand logo for applicationbizadmin)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Adaptive light/dark color scheme (background/foreground classes)",
-      "file_type": "concept",
-      "source_file": "public/icon.svg",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_adaptive_theme",
-      "community": 33,
-      "norm_label": "adaptive light/dark color scheme (background/foreground classes)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Brand logo glyph (two interlocking geometric paths)",
-      "file_type": "concept",
-      "source_file": "public/icon.svg",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_brand_logo",
-      "community": 33,
-      "norm_label": "brand logo glyph (two interlocking geometric paths)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "placeholder user avatar image",
-      "file_type": "image",
-      "source_file": "public/placeholder-user.jpg",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_placeholder-user_placeholder_user",
-      "community": 92,
-      "norm_label": "placeholder user avatar image",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Apple Icon (PNG)",
-      "file_type": "image",
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_apple_icon_png_apple_icon",
-      "community": 40,
-      "norm_label": "apple icon (png)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Icon (SVG)",
-      "file_type": "image",
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_svg_icon",
-      "community": 40,
-      "norm_label": "icon (svg)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Dark Icon 32x32 (PNG)",
-      "file_type": "image",
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_dark_32x32_png_icon_dark",
-      "community": 40,
-      "norm_label": "dark icon 32x32 (png)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Light Icon 32x32 (PNG)",
-      "file_type": "image",
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_light_32x32_png_icon_light",
-      "community": 40,
-      "norm_label": "light icon 32x32 (png)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Dark-mode 32x32 App Icon (icon-dark-32x32.png)",
-      "file_type": "image",
-      "source_file": "public/icon-dark-32x32.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_icon_dark_32x32_icon_dark_32x32",
-      "community": 43,
-      "norm_label": "dark-mode 32x32 app icon (icon-dark-32x32.png)",
-      "_origin": "semantic"
-    },
-    {
-      "label": "RootLayout metadata/icons (app/layout.tsx)",
+      "label": "CI/CD Workflow",
       "file_type": "code",
-      "source_file": "app/layout.tsx",
-      "source_location": null,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L1",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "app_layout_tsx_root_layout",
-      "community": 43,
-      "norm_label": "rootlayout metadata/icons (app/layout.tsx)",
-      "_origin": "semantic"
+      "id": "_github_workflows_ci_cd_ci_cd_workflow",
+      "community": 7,
+      "norm_label": "ci/cd workflow",
+      "_origin": "ast"
     },
     {
-      "label": "Light Theme App Icon (32x32)",
-      "file_type": "image",
-      "source_file": "public/icon-light-32x32.png",
-      "source_location": null,
+      "label": "CI job (typecheck + build)",
+      "file_type": "code",
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L17",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "public_icon_light_32x32_icon_light_32x32",
-      "community": 91,
-      "norm_label": "light theme app icon (32x32)",
-      "_origin": "semantic"
+      "id": "_github_workflows_ci_cd_ci_job",
+      "community": 7,
+      "norm_label": "ci job (typecheck + build)",
+      "_origin": "ast"
     },
     {
-      "label": "Placeholder Logo Raster (PNG)",
-      "file_type": "image",
-      "source_file": "public/placeholder-logo.png",
-      "source_location": null,
+      "label": "Deploy to Vercel (production) job",
+      "file_type": "code",
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L46",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "public_placeholder_logo_placeholder_logo",
-      "community": 33,
-      "norm_label": "placeholder logo raster (png)",
-      "_origin": "semantic"
+      "id": "_github_workflows_ci_cd_deploy_job",
+      "community": 7,
+      "norm_label": "deploy to vercel (production) job",
+      "_origin": "ast"
     },
     {
-      "label": "PLACEHOLDER Wordmark Graphic",
-      "file_type": "image",
-      "source_file": "public/placeholder-logo.png",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_placeholder_logo_wordmark",
-      "community": 33,
-      "norm_label": "placeholder wordmark graphic",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Brand Placeholder Asset",
+      "label": "Vercel secrets (VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID)",
       "file_type": "concept",
-      "source_file": "public/placeholder-logo.png",
-      "source_location": null,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L75",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "public_placeholder_logo_placeholder_asset",
-      "community": 33,
-      "norm_label": "brand placeholder asset",
-      "_origin": "semantic"
+      "id": "_github_workflows_ci_cd_vercel_secrets",
+      "community": 7,
+      "norm_label": "vercel secrets (vercel_token, vercel_org_id, vercel_project_id)",
+      "_origin": "ast"
     },
     {
-      "label": "Geometric Brand Mark Path",
-      "file_type": "image",
-      "source_file": "public/placeholder-logo.svg",
-      "source_location": null,
+      "label": "Vercel prebuilt production deploy",
+      "file_type": "rationale",
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L85",
       "source_url": null,
       "captured_at": null,
       "author": null,
       "contributor": null,
-      "id": "public_placeholder_logo_brand_mark",
-      "community": 33,
-      "norm_label": "geometric brand mark path",
-      "_origin": "semantic"
-    },
-    {
-      "label": "Placeholder Image (unanalyzed - model cannot read images)",
-      "file_type": "image",
-      "source_file": "public/placeholder.jpg",
-      "source_location": null,
-      "source_url": null,
-      "captured_at": null,
-      "author": null,
-      "contributor": null,
-      "id": "public_placeholder_placeholder",
-      "community": 93,
-      "norm_label": "placeholder image (unanalyzed - model cannot read images)",
-      "_origin": "semantic"
+      "id": "_github_workflows_ci_cd_vercel_prebuilt_deploy",
+      "community": 7,
+      "norm_label": "vercel prebuilt production deploy",
+      "_origin": "ast"
     }
   ],
   "links": [
@@ -25486,7 +25234,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L35",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25496,7 +25244,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L40",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25506,7 +25254,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L52",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25516,7 +25264,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L125",
+      "source_location": "L135",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25527,7 +25275,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L64",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25538,7 +25286,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L92",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25550,7 +25298,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L106",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -25561,7 +25309,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L129",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31274,12 +31022,22 @@
       "_origin": "ast"
     },
     {
+      "source": "agents",
+      "target": "c_users_manue_downloads_applicationbizadmin_applicationbizadmin_historial_md",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "AGENTS.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "agents_agents_md",
       "target": "agents_instalación_y_verificación_pnpm",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -31289,107 +31047,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "AGENTS.md",
-      "source_location": "L28",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme",
-      "target": "readme_bizadmin_frontend",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_puesta_en_marcha",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L14",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_variables_de_entorno",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L22",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_estructura",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L34",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_estructura",
-      "target": "readme_reglas_que_sigue_el_código",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L54",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_cupones",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L64",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme",
-      "target": "docs_cupones",
-      "relation": "references",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L66",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_perfil_y_contraseña",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L74",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_verificación",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L91",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "readme_bizadmin_frontend",
-      "target": "readme_despliegue",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "README.md",
-      "source_location": "L102",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32857,7 +32515,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L42",
+      "source_location": "L46",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32868,7 +32526,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L46",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32879,7 +32537,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L47",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35495,7 +35153,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L77",
+      "source_location": "L81",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35507,7 +35165,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L84",
+      "source_location": "L88",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_api_httpclient_fetchclient",
+      "target": "lib_auth_session_handlesessionexpired",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/api/httpClient.ts",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36796,113 +36466,58 @@
     },
     {
       "relation": "references",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "public/icon.svg",
-      "source_location": null,
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L17",
       "weight": 1.0,
-      "source": "public_icon_site_icon",
-      "target": "public_icon_adaptive_theme",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "AMBIGUOUS",
-      "confidence_score": 0.2,
-      "source_file": "public/icon.svg",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_icon_site_icon",
-      "target": "public_icon_brand_logo",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "semantically_similar_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/placeholder-logo.png",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_placeholder_logo_placeholder_logo",
-      "target": "public_icon_site_icon",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_apple_icon_png_apple_icon",
-      "target": "public_icon_dark_32x32_png_icon_dark",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_apple_icon_png_apple_icon",
-      "target": "public_icon_light_32x32_png_icon_light",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.75,
-      "source_file": "public/apple-icon.png",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_apple_icon_png_apple_icon",
-      "target": "public_icon_svg_icon",
-      "_origin": "semantic"
+      "source": "_github_workflows_ci_cd_ci_cd_workflow",
+      "target": "_github_workflows_ci_cd_ci_job",
+      "_origin": "ast"
     },
     {
       "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "public/icon-dark-32x32.png",
-      "source_location": "app/layout.tsx:23",
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L46",
       "weight": 1.0,
-      "source": "app_layout_tsx_root_layout",
-      "target": "public_icon_dark_32x32_icon_dark_32x32",
-      "_origin": "semantic"
+      "source": "_github_workflows_ci_cd_ci_cd_workflow",
+      "target": "_github_workflows_ci_cd_deploy_job",
+      "_origin": "ast"
+    },
+    {
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L49",
+      "weight": 1.0,
+      "source": "_github_workflows_ci_cd_deploy_job",
+      "target": "_github_workflows_ci_cd_ci_job",
+      "_origin": "ast"
     },
     {
       "relation": "implements",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "public/placeholder-logo.svg",
-      "source_location": null,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L85",
       "weight": 1.0,
-      "source": "public_placeholder_logo_brand_mark",
-      "target": "public_placeholder_logo_placeholder_logo",
-      "_origin": "semantic"
+      "source": "_github_workflows_ci_cd_deploy_job",
+      "target": "_github_workflows_ci_cd_vercel_prebuilt_deploy",
+      "_origin": "ast"
     },
     {
-      "relation": "conceptually_related_to",
-      "confidence": "INFERRED",
-      "confidence_score": 0.85,
-      "source_file": "public/placeholder-logo.svg",
-      "source_location": null,
-      "weight": 1.0,
-      "source": "public_placeholder_logo_placeholder_logo",
-      "target": "public_placeholder_logo_placeholder_asset",
-      "_origin": "semantic"
-    },
-    {
-      "relation": "implements",
+      "relation": "references",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "public/placeholder-logo.svg",
-      "source_location": null,
+      "source_file": ".github/workflows/ci-cd.yml",
+      "source_location": "L75",
       "weight": 1.0,
-      "source": "public_placeholder_logo_wordmark",
-      "target": "public_placeholder_logo_placeholder_logo",
-      "_origin": "semantic"
+      "source": "_github_workflows_ci_cd_deploy_job",
+      "target": "_github_workflows_ci_cd_vercel_secrets",
+      "_origin": "ast"
     }
   ],
   "directed": false

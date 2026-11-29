@@ -32,6 +32,10 @@ export class ApiError extends Error {
   }
 }
 
+// Evita redirigir varias veces si fallan varias peticiones en paralelo con 401.
+// Se reinicia solo, porque la redirección recarga la página.
+let sessionRejectedHandled = false;
+
 function buildUrl(endpoint: string): string {
   const path = endpoint.startsWith("/") ? endpoint : `/${endpoint}`;
   return endpoint.startsWith("http") ? endpoint : `${API_BASE_URL}${path}`;
@@ -96,8 +100,14 @@ export async function fetchClient(
 
     if (!response.ok) {
       if (response.status === 401 && requireAuth) {
+        // El backend ya no acepta el token (API reiniciada, token vencido o
+        // revocado): cerrar la sesión y llevar al login con un mensaje claro,
+        // igual que la expiración por inactividad.
         console.warn(`[HTTP 401] Petición no autorizada a ${url}`);
-        toast.error("No tienes autorización o tu token no fue validado por el servidor.");
+        if (!sessionRejectedHandled) {
+          sessionRejectedHandled = true;
+          handleSessionExpired("Tu sesión ya no es válida. Inicia sesión de nuevo.");
+        }
       } else if (response.status === 403 && !handleForbidden) {
         toast.error("No tienes permisos para realizar esta acción.");
       // Un 500 significa que Spring respondió, aunque haya fallado internamente.
