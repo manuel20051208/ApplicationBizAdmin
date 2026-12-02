@@ -284,17 +284,16 @@ export default function ConfiguracionClientePage() {
   const [security, setSecurity] = useState({
     currentPassword: "",
     newPassword: "",
-    confirmPassword: "",
   })
   const [isChangingPassword, setIsChangingPassword] = useState(false)
   const [passwordError, setPasswordError] = useState<string | null>(null)
 
-  const canChangePassword = Boolean(security.currentPassword && security.newPassword && security.confirmPassword)
+  const canChangePassword = Boolean(security.currentPassword && security.newPassword)
 
   const handleChangePassword = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
-    if (security.newPassword !== security.confirmPassword) {
-      setPasswordError("Las contraseñas nuevas no coinciden")
+    if (security.newPassword.length < 8) {
+      setPasswordError("La nueva contraseña debe tener al menos 8 caracteres")
       return
     }
     setPasswordError(null)
@@ -304,7 +303,7 @@ export default function ConfiguracionClientePage() {
         currentPassword: security.currentPassword,
         newPassword: security.newPassword,
       })
-      setSecurity({ currentPassword: "", newPassword: "", confirmPassword: "" })
+      setSecurity({ currentPassword: "", newPassword: "" })
       toast.success("Contraseña actualizada")
     } catch (err) {
       // El backend responde 400 con el motivo (contraseña actual incorrecta, etc.).
@@ -728,6 +727,7 @@ export default function ConfiguracionClientePage() {
                         placeholder="••••••••" value={security.currentPassword}
                         autoComplete="current-password" onChange={(e) => updateSecurityField("currentPassword", e.target.value)} />
                       <button type="button" onClick={() => setShowPassword(!showPassword)}
+                        aria-label={showPassword ? "Ocultar contraseñas" : "Mostrar contraseñas"} aria-pressed={showPassword}
                         className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground">
                         {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
                       </button>
@@ -738,18 +738,9 @@ export default function ConfiguracionClientePage() {
                     <Label className="text-sm font-medium">Nueva contraseña</Label>
                     <div className="relative">
                       <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input type="password" className="pl-10" placeholder="••••••••"
+                      <Input type={showPassword ? "text" : "password"} className="pl-10" placeholder="••••••••"
                         value={security.newPassword}
                         autoComplete="new-password" minLength={8} onChange={(e) => updateSecurityField("newPassword", e.target.value)} />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <Label className="text-sm font-medium">Confirmar nueva contraseña</Label>
-                    <div className="relative">
-                      <Lock className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                      <Input type="password" className="pl-10" placeholder="••••••••"
-                        value={security.confirmPassword}
-                        autoComplete="new-password" onChange={(e) => updateSecurityField("confirmPassword", e.target.value)} />
                     </div>
                   </div>
                 </CardContent>

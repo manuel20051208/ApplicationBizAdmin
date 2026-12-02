@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { toast } from "sonner"
 import { formatCurrency } from "@/lib/format"
+import { TableEmptyState } from "@/components/dashboard/table-empty-state"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import {
   fetchAllProducts, fetchAllProductsWithImages, saveProduct, deactivateProduct, updateProduct,
@@ -58,7 +59,7 @@ import {
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import Image from "next/image"
-import { Plus, Trash2, Package, Search, Pencil, Upload, ImageIcon, Eye, Store, Phone, Mail, FileText, ShoppingCart, Tag, ArrowUp, ArrowDown } from "lucide-react"
+import { Plus, Trash2, Package, PackageOpen, Search, Pencil, Upload, ImageIcon, Eye, Store, Phone, Mail, FileText, ShoppingCart, Tag, ArrowUp, ArrowDown } from "lucide-react"
 
 const PRODUCT_CATEGORIES = [
   "Electrónica",
@@ -592,6 +593,7 @@ for (const file of Array.from(files)) {
                     <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
                     <Input
                       type="search"
+                      aria-label="Buscar productos por nombre o categoría"
                       placeholder="Buscar productos..."
                       className="w-full bg-background pl-8 shadow-sm sm:w-[300px]"
                       value={searchTerm}
@@ -602,7 +604,7 @@ for (const file of Array.from(files)) {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Inventario de productos">
+              <div className="table-stack overflow-x-auto" tabIndex={0} role="region" aria-label="Inventario de productos">
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border hover:bg-transparent">
@@ -626,27 +628,47 @@ for (const file of Array.from(files)) {
                           <TableCell><div className="mx-auto h-8 w-20 animate-pulse rounded-md bg-muted/40" /></TableCell>
                         </TableRow>
                       ))
+                    ) : filteredProducts.length === 0 ? (
+                      <TableEmptyState
+                        colSpan={6}
+                        icon={debouncedSearchTerm ? Search : PackageOpen}
+                        title={debouncedSearchTerm ? "No encontramos productos" : "Sin inventario todavía"}
+                        description={debouncedSearchTerm
+                          ? `Ningún producto coincide con "${debouncedSearchTerm}". Prueba con otro nombre o categoría.`
+                          : onlyWithImages
+                            ? "No tienes productos con foto. Apaga \"Solo fotos\" o sube imágenes a tus productos."
+                            : "Aún no has agregado productos."}
+                        action={debouncedSearchTerm ? (
+                          <Button variant="outline" size="sm" onClick={() => setSearchTerm("")}>
+                            Limpiar búsqueda
+                          </Button>
+                        ) : onlyWithImages ? (
+                          <Button variant="outline" size="sm" onClick={() => setOnlyWithImages(false)}>
+                            Ver todos los productos
+                          </Button>
+                        ) : undefined}
+                      />
                     ) : filteredProducts.map((product) => (
                       <TableRow key={product.id} className="border-border">
-                        <TableCell>
+                        <TableCell data-label="ID">
                           <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold font-mono text-primary">
                             INV-{String(product.id).padStart(3, '0')}
                           </span>
                         </TableCell>
-                        <TableCell>
+                        <TableCell data-label="Producto">
                           <span className="font-medium">{product.name}</span>
                         </TableCell>
-                        <TableCell>
+                        <TableCell data-label="Categoría">
                           <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-medium">
                             {product.category}
                           </span>
                         </TableCell>
-                        <TableCell className="text-right">
+                        <TableCell data-label="Precio" className="text-right">
                           <span className="font-semibold text-primary">
                             {formatCurrency(product.price)}
                           </span>
                         </TableCell>
-                        <TableCell className="text-center">
+                        <TableCell data-label="Stock" className="text-center">
                           <span className={`inline-flex min-w-[3rem] justify-center rounded-full px-2.5 py-1 text-xs font-semibold ${product.stock < 10
                             ? "bg-destructive/20 text-destructive"
                             : product.stock < 20
@@ -656,7 +678,7 @@ for (const file of Array.from(files)) {
                             {product.stock}
                           </span>
                         </TableCell>
-                        <TableCell className="text-center">
+                        <TableCell data-label="Acciones" className="text-center">
                           <div className="flex items-center justify-center gap-1">
                             <Button
                               variant="outline"
@@ -681,6 +703,7 @@ for (const file of Array.from(files)) {
                               size="icon"
                               className="h-8 w-8 text-destructive hover:bg-destructive/20 hover:text-destructive"
                               onClick={() => setDeletingProduct(product)}
+                              aria-label={`Eliminar ${product.name}`}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -727,7 +750,7 @@ for (const file of Array.from(files)) {
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="grid gap-2">
-                    <Label htmlFor="edit-price">Precio (MXN) <span className="text-destructive">*</span></Label>
+                    <Label htmlFor="edit-price">Precio (COP) <span className="text-destructive">*</span></Label>
                     <Input
                       id="edit-price"
                       type="number"

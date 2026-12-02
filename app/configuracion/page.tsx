@@ -45,12 +45,15 @@ import {
   Lock,
   Loader2,
   Building2,
+  Eye,
+  EyeOff,
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { StoreLocationCard } from "@/components/dashboard/store-location-card"
 import { LogoutAllCard } from "@/components/auth/logout-all-card"
-import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
-import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
+import { McpKeysCard } from "@/components/dashboard/mcp-keys-card"
+import { getStoredUser, updateStoredUser, logout } from "@/lib/services/authService"
+import { fetchAdminProfile, updateAdminProfile, changeAdminPassword, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
 
 interface UserProfile {
@@ -214,40 +217,44 @@ export default function ConfiguracionPage() {
 
   // Estados para Cambio de Contraseña
   const [isPasswordOpen, setIsPasswordOpen] = useState(false)
-  const [pwdStep, setPwdStep] = useState<"choose" | "sending" | "verify" | "new_password">("choose")
-  const [verificationMethod, setVerificationMethod] = useState<"email" | "sms" | null>(null)
-  const [verificationCode, setVerificationCode] = useState("")
+  const [currentPassword, setCurrentPassword] = useState("")
   const [newPassword, setNewPassword] = useState("")
-  const [confirmPassword, setConfirmPassword] = useState("")
+  const [isChangingPassword, setIsChangingPassword] = useState(false)
+  const [passwordError, setPasswordError] = useState<string | null>(null)
+  const [showPasswords, setShowPasswords] = useState(false)
+  const pwdInputType = showPasswords ? "text" : "password"
+  // Mientras haya un error del backend, los campos lo enlazan para que el lector de pantalla lo lea.
+  const pwdErrorProps = passwordError
+    ? { "aria-invalid": true, "aria-describedby": "admin-password-error" }
+    : {}
 
-  const handleStartPasswordChange = (method: "email" | "sms") => {
-    setVerificationMethod(method)
-    setPwdStep("sending")
-    setTimeout(() => {
-      setPwdStep("verify")
-    }, 1500)
+  const canChangePassword = Boolean(currentPassword && newPassword)
+
+  const resetPasswordForm = () => {
+    setCurrentPassword("")
+    setNewPassword("")
+    setPasswordError(null)
+    setShowPasswords(false)
   }
 
-  const handleVerifyCode = () => {
-    if (verificationCode.length === 6) {
-      setPwdStep("new_password")
-    } else {
-      toast.error("El código debe ser de 6 dígitos")
+  const handleChangePassword = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    if (newPassword.length < 8) {
+      setPasswordError("La nueva contraseña debe tener al menos 8 caracteres")
+      return
     }
-  }
-
-  const handleSavePassword = () => {
-    if (newPassword && newPassword === confirmPassword) {
-      toast.success("Contraseña actualizada exitosamente")
-      setIsPasswordOpen(false)
-      setTimeout(() => {
-        setPwdStep("choose")
-        setVerificationCode("")
-        setNewPassword("")
-        setConfirmPassword("")
-      }, 500)
-    } else {
-      toast.error("Las contraseñas no coinciden")
+    setPasswordError(null)
+    setIsChangingPassword(true)
+    try {
+      await changeAdminPassword({ currentPassword, newPassword })
+      // El backend revocó los refresh tokens: cerrar la sesión local y volver a entrar.
+      toast.success("Contraseña actualizada. Inicia sesión con tu nueva contraseña.")
+      logout("admin")
+      window.location.replace("/login")
+    } catch (err) {
+      // 400 con el motivo (contraseña actual incorrecta, cuenta de Google, etc.).
+      setPasswordError(err instanceof Error ? err.message : "No se pudo cambiar la contraseña")
+      setIsChangingPassword(false)
     }
   }
 
@@ -831,15 +838,9 @@ export default function ConfiguracionPage() {
                     <p className="font-medium">••••••••</p>
                   </div>
                   <Dialog open={isPasswordOpen} onOpenChange={(open) => {
+                    if (isChangingPassword) return
                     setIsPasswordOpen(open)
-                    if (!open) {
-                      setTimeout(() => {
-                        setPwdStep("choose")
-                        setVerificationCode("")
-                        setNewPassword("")
-                        setConfirmPassword("")
-                      }, 500)
-                    }
+                    if (!open) resetPasswordForm()
                   }}>
                     <DialogTrigger asChild>
                       <Button variant="outline" size="sm" className="gap-2">
@@ -851,61 +852,50 @@ export default function ConfiguracionPage() {
                       <DialogHeader>
                         <DialogTitle>Cambiar Contraseña</DialogTitle>
                         <DialogDescription>
-                          Revisa tu identidad y actualiza tu contraseña.
+                          Escribe tu contraseña actual y la nueva (mínimo 8 caracteres). Después tendrás que iniciar sesión otra vez.
                         </DialogDescription>
                       </DialogHeader>
-                      <div className="py-4">
-                        {pwdStep === "choose" && (
-                          <div className="flex flex-col gap-4 text-center">
-                            <p className="text-sm text-muted-foreground">¿Cómo deseas recibir tu código de verificación?</p>
-                            <Button variant="outline" onClick={() => handleStartPasswordChange("email")}>
-                              Enviar por Correo ({profile.email})
-                            </Button>
-                            <Button variant="outline" onClick={() => handleStartPasswordChange("sms")} disabled={!profile.phone}>
-                              Enviar por SMS {profile.phone ? `(${profile.phone})` : "(No configurado)"}
-                            </Button>
-                          </div>
+                      <form onSubmit={(e) => void handleChangePassword(e)} className="flex flex-col gap-4 py-4">
+                        {/* Usuario oculto: le dice al gestor de contraseñas de qué cuenta es la clave nueva. */}
+                        <input type="email" name="username" autoComplete="username" value={profile.email ?? ""}
+                          readOnly hidden />
+                        <div className="space-y-2">
+                          <Label htmlFor="admin-current-password">Contraseña actual</Label>
+                          <Input id="admin-current-password" name="current-password" type={pwdInputType}
+                            autoComplete="current-password" required enterKeyHint="next" {...pwdErrorProps}
+                            value={currentPassword}
+                            onChange={(e) => { setCurrentPassword(e.target.value); setPasswordError(null) }} />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="admin-new-password">Nueva contraseña</Label>
+                          <Input id="admin-new-password" name="new-password" type={pwdInputType}
+                            autoComplete="new-password" required minLength={8} enterKeyHint="done"
+                            aria-describedby={passwordError ? "admin-password-hint admin-password-error" : "admin-password-hint"}
+                            aria-invalid={passwordError ? true : undefined}
+                            value={newPassword}
+                            onChange={(e) => { setNewPassword(e.target.value); setPasswordError(null) }} />
+                          <p id="admin-password-hint" className="text-xs text-muted-foreground">Mínimo 8 caracteres.</p>
+                        </div>
+                        <Button type="button" variant="ghost" size="sm" className="w-fit gap-2 px-2"
+                          aria-pressed={showPasswords} onClick={() => setShowPasswords((v) => !v)}>
+                          {showPasswords ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
+                          {showPasswords ? "Ocultar contraseñas" : "Mostrar contraseñas"}
+                        </Button>
+                        {passwordError && (
+                          <p id="admin-password-error" role="alert" className="text-sm text-destructive">{passwordError}</p>
                         )}
-                        {pwdStep === "sending" && (
-                          <div className="flex flex-col items-center justify-center gap-4 py-8">
-                            <Loader2 className="h-8 w-8 animate-spin text-primary" />
-                            <p className="text-sm text-muted-foreground">Enviando código de verificación...</p>
-                          </div>
-                        )}
-                        {pwdStep === "verify" && (
-                          <div className="flex flex-col gap-4 text-center">
-                            <p className="text-sm text-muted-foreground">
-                              Ingresa el código de 6 dígitos enviado por {verificationMethod === "email" ? "correo" : "SMS"}.
-                            </p>
-                            <Input
-                              placeholder="000000"
-                              value={verificationCode}
-                              onChange={(e) => setVerificationCode(e.target.value)}
-                              maxLength={6}
-                              className="text-center text-lg tracking-widest"
-                            />
-                            <Button onClick={handleVerifyCode}>Verificar</Button>
-                          </div>
-                        )}
-                        {pwdStep === "new_password" && (
-                          <div className="flex flex-col gap-4">
-                            <div className="space-y-2">
-                              <Label>Nueva contraseña</Label>
-                              <Input type="password" value={newPassword} onChange={(e) => setNewPassword(e.target.value)} />
-                            </div>
-                            <div className="space-y-2">
-                              <Label>Confirmar contraseña</Label>
-                              <Input type="password" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} />
-                            </div>
-                            <Button onClick={handleSavePassword}>Guardar Contraseña</Button>
-                          </div>
-                        )}
-                      </div>
+                        <Button type="submit" disabled={!canChangePassword || isChangingPassword}>
+                          {isChangingPassword && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                          {isChangingPassword ? "Cambiando..." : "Cambiar contraseña"}
+                        </Button>
+                      </form>
                     </DialogContent>
                   </Dialog>
                 </div>
               </CardContent>
             </Card>
+
+            <McpKeysCard />
 
             <LogoutAllCard role="admin" />
 

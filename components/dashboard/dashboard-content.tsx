@@ -225,7 +225,7 @@ export function DashboardContent() {
       if (item.latestSale) {
         const d = new Date(item.latestSale);
         if (!isNaN(d.getTime())) {
-          dateStr = d.toLocaleDateString("es-MX", { year: "numeric", month: "short", day: "numeric" });
+          dateStr = d.toLocaleDateString("es-CO", { year: "numeric", month: "short", day: "numeric" });
         }
       }
 

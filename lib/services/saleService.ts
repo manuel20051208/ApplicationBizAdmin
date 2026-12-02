@@ -238,6 +238,61 @@ export async function purchase(request: PurchaseRequestDTO): Promise<PurchaseRes
   }
 }
 
+// ==================== COMPRA DE SEGUNDA MANO ====================
+
+export interface ShPurchaseItemResponseDTO {
+  productId: number;
+  productName: string;
+  quantity: number;
+  unitPrice: number;
+  subtotal: number;
+  discount: number;
+}
+
+/** ShPurchaseResponseDTO: una venta por vendedor (saleIds). */
+export interface ShPurchaseResponseDTO {
+  saleIds: number[];
+  clientId: number;
+  cuponCode: string | null;
+  originalTotal: number;
+  discountApplied: number;
+  totalAmount: number;
+  createdAt: string;
+  items: ShPurchaseItemResponseDTO[];
+}
+
+/**
+ * Compra de productos de segunda mano. POST /api/sh-sale/purchase (CLIENT).
+ * Requiere tarjeta activa (402). El cupón SH es opcional y debe cubrir todo el carrito.
+ * Errores: PurchaseError con el `message` del backend (400 / 402 / 403 / 404 / 409).
+ */
+export async function purchaseSecondHand(request: {
+  clientId: number;
+  cuponCode?: string | null;
+  items: { productId: number; quantity: number }[];
+}): Promise<ShPurchaseResponseDTO> {
+  const clientId = Number(request.clientId);
+  if (!Number.isFinite(clientId) || clientId <= 0) {
+    throw new Error("No se encontró un ID de cliente válido para procesar la compra.");
+  }
+  if (!request.items.length) {
+    throw new Error("Agrega al menos un producto.");
+  }
+  const res = await fetchClient("api/sh-sale/purchase", {
+    method: "POST",
+    handleForbidden: true,
+    body: JSON.stringify({
+      clientId,
+      cuponCode: request.cuponCode?.trim() ? request.cuponCode.trim().toUpperCase() : null,
+      items: request.items.map((item) => ({ productId: Number(item.productId), quantity: Number(item.quantity) })),
+    }),
+  });
+  if (!res.ok) {
+    throw await toPurchaseError(res);
+  }
+  return res.json() as Promise<ShPurchaseResponseDTO>;
+}
+
 // ==================== CANCELACIÓN ====================
 
 export interface CancelSaleResponseDTO {

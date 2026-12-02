@@ -134,6 +134,25 @@ export async function fetchStoreDescription(adminId: number): Promise<StoreDescr
   return res.json();
 }
 
+/**
+ * Cambia la contraseña del admin autenticado (PATCH /api/user/change-password → 204).
+ * Los errores llegan como 400 con un `message` listo para mostrar (contraseña actual
+ * incorrecta, menos de 8 caracteres, igual a la actual, cuenta de Google…).
+ * Al cambiarla el backend revoca todos los refresh tokens del admin.
+ */
+export async function changeAdminPassword(payload: {
+  currentPassword: string;
+  newPassword: string;
+}): Promise<void> {
+  const res = await fetchClient("api/user/change-password", {
+    method: "PATCH",
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    throw new Error((await readBackendMessage(res)) ?? "No se pudo cambiar la contraseña");
+  }
+}
+
 export async function updateAdminProfile(profile: AdminProfile): Promise<AdminProfile> {
   const payload = {
     fullName: profile.fullName?.trim(),
@@ -357,7 +376,7 @@ export async function fetchDashboardLatestSales(pageSize: number = 5): Promise<S
     if (item.latestSale) {
       const d = new Date(item.latestSale);
       if (!isNaN(d.getTime())) {
-        dateStr = d.toLocaleDateString("es-MX", { year: "numeric", month: "short", day: "numeric" });
+        dateStr = d.toLocaleDateString("es-CO", { year: "numeric", month: "short", day: "numeric" });
       }
     }
 

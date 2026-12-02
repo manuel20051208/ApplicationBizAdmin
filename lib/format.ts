@@ -1,10 +1,11 @@
-const mxn = new Intl.NumberFormat("es-MX", {
+const cop = new Intl.NumberFormat("es-CO", {
   style: "currency",
-  currency: "MXN",
+  currency: "COP",
+  maximumFractionDigits: 0,
 })
 
 export function formatCurrency(amount: number): string {
-  return mxn.format(amount)
+  return cop.format(amount)
 }
 
 export function formatDate(dateValue: unknown): string {

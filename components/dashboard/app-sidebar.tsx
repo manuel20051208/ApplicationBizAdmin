@@ -14,6 +14,7 @@ import {
   Moon,
   Sun,
   TicketPercent,
+  Wrench,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
@@ -47,6 +48,11 @@ const navItems = [
     href: "/segunda-mano",
   },
   {
+    title: "Servicios",
+    icon: Wrench,
+    href: "/servicios",
+  },
+  {
     title: "Ventas",
     icon: ShoppingCart,
     href: "/ventas",
@@ -72,6 +78,7 @@ const topMenuEntries: AdminNavEntry[] = [
     items: [
       { title: "Inventario", description: "Productos nuevos, stock e imágenes", icon: Package, href: "/inventario" },
       { title: "Segunda mano", description: "Publicaciones de productos usados", icon: PackageOpen, href: "/segunda-mano" },
+      { title: "Servicios", description: "Servicios que ofreces y sus cupones", icon: Wrench, href: "/servicios" },
     ],
   },
   {

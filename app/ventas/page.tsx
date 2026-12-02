@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useMemo } from "react"
 import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { toast } from "sonner"
 import { formatCurrency, formatDate } from "@/lib/format"
+import { TableEmptyState } from "@/components/dashboard/table-empty-state"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { getStoredUser } from "@/lib/auth/session"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
@@ -123,6 +124,21 @@ export default function VentasPage() {
   const totalItems = useMemo(() => sales.reduce((sum, s) => sum + (s.quantity || 0), 0), [sales])
   const uniqueClients = useMemo(() => new Set(sales.map(s => (s.client_name || s.full_name || s.clientName || "").toLowerCase())).size, [sales])
 
+  const salesTableHeader = (
+    <TableHeader>
+      <TableRow className="border-border hover:bg-transparent">
+        <TableHead className="w-[100px] text-muted-foreground">ID</TableHead>
+        <TableHead className="w-[120px] text-center text-muted-foreground">Tipo</TableHead>
+        <TableHead className="min-w-[180px] text-muted-foreground">Cliente</TableHead>
+        <TableHead className="min-w-[180px] text-muted-foreground">Producto</TableHead>
+        <TableHead className="w-[100px] text-center text-muted-foreground">Cantidad</TableHead>
+        <TableHead className="w-[120px] text-right text-muted-foreground">Total</TableHead>
+        <TableHead className="w-[130px] text-center text-muted-foreground">Estado</TableHead>
+        <TableHead className="w-[120px] text-right text-muted-foreground">Fecha</TableHead>
+      </TableRow>
+    </TableHeader>
+  )
+
   return (
     <SidebarProvider>
       <AppSidebar />
@@ -210,6 +226,8 @@ export default function VentasPage() {
                 <div className="relative w-full sm:w-72">
                   <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                   <Input
+                    type="search"
+                    aria-label="Buscar ventas por cliente o producto"
                     placeholder="Buscar por cliente o producto..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
@@ -219,21 +237,10 @@ export default function VentasPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Historial de ventas">
+              <div className="table-stack overflow-x-auto" tabIndex={0} role="region" aria-label="Historial de ventas">
                 {loading && sales.length === 0 ? (
                   <Table>
-                    <TableHeader>
-                      <TableRow className="border-border hover:bg-transparent">
-                        <TableHead className="w-[100px] text-muted-foreground">ID</TableHead>
-                        <TableHead className="w-[120px] text-center text-muted-foreground">Tipo</TableHead>
-                        <TableHead className="min-w-[180px] text-muted-foreground">Cliente</TableHead>
-                        <TableHead className="min-w-[180px] text-muted-foreground">Producto</TableHead>
-                        <TableHead className="w-[100px] text-center text-muted-foreground">Cantidad</TableHead>
-                        <TableHead className="w-[120px] text-right text-muted-foreground">Total</TableHead>
-                        <TableHead className="w-[130px] text-center text-muted-foreground">Estado</TableHead>
-                        <TableHead className="w-[120px] text-right text-muted-foreground">Fecha</TableHead>
-                      </TableRow>
-                    </TableHeader>
+                    {salesTableHeader}
                     <TableBody>
                       {Array.from({ length: 6 }).map((_, i) => (
                         <TableRow key={i} className="border-border">
@@ -250,28 +257,27 @@ export default function VentasPage() {
                     </TableBody>
                   </Table>
                 ) : sales.length === 0 ? (
-                  <div className="flex flex-col items-center justify-center py-16 text-muted-foreground">
-                    <ShoppingCart className="h-10 w-10 mb-3 opacity-50" />
-                    <p className="text-sm">
-                      {searchTerm
-                        ? "No se encontraron ventas con ese criterio"
-                        : "No hay ventas registradas aún"}
-                    </p>
-                  </div>
+                  <Table>
+                    {salesTableHeader}
+                    <TableBody>
+                      <TableEmptyState
+                        colSpan={8}
+                        icon={isSearching ? Search : ShoppingCart}
+                        title={isSearching ? "No encontramos ventas" : "Sin ventas todavía"}
+                        description={isSearching
+                          ? `Ninguna venta coincide con "${debouncedSearchTerm.trim()}". Prueba con otro cliente o producto.`
+                          : "Cuando un cliente compre en tu tienda, la venta aparecerá aquí."}
+                        action={isSearching ? (
+                          <Button variant="outline" size="sm" onClick={() => setSearchTerm("")}>
+                            Limpiar búsqueda
+                          </Button>
+                        ) : undefined}
+                      />
+                    </TableBody>
+                  </Table>
                 ) : (
                   <Table>
-                    <TableHeader>
-                      <TableRow className="border-border hover:bg-transparent">
-                        <TableHead className="w-[100px] text-muted-foreground">ID</TableHead>
-                        <TableHead className="w-[120px] text-center text-muted-foreground">Tipo</TableHead>
-                        <TableHead className="min-w-[180px] text-muted-foreground">Cliente</TableHead>
-                        <TableHead className="min-w-[180px] text-muted-foreground">Producto</TableHead>
-                        <TableHead className="w-[100px] text-center text-muted-foreground">Cantidad</TableHead>
-                        <TableHead className="w-[120px] text-right text-muted-foreground">Total</TableHead>
-                        <TableHead className="w-[130px] text-center text-muted-foreground">Estado</TableHead>
-                        <TableHead className="w-[120px] text-right text-muted-foreground">Fecha</TableHead>
-                      </TableRow>
-                    </TableHeader>
+                    {salesTableHeader}
                     <TableBody>
                       {sales.map((sale, idx) => {
                         const cliente = sale.client_name || sale.full_name || sale.clientName || "—"
@@ -282,12 +288,12 @@ export default function VentasPage() {
 
                         return (
                           <TableRow key={sale.id != null ? saleKey(sale.saleType, sale.id) : idx} className="border-border">
-                            <TableCell>
+                            <TableCell data-label="ID">
                               <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold font-mono text-primary">
                                 {String(sale.id).startsWith("ORD") ? sale.id : saleCode(sale.saleType, sale.id)}
                               </span>
                             </TableCell>
-                            <TableCell className="text-center">
+                            <TableCell data-label="Tipo" className="text-center">
                               <Badge
                                 variant="outline"
                                 className={isSecondHand(sale.saleType) ? "border-amber-500/30 bg-amber-500/10 text-amber-600" : "text-muted-foreground"}
@@ -295,16 +301,16 @@ export default function VentasPage() {
                                 {saleTypeLabel(sale.saleType)}
                               </Badge>
                             </TableCell>
-                            <TableCell className="font-medium">{cliente}</TableCell>
-                            <TableCell className="text-muted-foreground">{producto}</TableCell>
-                            <TableCell className="text-center">{sale.quantity}</TableCell>
-                            <TableCell className="text-right font-semibold text-primary">
+                            <TableCell data-label="Cliente" className="font-medium">{cliente}</TableCell>
+                            <TableCell data-label="Producto" className="text-muted-foreground">{producto}</TableCell>
+                            <TableCell data-label="Cantidad" className="text-center">{sale.quantity}</TableCell>
+                            <TableCell data-label="Total" className="text-right font-semibold text-primary">
                               {formatCurrency(total)}
                             </TableCell>
-                            <TableCell className="text-center">
+                            <TableCell data-label="Estado" className="text-center">
                               {getStatusBadge(estado)}
                             </TableCell>
-                            <TableCell className="text-right text-muted-foreground whitespace-nowrap">
+                            <TableCell data-label="Fecha" className="text-right text-muted-foreground whitespace-nowrap">
                               {formatDate(fecha)}
                             </TableCell>
                           </TableRow>

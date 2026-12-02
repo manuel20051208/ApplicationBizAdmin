@@ -81,7 +81,8 @@ pnpm dev                   # http://localhost:3000</code></pre>
 
 <pre><code>app/
   page.tsx, ventas/, inventario/, clientes/,
-  cupones/, segunda-mano/, configuracion/   → admin (vendedor)
+  cupones/, segunda-mano/, servicios/,
+  configuracion/                            → admin (vendedor)
   portal/                                   → tienda: catálogo, producto/[id], compras, configuración
   login/, auth/google/callback/             → correo/contraseña y Google OAuth
 components/
@@ -246,6 +247,12 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
     <td>Igual, con <code>saleType</code></td>
   </tr>
   <tr>
+    <td>Comprar segunda mano (cliente)</td>
+    <td><code>POST /api/sh-sale/purchase</code></td>
+    <td><code>purchaseSecondHand</code> (<code>components/portal/sh-buy-panel.tsx</code>)</td>
+    <td>Tarjeta activa (402)<br>Cupón SH opcional, debe cubrir todo el carrito</td>
+  </tr>
+  <tr>
     <td>Cancelar compra (cliente, 24 h)</td>
     <td><code>POST /api/sale/{id}/cancel</code><br><code>POST /api/sh-sale/{id}/cancel</code></td>
     <td><code>cancelSale(saleId, saleType)</code></td>
@@ -263,6 +270,33 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
   <li>Los ids se repiten entre ventas nuevas y de segunda mano: las listas usan <code>saleKey(saleType, id)</code> (<code>lib/sale-type.ts</code>) como key y se muestran como <code>VEN-001</code> / <code>SH-001</code>.</li>
   <li>Sin periodo, el dashboard muestra el año en curso y los rankings y reportes todo el histórico. El periodo solo se aplica con las dos fechas; la gráfica etiqueta cada mes con <code>monthName</code> + <code>year</code>.</li>
 </ul>
+
+<h2 id="servicios">Servicios</h2>
+
+<table width="100%">
+  <tr>
+    <th align="left">Acción</th>
+    <th align="left">Endpoint</th>
+    <th align="left">Dónde</th>
+  </tr>
+  <tr>
+    <td>CRUD de servicios (admin)</td>
+    <td><code>GET /api/services/my</code>, <code>POST</code>, <code>PUT/DELETE /api/services/{id}</code></td>
+    <td><code>app/servicios</code></td>
+  </tr>
+  <tr>
+    <td>Cupones de servicios (admin)</td>
+    <td><code>/api/services-cupons</code>: CRUD, <code>/send</code>, <code>/assign</code>, <code>/{id}/assignments</code>, <code>DELETE /assignments/...</code></td>
+    <td><code>app/servicios</code></td>
+  </tr>
+  <tr>
+    <td>Servicios de una tienda (cliente)</td>
+    <td><code>GET /api/services/catalog/{ownerId}</code> (público) + <code>GET /api/services-cupons/assignments/my</code></td>
+    <td><code>components/portal/store-services.tsx</code>, al filtrar el catálogo por tienda</td>
+  </tr>
+</table>
+
+<p>Todo en <code>lib/services/serviceOfferedService.ts</code>. Un cupón de servicios aplica a todos los servicios del admin; el backend pide al menos un servicio para asignarlo (409). Los servicios no se compran desde la app (no hay endpoint de compra).</p>
 
 <h2 id="verificacion">Verificación</h2>
 
