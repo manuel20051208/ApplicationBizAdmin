@@ -26,7 +26,8 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel"
 import { fetchActiveProductsWithImages, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
-import { getPortalFavorites, savePortalFavorites, type CartItem } from "@/lib/portal-store"
+import { type CartItem } from "@/lib/portal-store"
+import { useFavorites } from "@/hooks/use-favorites"
 import { useCart } from "@/lib/cart-store"
 import { StoreCheckoutBar } from "@/components/portal/store-checkout-bar"
 import { formatCurrency } from "@/lib/format"
@@ -88,7 +89,7 @@ function TiendaPageContent() {
   const [sortBy, setSortBy] = useState("featured")
   const [onlyAvailable, setOnlyAvailable] = useState(false)
   const { cart, setCart } = useCart()
-  const [favorites, setFavorites] = useState<number[]>([])
+  const { favorites, toggleFavorite } = useFavorites()
   const [products, setProducts] = useState<StoreProduct[]>([])
   const productsRef = useRef<StoreProduct[]>([])
   const [stockPulseIds, setStockPulseIds] = useState<Set<number>>(new Set())
@@ -231,10 +232,6 @@ function TiendaPageContent() {
     }
   }, [])
 
-  useEffect(() => {
-    setFavorites(getPortalFavorites())
-  }, [])
-
   // Mapas O(1) para evitar búsquedas lineales en cada tarjeta del grid
   const productsById = React.useMemo(
     () => new Map(products.map(p => [p.id, p])),
@@ -285,14 +282,6 @@ function TiendaPageContent() {
       return Number(b.stock > 0) - Number(a.stock > 0)
     })
   }, [products, searchQuery, selectedCategory, selectedPublicationType, onlyAvailable, sortBy, sellerFilter])
-
-  const toggleFavorite = (id: number) => {
-    setFavorites(prev => {
-      const next = prev.includes(id) ? prev.filter(f => f !== id) : [...prev, id]
-      savePortalFavorites(next)
-      return next
-    })
-  }
 
   const getCartQuantity = (productId: number) =>
     cartMap.get(productId) ?? 0

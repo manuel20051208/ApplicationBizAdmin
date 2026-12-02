@@ -33,11 +33,8 @@ import {
 } from "@/components/ui/carousel"
 import { fetchActiveProductsWithImages, fetchProductById, fetchRelatedProducts, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
 import { fetchStoreDescription, getProfilePhotoUrl, type StoreDescription } from "@/lib/services/adminService"
-import {
-  getPortalFavorites,
-  savePortalFavorites,
-  type CartItem,
-} from "@/lib/portal-store"
+import { type CartItem } from "@/lib/portal-store"
+import { useFavorites } from "@/hooks/use-favorites"
 import { useCart } from "@/lib/cart-store"
 import { ImageZoom } from "@/components/portal/image-zoom"
 import { OfferCountdown } from "@/components/portal/offer-countdown"
@@ -75,7 +72,7 @@ export default function ProductoPage() {
   const [product, setProduct] = useState<ProductWithImages | null>(null)
   const [catalog, setCatalog] = useState<ProductWithImages[]>([])
   const [loading, setLoading] = useState(true)
-  const [favorites, setFavorites] = useState<number[]>([])
+  const { favorites, toggleFavorite } = useFavorites()
   const { cart, setCart } = useCart()
   const [qty, setQty] = useState(1)
   const [detailCarouselApi, setDetailCarouselApi] = useState<CarouselApi | null>(null)
@@ -211,12 +208,6 @@ export default function ProductoPage() {
   }, [loadProduct, productId])
 
   useEffect(() => {
-    if (product) {
-      setFavorites(getPortalFavorites())
-    }
-  }, [product])
-
-  useEffect(() => {
     if (!Number.isFinite(productId)) return
     const customer = getStoredUser("customer")
     setClientId(customer?.id ?? null)
@@ -238,14 +229,6 @@ export default function ProductoPage() {
     if (!product) return []
     return catalog.filter((p) => p.id !== product.id).slice(0, 4)
   }, [product, catalog])
-
-  const toggleFavorite = (id: number) => {
-    setFavorites((prev) => {
-      const next = prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]
-      savePortalFavorites(next)
-      return next
-    })
-  }
 
   const addToCart = () => {
     if (!product || product.stock <= 0) return
