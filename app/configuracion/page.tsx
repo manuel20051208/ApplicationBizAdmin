@@ -3,15 +3,8 @@
 import { useState, useRef, useEffect } from "react"
 import Image from "next/image"
 import { toast } from "sonner"
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
-import { Separator } from "@/components/ui/separator"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -54,6 +47,7 @@ import {
   Building2,
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
+import { StoreLocationCard } from "@/components/dashboard/store-location-card"
 import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
 import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
@@ -470,19 +464,9 @@ export default function ConfiguracionPage() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:h-16 sm:px-4">
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
-          <Breadcrumb className="hidden md:block">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Configuración</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
 
         <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
+          <h1 className="mb-6 text-3xl font-bold tracking-tight">Configuración</h1>
           <Card className="mb-6 border-border bg-card/70">
             <CardHeader className="pb-3">
               <CardTitle className="flex items-center gap-2 text-base">
@@ -664,6 +648,9 @@ export default function ConfiguracionPage() {
                 </div>
               </CardContent>
             </Card>
+
+            {/* Ubicación de la tienda (tiendas cercanas) */}
+            <StoreLocationCard />
 
             {/* Información de Usuario */}
             <Card>

@@ -2,11 +2,10 @@
 
 import { useState, useRef, useEffect, useCallback, useMemo } from "react"
 import { useRouter } from "next/navigation"
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { toast } from "sonner"
 import { formatCurrency } from "@/lib/format"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
-import { Separator } from "@/components/ui/separator"
 import {
   fetchAllProducts, fetchAllProductsWithImages, saveProduct, deactivateProduct, updateProduct,
   uploadProductImage, fetchProductImages, deleteProductImage,
@@ -26,12 +25,6 @@ import {
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -401,21 +394,11 @@ for (const file of Array.from(files)) {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:h-16 sm:px-4">
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
-          <Breadcrumb className="hidden md:block">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Inventario</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
 
         <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
 
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="text-3xl font-bold tracking-tight">Inventario</h1>
             <div className="flex flex-col gap-2 sm:flex-row">
               <Select value={String(sizeLimit)} onValueChange={(val) => setSizeLimit(Number(val))}>
                 <SelectTrigger className="w-[140px] h-9">
@@ -600,7 +583,7 @@ for (const file of Array.from(files)) {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Inventario de productos">
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border hover:bg-transparent">

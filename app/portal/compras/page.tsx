@@ -17,6 +17,16 @@ import { Separator } from "@/components/ui/separator"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -28,13 +38,21 @@ import {
   type ClientHistoryProjection,
   type HistorySort,
 } from "@/lib/services/clientService"
+import { cancelSale } from "@/lib/services/saleService"
 import { useCart } from "@/lib/cart-store"
 import { formatCurrency as fmtMoney } from "@/lib/format"
+import { isSecondHand, saleCode, saleKey, type SaleType } from "@/lib/sale-type"
 
 // ── Tipos internos ──────────────────────────────────────────────
+interface SaleRef {
+  saleId: number
+  saleType?: SaleType
+}
+
 interface SaleGroup {
   id: string
-  saleIds: number[]
+  /** Ventas del pedido; el id solo es único junto con su tipo (NEW / SECOND_HAND). */
+  sales: SaleRef[]
   occurredAt: string
   state: string
   items: ClientHistoryProjection[]
@@ -63,11 +81,13 @@ function getStatusCfg(state: string) {
   return statusConfig[state?.toLowerCase()] ?? statusConfig.procesando
 }
 
-const venFormat = (id: number) => `VEN-${String(id).padStart(3, "0")}`
+const CANCELLED_STATES = ["cancelled", "cancelado"]
+/** El backend solo deja cancelar al cliente dentro de las 24 h siguientes a la compra. */
+const CLIENT_CANCEL_WINDOW_MS = 24 * 60 * 60 * 1000
 
-// Botón "ID": en el detalle muestra/oculta la lista de IDs (VEN-xxx) del pedido.
+// Botón "ID": en el detalle muestra/oculta la lista de IDs (VEN-xxx / SH-xxx) del pedido.
 // El listado se superpone al contenido (no empuja el módulo).
-function IdExpandList({ ids }: { ids: number[] }) {
+function IdExpandList({ sales }: { sales: SaleRef[] }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -87,14 +107,14 @@ function IdExpandList({ ids }: { ids: number[] }) {
       {open && (
         <div className="absolute left-1/2 top-full z-20 mt-1 w-max -translate-x-1/2 rounded-lg border border-border bg-popover p-1 shadow-lg">
           <p className="px-2.5 pb-1 pt-0.5 text-[10px] font-medium uppercase tracking-wide text-muted-foreground">
-            ID{ids.length > 1 ? `s (${ids.length})` : ""}
+            ID{sales.length > 1 ? `s (${sales.length})` : ""}
           </p>
-          {ids.map((id) => (
+          {sales.map((sale) => (
             <span
-              key={id}
+              key={saleKey(sale.saleType, sale.saleId)}
               className="block rounded-md px-2.5 py-1 font-mono text-xs font-semibold text-primary"
             >
-              {venFormat(id)}
+              {saleCode(sale.saleType, sale.saleId)}
             </span>
           ))}
         </div>
@@ -126,7 +146,7 @@ function groupBySale(items: ClientHistoryProjection[], sort: HistorySort = "DESC
     if (!map.has(key)) {
       map.set(key, {
         id: key,
-        saleIds: [],
+        sales: [],
         occurredAt: item.occurredAt,
         state: item.state, // Mostramos el estado del primer item
         items: [],
@@ -135,8 +155,8 @@ function groupBySale(items: ClientHistoryProjection[], sort: HistorySort = "DESC
       })
     }
     const group = map.get(key)!
-    if (!group.saleIds.includes(item.saleId)) {
-      group.saleIds.push(item.saleId)
+    if (!group.sales.some((s) => saleKey(s.saleType, s.saleId) === saleKey(item.saleType, item.saleId))) {
+      group.sales.push({ saleId: item.saleId, saleType: item.saleType })
     }
     group.items.push(item)
     group.grandTotal += item.totalAmount
@@ -162,6 +182,8 @@ export default function ComprasPage() {
   const [sort, setSort]             = useState<HistorySort>("DESC")
   const [totalPages, setTotalPages] = useState(1)
   const [totalElements, setTotalElements] = useState(0)
+  const [confirmCancel, setConfirmCancel] = useState(false)
+  const [cancelling, setCancelling] = useState(false)
 
   const load = useCallback(async () => {
     try {
@@ -169,7 +191,8 @@ export default function ComprasPage() {
       const data = await fetchClientHistoryPage(page, sizePage, sort)
       const grouped = groupBySale(data.content, sort)
       setSales(grouped)
-      setSelected(grouped[0] ?? null)
+      // Tras cancelar se recarga: mantener el pedido que estaba abierto.
+      setSelected((prev) => grouped.find((g) => g.id === prev?.id) ?? grouped[0] ?? null)
       setTotalPages(data.totalPages || 1)
       setTotalElements(data.totalElements || 0)
     } catch (err: any) {
@@ -203,6 +226,37 @@ export default function ComprasPage() {
     const count = items.reduce((s, i) => s + i.quantity, 0)
     toast.success(`${count} producto${count !== 1 ? "s" : ""} agregados al carrito`)
     router.push("/portal")
+  }
+
+  // Se puede cancelar si quedan ítems activos y no han pasado 24 h (el backend lo valida igual).
+  const canCancel = (sale: SaleGroup) =>
+    sale.items.some((item) => !CANCELLED_STATES.includes(item.state?.toLowerCase())) &&
+    Date.now() - parseDate(sale.occurredAt).getTime() < CLIENT_CANCEL_WINDOW_MS
+
+  // Cancela cada venta del pedido por su ruta: /api/sh-sale/{id}/cancel si es de segunda mano,
+  // /api/sale/{id}/cancel si es nueva.
+  const handleCancel = async (sale: SaleGroup) => {
+    const pending = sale.sales.filter((ref) =>
+      sale.items.some((item) =>
+        saleKey(item.saleType, item.saleId) === saleKey(ref.saleType, ref.saleId) &&
+        !CANCELLED_STATES.includes(item.state?.toLowerCase())
+      )
+    )
+    setCancelling(true)
+    const results = await Promise.allSettled(pending.map((ref) => cancelSale(ref.saleId, ref.saleType)))
+    setCancelling(false)
+    setConfirmCancel(false)
+
+    const refunded = results.reduce((sum, r) => sum + (r.status === "fulfilled" ? Number(r.value.refundedNow) || 0 : 0), 0)
+    const failed = results.filter((r): r is PromiseRejectedResult => r.status === "rejected")
+    if (failed.length === 0) {
+      toast.success(`Compra cancelada. Reembolso: ${fmtMoney(refunded)}`)
+    } else {
+      const reason = failed[0].reason instanceof Error ? failed[0].reason.message : "No se pudo cancelar la compra."
+      if (failed.length < results.length) toast.warning(`Se canceló parte del pedido. ${reason}`)
+      else toast.error(reason)
+    }
+    load()
   }
 
   if (loading) return <LoadingSkeleton />
@@ -321,7 +375,7 @@ export default function ComprasPage() {
               <CardHeader className="shrink-0 pb-3">
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-lg text-foreground">Detalle del Pedido</CardTitle>
-                  <IdExpandList ids={selected.saleIds} />
+                  <IdExpandList sales={selected.sales} />
                 </div>
               </CardHeader>
               <CardContent className="min-h-0 flex-1 space-y-5 overflow-y-auto">
@@ -369,7 +423,7 @@ export default function ComprasPage() {
                   <div className="space-y-2 max-h-[250px] overflow-y-auto pr-2 custom-scrollbar">
                     {selected.items.map((item) => (
                       <div
-                        key={item.saleItemId || item.productId}
+                        key={saleKey(item.saleType, item.saleItemId ?? `p${item.productId}`)}
                         className="flex items-start justify-between rounded-xl border border-border bg-muted/30 p-3"
                       >
                         <div className="flex-1 min-w-0">
@@ -379,6 +433,11 @@ export default function ComprasPage() {
                               <Tag className="size-2.5" />
                               {item.productCategory}
                             </Badge>
+                            {isSecondHand(item.saleType) && (
+                              <Badge variant="outline" className="h-5 border-amber-500/30 bg-amber-500/10 px-1.5 text-[10px] text-amber-600">
+                                Segunda mano
+                              </Badge>
+                            )}
                             <span className="text-xs text-muted-foreground">
                               <span className="inline-flex h-5 min-w-[1.5rem] items-center justify-center rounded-full bg-primary/10 px-1.5 text-xs font-bold text-primary ring-1 ring-primary/20">
                                 {item.quantity}
@@ -447,6 +506,18 @@ export default function ComprasPage() {
                     Comprar de nuevo
                   </Button>
                 )}
+
+                {/* Cancelar (dentro de las 24 h; la ruta depende de saleType) */}
+                {canCancel(selected) && (
+                  <Button
+                    variant="outline"
+                    className="w-full gap-2 border-destructive/30 text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    onClick={() => setConfirmCancel(true)}
+                  >
+                    <XCircle className="size-4" />
+                    Cancelar compra
+                  </Button>
+                )}
               </CardContent>
             </Card>
           )}
@@ -485,6 +556,31 @@ export default function ComprasPage() {
         </div>
         </>
       )}
+
+      <AlertDialog open={confirmCancel} onOpenChange={(open) => !cancelling && setConfirmCancel(open)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>¿Cancelar esta compra?</AlertDialogTitle>
+            <AlertDialogDescription>
+              Se cancelan todos los productos del pedido que sigan activos y se te reembolsa lo pagado por ellos.
+              Esta acción no se puede deshacer.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={cancelling}>Volver</AlertDialogCancel>
+            <AlertDialogAction
+              disabled={cancelling || !selected}
+              className="bg-destructive text-white hover:bg-destructive/90"
+              onClick={(e) => {
+                e.preventDefault()
+                if (selected) handleCancel(selected)
+              }}
+            >
+              {cancelling ? "Cancelando..." : "Sí, cancelar"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
     </>
   )
 }

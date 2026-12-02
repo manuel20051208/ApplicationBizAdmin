@@ -2,6 +2,7 @@ import { fetchClient } from "../api/httpClient";
 import { resolveMediaUrl, optimizeCloudinaryUrl } from "@/lib/config";
 import { SaleItemView } from "./saleService";
 import { getStoredUser } from "@/lib/auth/session";
+import { readBackendMessage } from "@/lib/api-errors";
 
 // ==================== USER PROFILES (ADMIN) ====================
 
@@ -16,6 +17,10 @@ export interface AdminProfile {
   profilePhotoUrl?: string; // foto de Google OAuth2 (URL externa)
   fotoPerfil?: string;
   photo?: string;
+  /** Ubicación de la tienda (V17); null si no la ha fijado. */
+  latitude?: number | null;
+  longitude?: number | null;
+  address?: string | null;
 }
 
 export interface DashboardMonthlyData {
@@ -23,6 +28,8 @@ export interface DashboardMonthlyData {
   monthlyTotal: number;
   numberOfProducts: number;
   countClients: number;
+  /** Año del mes (un rango puede cruzar años). Etiqueta = monthName + year. */
+  year?: number | null;
 }
 
 export interface LatestSaleItem {
@@ -66,6 +73,28 @@ export interface DashboardDataResponse {
   totalClients: number;
   monthlyData: DashboardMonthlyData[];
   showLatestSales: DashboardShowLatestSales;
+  /** Rango aplicado por el backend ("yyyy-MM-dd", ambos días incluidos). */
+  from?: string;
+  to?: string;
+}
+
+/**
+ * Rango de fechas opcional de las métricas ("yyyy-MM-dd", ambos días incluidos).
+ * Sin rango: dashboard = 1 de enero del año en curso hasta hoy; Excel/PDF y rankings = todo el histórico.
+ * El backend responde 400 si from > to.
+ */
+export interface DateRange {
+  from?: string;
+  to?: string;
+}
+
+/** "?from=&to=" con solo los extremos definidos ("" si no hay rango). */
+export function dateRangeQuery(range?: DateRange): string {
+  const params = new URLSearchParams();
+  if (range?.from) params.set("from", range.from);
+  if (range?.to) params.set("to", range.to);
+  const qs = params.toString();
+  return qs ? `?${qs}` : "";
 }
 
 export async function fetchAdminProfile(): Promise<AdminProfile> {
@@ -190,6 +219,45 @@ export function getProfilePhotoUrl(photoPath?: string | null): string {
   return optimizeCloudinaryUrl(resolveMediaUrl(path));
 }
 
+// ==================== UBICACIÓN DE LA TIENDA (V17) ====================
+
+export interface StoreLocationPayload {
+  latitude: number;
+  longitude: number;
+  address?: string | null;
+}
+
+/**
+ * Fija la ubicación de la tienda del admin (PUT /api/user/location). lat/lng obligatorias
+ * (el backend guarda 6 decimales); address opcional. Con ubicación, la tienda sale en
+ * GET /api/stores/nearby.
+ */
+export async function updateStoreLocation(payload: StoreLocationPayload): Promise<AdminProfile> {
+  const res = await fetchClient("api/user/location", {
+    method: "PUT",
+    body: JSON.stringify({
+      latitude: payload.latitude,
+      longitude: payload.longitude,
+      address: payload.address?.trim() || null,
+    }),
+  });
+  if (!res.ok) {
+    const detail = await readBackendMessage(res);
+    throw new Error(detail || `No se pudo guardar la ubicación (${res.status})`);
+  }
+  return res.json();
+}
+
+/** Quita la ubicación de la tienda (DELETE /api/user/location): deja de salir en nearby. */
+export async function deleteStoreLocation(): Promise<AdminProfile> {
+  const res = await fetchClient("api/user/location", { method: "DELETE" });
+  if (!res.ok) {
+    const detail = await readBackendMessage(res);
+    throw new Error(detail || `No se pudo quitar la ubicación (${res.status})`);
+  }
+  return res.json();
+}
+
 const DASHBOARD_API = "dashboard-controller";
 
 /**
@@ -199,8 +267,8 @@ const DASHBOARD_API = "dashboard-controller";
  * showLatestSales se serializa como Page<ClientSummaryProjection> e incluye los metadatos
  * de paginación (pageable, totalElements, totalPages, first, last, sort, ...).
  */
-export async function fetchDashboardData(): Promise<DashboardDataResponse> {
-  const res = await fetchClient(`${DASHBOARD_API}/get-data-dashboard`, {
+export async function fetchDashboardData(range?: DateRange): Promise<DashboardDataResponse> {
+  const res = await fetchClient(`${DASHBOARD_API}/get-data-dashboard${dateRangeQuery(range)}`, {
     requireAuth: true,
   });
   if (!res.ok) {
@@ -214,8 +282,8 @@ export async function fetchDashboardData(): Promise<DashboardDataResponse> {
  * Descarga el reporte del dashboard en Excel
  * (GET /dashboard-controller/excel, respuesta binaria .xlsx, Content-Disposition: attachment).
  */
-export async function fetchDashboardExcel(): Promise<Blob> {
-  const res = await fetchClient(`${DASHBOARD_API}/excel`, {
+export async function fetchDashboardExcel(range?: DateRange): Promise<Blob> {
+  const res = await fetchClient(`${DASHBOARD_API}/excel${dateRangeQuery(range)}`, {
     requireAuth: true,
   });
   if (!res.ok) throw new Error("Error al descargar el reporte Excel");
@@ -226,8 +294,8 @@ export async function fetchDashboardExcel(): Promise<Blob> {
  * Descarga el reporte del dashboard en PDF
  * (GET /dashboard-controller/pdf, respuesta binaria .pdf, Content-Disposition: attachment).
  */
-export async function fetchDashboardPdf(): Promise<Blob> {
-  const res = await fetchClient(`${DASHBOARD_API}/pdf`, {
+export async function fetchDashboardPdf(range?: DateRange): Promise<Blob> {
+  const res = await fetchClient(`${DASHBOARD_API}/pdf${dateRangeQuery(range)}`, {
     requireAuth: true,
   });
   if (!res.ok) throw new Error("Error al descargar el reporte PDF");
@@ -239,14 +307,14 @@ export async function fetchDashboardSum(): Promise<number> {
   return Number(data.totalSales) || 0;
 }
 
-export async function fetchBestClients(): Promise<BestClientRanking[]> {
-  const res = await fetchClient("api/rankings/best-clients", { requireAuth: true })
+export async function fetchBestClients(range?: DateRange): Promise<BestClientRanking[]> {
+  const res = await fetchClient(`api/rankings/best-clients${dateRangeQuery(range)}`, { requireAuth: true })
   if (!res.ok) throw new Error("Error al obtener los mejores clientes")
   return res.json()
 }
 
-export async function fetchBestProducts(): Promise<BestProductRanking[]> {
-  const res = await fetchClient("api/rankings/best-products", { requireAuth: true })
+export async function fetchBestProducts(range?: DateRange): Promise<BestProductRanking[]> {
+  const res = await fetchClient(`api/rankings/best-products${dateRangeQuery(range)}`, { requireAuth: true })
   if (!res.ok) throw new Error("Error al obtener los mejores productos")
   return res.json()
 }

@@ -1,15 +1,24 @@
 /** @type {import('next').NextConfig} */
 
-// Destino del backend para los rewrites (server-side, no se expone al navegador).
-// Prioridad: BACKEND_API_URL → NEXT_PUBLIC_API_URL (legacy, expuesta) → fallback de entorno.
-// En producción el fallback es el backend real (bizadmin.duckdns.org); en desarrollo, localhost:8081 (el 8080 lo usa otro servicio).
+// ÚNICA fuente del backend para TODO el front: rewrites (/api, /sale, /dashboard-controller,
+// /uploads), login con Google y llamadas directas del navegador. Se resuelve aquí una sola vez y
+// se inyecta al bundle como NEXT_PUBLIC_BACKEND_URL (ver `env` abajo), así el login y los datos
+// nunca pueden ir a backends distintos.
+// Variable: NEXT_PUBLIC_BACKEND_URL. BACKEND_API_URL y NEXT_PUBLIC_API_URL quedan solo como nombres
+// viejos (mismo efecto) para no romper Vercel mientras se renombra.
+// Sin ninguna: producción → bizadmin.duckdns.org; desarrollo → localhost:8081 (el 8080 es de otro servicio).
 const BACKEND = (
+  process.env.NEXT_PUBLIC_BACKEND_URL ||
   process.env.BACKEND_API_URL ||
   process.env.NEXT_PUBLIC_API_URL ||
   (process.env.NODE_ENV === "production" ? "https://bizadmin.duckdns.org" : "http://localhost:8081")
 ).replace(/\/+$/, "");
 
 const nextConfig = {
+  // El navegador ve exactamente el mismo backend que usan los rewrites.
+  env: {
+    NEXT_PUBLIC_BACKEND_URL: BACKEND,
+  },
   typescript: {
     ignoreBuildErrors: true,
   },

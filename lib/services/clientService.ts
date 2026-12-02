@@ -1,5 +1,6 @@
 import { fetchClient } from "../api/httpClient";
 import { readBackendMessage } from "../api-errors";
+import type { SaleType } from "../sale-type";
 
 const CLIENTS_SUMMARY_API = "api/client-show-summary";
 
@@ -270,6 +271,14 @@ export interface ClientHistoryProjection {
   originalTotal?: number;
   discountApplied?: number;
   userId: number;
+  /** Descuento del ítem y estado de la venta (CANCELLED / PARTIALLY_CANCELLED…). */
+  itemDiscount?: number;
+  saleStatus?: string;
+  /**
+   * V16: "NEW" | "SECOND_HAND". saleId/saleItemId pueden repetirse entre tipos;
+   * en SH, cuponCode es el cupón de segunda mano. Decide la ruta de cancelación.
+   */
+  saleType?: SaleType;
 }
 
 export interface ClientHistoryPage {

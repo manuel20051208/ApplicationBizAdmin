@@ -1,33 +1,26 @@
 /**
  * Configuración central del backend Spring Boot.
  *
- * Variable de entorno canónica: `BACKEND_API_URL` (backend real, p.ej.
- * `https://bizadmin.duckdns.org`). Se usa en los rewrites de next.config.mjs:
- * el navegador llama al mismo origen (`/api/...`) y Next.js reenvía al backend
- * → sin CORS y sin exponer la URL en el bundle.
+ * UNA sola variable decide a qué backend habla todo el front: `NEXT_PUBLIC_BACKEND_URL`
+ * (`.env.local` / Vercel). next.config.mjs la resuelve una vez (acepta también los nombres
+ * viejos BACKEND_API_URL / NEXT_PUBLIC_API_URL) y la inyecta en el bundle con `env`, así que
+ * aquí llega el MISMO valor que usan los rewrites. Nada en este archivo tiene fallback propio:
+ * el login con Google y los datos no pueden ir a backends distintos (antes el OAuth caía a
+ * localhost:8081 mientras los datos iban a la VM y se mezclaban cuentas por id).
  *
- * `API_BASE_URL` se deja VACÍA por defecto para forzar ese comportamiento de
- * rewrites. Solo se puede llenar vía `NEXT_PUBLIC_API_URL` (legacy, expuesta en
- * el bundle) para configuraciones antiguas que llamaban al backend directo.
- *
- * Las únicas URLs absolutas hacia el backend son para navegación del navegador
- * (OAuth de Google), vía `googleOAuthStartPath()`.
- *
- * Si ni `BACKEND_API_URL` ni `NEXT_PUBLIC_API_URL` están definidas:
- *   - En producción el fallback es el backend real (https://bizadmin.duckdns.org).
- *   - En desarrollo el fallback es http://localhost:8081 (la API ya no usa el 8080).
+ * Las peticiones de datos van al mismo origen (`/api/...`) y Next.js las reenvía (sin CORS).
+ * Las únicas URLs absolutas son las que el navegador abre directo (OAuth de Google).
+ * Al cambiar la variable: reiniciar `pnpm dev` y cerrar sesión (los tokens traen ids de la otra base).
  */
 
-const DEFAULT_BACKEND_URL =
-  process.env.NODE_ENV === "production"
-    ? "https://bizadmin.duckdns.org"
-    : "http://localhost:8081";
+/** Backend resuelto en next.config.mjs (mismo destino que los rewrites). */
+export const BACKEND_URL = (process.env.NEXT_PUBLIC_BACKEND_URL || "").replace(/\/+$/, "");
 
-/** Base vacía = las rutas usan prefijo `api/...` y Next rewrites al backend de config. */
-export const API_BASE_URL = (process.env.NEXT_PUBLIC_API_URL || "").replace(/\/+$/, "");
-
-/** URL del backend para llamadas que el navegador hace directo (OAuth, SSE, imágenes). */
-export const BACKEND_URL = API_BASE_URL || DEFAULT_BACKEND_URL;
+/**
+ * Base de las peticiones de fetchClient: vacía = mismo origen + rewrites de Next.
+ * Se mantiene la exportación por compatibilidad; ya no hay un segundo backend "directo".
+ */
+export const API_BASE_URL = "";
 
 /** Construye una URL absoluta hacia el backend. */
 export function backendUrl(path: string): string {
@@ -41,8 +34,7 @@ export function backendUrl(path: string): string {
  */
 export function googleOAuthStartPath(role: "admin" | "client"): string {
   const registration = role === "admin" ? "google-admin" : "google-client";
-  const base = (process.env.BACKEND_API_URL || BACKEND_URL || "").replace(/\/+$/, "");
-  return `${base}/oauth2/authorization/${registration}`;
+  return `${BACKEND_URL}/oauth2/authorization/${registration}`;
 }
 
 /**

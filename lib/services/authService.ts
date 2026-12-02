@@ -44,10 +44,29 @@ export async function login(
     body: JSON.stringify(body),
   });
   if (!res.ok) {
+    // V20: el backend valida la contraseña y DESPUÉS responde 403 si el correo no está verificado.
+    if (res.status === 403) {
+      const { readBackendMessage } = await import("@/lib/api-errors");
+      throw new EmailNotVerifiedError(
+        credentials.identifier.trim(),
+        (await readBackendMessage(res)) || "Tu correo aún no está verificado."
+      );
+    }
     const { getLoginErrorMessage } = await import("@/lib/api-errors");
     throw new Error(await getLoginErrorMessage(res));
   }
   return res.json();
+}
+
+/** Login con contraseña correcta pero correo sin verificar (403, V20). */
+export class EmailNotVerifiedError extends Error {
+  readonly email: string;
+
+  constructor(email: string, message: string) {
+    super(message);
+    this.name = "EmailNotVerifiedError";
+    this.email = email;
+  }
 }
 
 export interface RegisterAdminPayload {
@@ -95,12 +114,97 @@ export async function loginAndSave(
   return data;
 }
 
+/**
+ * Registro (V20): el backend crea la cuenta SIN sesión (token null) y manda un correo de
+ * verificación. En ese caso no se guarda nada y se devuelve `pendingVerification: true`.
+ * Si un backend viejo devuelve token, se guarda la sesión como antes.
+ */
 export async function registerAndSave(
   role: AuthRole,
   payload: RegisterAdminPayload | RegisterClientPayload,
   formData?: Parameters<typeof saveAuthSession>[2]
-): Promise<AuthApiResponse> {
+): Promise<AuthApiResponse & { pendingVerification?: boolean }> {
   const data = await register(role, payload);
+  if (!data.token) return { ...data, pendingVerification: true };
   saveAuthSession(data, role, formData);
   return data;
+}
+
+// ==================== OLVIDÉ MI CONTRASEÑA (V18) ====================
+// Sirven para admin y cliente, y van sin token.
+
+const FORGOT_PASSWORD_FALLBACK =
+  "Si el correo esta registrado, te enviamos un enlace para restablecer la contrasena.";
+
+async function readAuthMessage(res: Response): Promise<string | null> {
+  const { readBackendMessage } = await import("@/lib/api-errors");
+  return readBackendMessage(res);
+}
+
+/**
+ * POST /api/auth/forgot-password { email } → siempre 202 con el mismo `message`
+ * (exista o no la cuenta), que se muestra tal cual. 400 solo si el email va vacío.
+ */
+export async function requestPasswordReset(email: string): Promise<string> {
+  const res = await fetchClient("api/auth/forgot-password", {
+    method: "POST",
+    requireAuth: false,
+    skipSessionCheck: true,
+    body: JSON.stringify({ email: email.trim() }),
+  });
+  const message = await readAuthMessage(res);
+  if (!res.ok) throw new Error(message || `No se pudo enviar el enlace (${res.status})`);
+  return message || FORGOT_PASSWORD_FALLBACK;
+}
+
+/**
+ * POST /api/auth/reset-password { token, newPassword } → 204. Cierra las sesiones abiertas
+ * de esa cuenta. 400 = enlace inválido/usado/vencido (30 min) o contraseña que no cumple.
+ */
+export async function resetPassword(token: string, newPassword: string): Promise<void> {
+  const res = await fetchClient("api/auth/reset-password", {
+    method: "POST",
+    requireAuth: false,
+    skipSessionCheck: true,
+    body: JSON.stringify({ token, newPassword }),
+  });
+  if (!res.ok) {
+    const message = await readAuthMessage(res);
+    throw new Error(message || "El enlace no es válido o ya venció. Pide otro enlace.");
+  }
+}
+
+// ==================== VERIFICACIÓN DE CORREO (V20) ====================
+
+/**
+ * POST /api/auth/verify-email { token } → 204 (correo verificado; después se inicia sesión normal).
+ * 400 = enlace inválido, usado o vencido (24 h). Público.
+ */
+export async function verifyEmail(token: string): Promise<void> {
+  const res = await fetchClient("api/auth/verify-email", {
+    method: "POST",
+    requireAuth: false,
+    skipSessionCheck: true,
+    body: JSON.stringify({ token }),
+  });
+  if (!res.ok) {
+    const message = await readAuthMessage(res);
+    throw new Error(message || "El enlace no es válido o ya venció. Pide uno nuevo.");
+  }
+}
+
+/**
+ * POST /api/auth/resend-verification { email } → siempre 202 con el mismo `message`
+ * (exista o no la cuenta, o si ya está verificada). 400 solo si falta el email.
+ */
+export async function resendVerification(email: string): Promise<string> {
+  const res = await fetchClient("api/auth/resend-verification", {
+    method: "POST",
+    requireAuth: false,
+    skipSessionCheck: true,
+    body: JSON.stringify({ email: email.trim() }),
+  });
+  const message = await readAuthMessage(res);
+  if (!res.ok) throw new Error(message || `No se pudo reenviar el enlace (${res.status})`);
+  return message || "Si hay una cuenta sin verificar con ese correo, te enviamos un nuevo enlace.";
 }

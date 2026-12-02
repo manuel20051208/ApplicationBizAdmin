@@ -10,13 +10,19 @@ export function proxy(request: NextRequest) {
 
   // NUEVO: si viene un token de Google OAuth2 en la URL, dejar pasar
   // aunque todavía no exista la cookie (se va a crear del lado del cliente)
-  const hasOAuthToken = request.nextUrl.searchParams.has('token')
+  // Vuelta del login con Google: ?code= (canje, V19) o el ?token= viejo.
+  const hasOAuthToken = request.nextUrl.searchParams.has('token') || request.nextUrl.searchParams.has('code')
 
   // La página de login es pública para todos
   const isLoginRoute = pathname.startsWith('/login')
   const isGoogleOAuthStart = pathname.startsWith('/oauth2/authorization/')
 
   if (pathname.startsWith('/uploads')) {
+    return NextResponse.next()
+  }
+
+  // Olvidé mi contraseña / restablecer / verificar correo: públicas, con o sin sesión (el enlace llega por correo).
+  if (pathname.startsWith('/forgot-password') || pathname.startsWith('/reset-password') || pathname.startsWith('/verify-email')) {
     return NextResponse.next()
   }
 

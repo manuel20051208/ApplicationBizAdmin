@@ -22,6 +22,8 @@ export interface UserData {
   accountType: AccountType;
   role: AuthRole;
   token?: string;
+  /** Refresh token (rotativo) para renovar el access token en POST /api/auth/refresh. */
+  refreshToken?: string;
   lastActivityAt?: number;
   profilePhoto?: string;    // URL de Cloudinary (subida por el usuario)
   profilePhotoUrl?: string; // URL de Google OAuth2
@@ -54,6 +56,8 @@ export interface AuthApiResponse {
   businessName?: string | null;
   accountType?: string;
   token: string;
+  /** Viene en el login y en el canje de Google; el registro ya no devuelve sesión (V20). */
+  refreshToken?: string;
   message?: string;
   mensaje?: string;    // alias español de message
   profilePhoto?: string;
@@ -208,7 +212,8 @@ export function isSessionInactive(user: UserData): boolean {
 export function isSessionExpired(user?: UserData | null): boolean {
   if (!user) user = getStoredUser();
   if (!user?.token) return !user;
-  if (isJwtExpired(user.token)) return true;
+  // Con refresh token, un access token vencido no cierra la sesión: fetchClient lo renueva.
+  if (isJwtExpired(user.token) && !user.refreshToken) return true;
   if (isSessionInactive(user)) return true;
   return false;
 }
@@ -230,8 +235,31 @@ export function clearAuthSession(): void {
   clearAuthCookie(CLIENT_COOKIE);
 }
 
+/**
+ * Avisa al backend para que invalide el access token y el refresh token de esta sesión
+ * (POST /api/auth/logout). Sin esperar respuesta: `keepalive` deja terminar la petición aunque
+ * la página navegue al login.
+ */
+function revokeServerSession(user: UserData | null): void {
+  // Público desde c78996e: revoca el refresh del body aunque el access token esté vencido o falte.
+  if (!user?.token && !user?.refreshToken) return;
+  const headers: Record<string, string> = { "Content-Type": "application/json" };
+  if (user.token) headers.Authorization = `Bearer ${user.token}`;
+  try {
+    void fetch("/api/auth/logout", {
+      method: "POST",
+      keepalive: true,
+      headers,
+      body: JSON.stringify(user.refreshToken ? { refreshToken: user.refreshToken } : {}),
+    }).catch(() => {});
+  } catch {
+    // Sin red: la sesión local se borra igual.
+  }
+}
+
 export function logout(role?: AuthRole): void {
   if (typeof window === "undefined") return;
+  revokeServerSession(getStoredUser(role));
   if (role) {
     localStorage.removeItem(sessionKeyForRole(role));
     clearAuthCookie(cookieForRole(role));
@@ -293,6 +321,7 @@ export function saveAuthSession(
     accountType,
     role,
     token: data.token,
+    refreshToken: data.refreshToken || undefined,
     lastActivityAt: now,
     profilePhotoUrl,
     profilePhoto,

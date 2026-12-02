@@ -122,6 +122,24 @@
   body {
     @apply bg-background text-foreground;
   }
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+  .maplibregl-ctrl-attrib {
+    @apply bg-background! text-muted-foreground! border-border! rounded-md! border! shadow-sm!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-foreground!;
+  }
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! dark:invert;
+  }
 }
 
 /* ── Sileo: los toasts siguen el tema de la app (oscuro/claro) ──
@@ -439,4 +457,28 @@
 input.auto-width {
   field-sizing: content;
   min-width: 7rem; /* Un mínimo para cuando esté vacío */
+}
+/* Panel admin en PC: el menú va en una barra fija arriba (AdminTopMenu, h-14);
+   el contenido baja esa altura para no quedar debajo. */
+@media (min-width: 768px) {
+  [data-slot="sidebar-wrapper"] {
+    padding-top: 3.5rem;
+  }
+}
+
+/* Panel admin en PC: módulos con ancho máximo y centrados (en pantallas grandes no se estiran). */
+@media (min-width: 768px) {
+  [data-slot="sidebar-inset"] > * {
+    width: 100%;
+    max-width: 1280px;
+    margin-inline: auto;
+  }
+}
+
+/* Barra inferior móvil del admin: se desliza de lado, sin barra de scroll visible. */
+.mobile-nav-scroll {
+  scrollbar-width: none;
+}
+.mobile-nav-scroll::-webkit-scrollbar {
+  display: none;
 }

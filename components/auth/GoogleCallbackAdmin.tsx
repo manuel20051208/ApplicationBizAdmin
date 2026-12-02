@@ -4,6 +4,7 @@ import { useEffect, useState } from "react"
 import { saveAuthSession } from "@/lib/auth/session"
 import { normalizeGooglePhotoUrl } from "@/lib/config"
 import { toast } from "sonner"
+import { hasOAuthReturnParams, resolveOAuthLogin } from "@/lib/auth/oauth"
 
 /**
  * Parsea el payload del JWT soportando UTF-8 y padding.
@@ -30,7 +31,7 @@ function parseJwtPayload(token: string): Record<string, unknown> {
 /**
  * GoogleCallbackAdmin
  *
- * Intercepta ?token= en la URL tras el flujo OAuth2 de Google (admin).
+ * Intercepta ?code= (o el ?token= viejo) en la URL tras el flujo OAuth2 de Google (admin).
  * Guarda la sesión en localStorage + Cookies, limpia la URL silenciosamente
  * y muestra el Dashboard de inmediato sin recargas bruscas.
  */
@@ -39,12 +40,23 @@ export function GoogleCallbackAdmin({ children }: { children?: React.ReactNode }
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search)
-    const token = params.get("token")
-
-    if (!token) {
+    if (!hasOAuthReturnParams(params)) {
       setReady(true)
       return
     }
+
+    let cancelled = false
+    ;(async () => {
+    // ?code= se canjea por el token (POST /api/auth/oauth2/exchange); ?token= queda de respaldo.
+    const login = await resolveOAuthLogin(params)
+    if (cancelled) return
+    if (!login) {
+      window.history.replaceState({}, "", window.location.pathname)
+      toast.error("No se pudo iniciar sesión con Google. Intenta de nuevo.")
+      window.location.replace("/login")
+      return
+    }
+    const token = login.token
 
     const photoParam = params.get("photo") ?? params.get("picture") ?? ""
     const nameParam = params.get("name") ?? params.get("fullName") ?? ""
@@ -78,6 +90,7 @@ export function GoogleCallbackAdmin({ children }: { children?: React.ReactNode }
       {
         id: id ?? undefined,
         token,
+        refreshToken: login.refreshToken,
         email,
         fullName,
         profilePhoto: photo || undefined,
@@ -97,6 +110,11 @@ export function GoogleCallbackAdmin({ children }: { children?: React.ReactNode }
 
     // 3. Montar el Dashboard inmediatamente
     setReady(true)
+    })()
+
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   if (!ready) {

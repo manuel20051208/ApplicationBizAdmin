@@ -17,14 +17,7 @@ import {
 import { toast } from "sonner"
 
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
-import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar"
-import { Separator } from "@/components/ui/separator"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
+import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -507,13 +500,6 @@ export default function CuponesPage() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:h-16 sm:px-4">
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
-          <Breadcrumb className="hidden md:block">
-            <BreadcrumbList><BreadcrumbItem><BreadcrumbPage>Cupones</BreadcrumbPage></BreadcrumbItem></BreadcrumbList>
-          </Breadcrumb>
-        </header>
 
         <main className="flex-1 space-y-6 p-3 pb-24 sm:p-6 sm:pb-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

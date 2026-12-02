@@ -7,6 +7,7 @@
   <a href="#arquitectura">Arquitectura</a> &nbsp;|&nbsp;
   <a href="#cupones">Cupones</a> &nbsp;|&nbsp;
   <a href="#perfil-y-contrasena">Perfil y contraseña</a> &nbsp;|&nbsp;
+  <a href="#ventas-y-metricas">Ventas y métricas</a> &nbsp;|&nbsp;
   <a href="#verificacion">Verificación</a> &nbsp;|&nbsp;
   <a href="#despliegue">Despliegue</a>
 </p>
@@ -43,14 +44,14 @@ pnpm dev                   # http://localhost:3000</code></pre>
     <th align="left">Valor</th>
   </tr>
   <tr>
-    <td><code>BACKEND_API_URL</code></td>
-    <td><code>next.config.mjs</code> (rewrites, solo servidor)</td>
-    <td><code>https://bizadmin.duckdns.org</code><br>backend local: <code>http://localhost:8081</code></td>
+    <td><code>NEXT_PUBLIC_BACKEND_URL</code></td>
+    <td><b>Única</b> para todo el front: rewrites de <code>next.config.mjs</code>, login con Google y <code>BACKEND_URL</code> de <code>lib/config.ts</code></td>
+    <td>Local: <code>http://localhost:8081</code><br>VM: <code>https://bizadmin.duckdns.org</code><br>Al cambiarla: reiniciar <code>pnpm dev</code> y cerrar sesión</td>
   </tr>
   <tr>
-    <td><code>NEXT_PUBLIC_API_URL</code></td>
-    <td><code>lib/config.ts</code></td>
-    <td><b>No definir.</b> Fallback heredado que se expone en el bundle.</td>
+    <td><code>BACKEND_API_URL</code> / <code>NEXT_PUBLIC_API_URL</code></td>
+    <td><code>next.config.mjs</code></td>
+    <td>Nombres viejos con el mismo efecto. No definir más de uno.</td>
   </tr>
   <tr>
     <td><code>NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME</code></td>
@@ -161,6 +162,48 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
     <td>409 email repetido</td>
   </tr>
   <tr>
+    <td>Verificar correo (registro sin sesión; login sin verificar = 403)</td>
+    <td><code>POST /api/auth/verify-email</code> → <code>204</code><br><code>POST /api/auth/resend-verification</code> → <code>202</code></td>
+    <td><code>verifyEmail</code> / <code>resendVerification</code></td>
+    <td>Página <code>/verify-email?token=</code>; aviso con "Reenviar enlace" en el login</td>
+  </tr>
+  <tr>
+    <td>Login con Google (canje del código)</td>
+    <td><code>POST /api/auth/oauth2/exchange</code> <code>{ code }</code></td>
+    <td><code>resolveOAuthLogin</code> (<code>lib/auth/oauth.ts</code>)</td>
+    <td>401 código usado o vencido (60 s); respaldo con <code>?token=</code> mientras el backend lo mande</td>
+  </tr>
+  <tr>
+    <td>Renovar sesión / cerrar sesión</td>
+    <td><code>POST /api/auth/refresh</code> <code>{ refreshToken }</code><br><code>POST /api/auth/logout</code></td>
+    <td><code>refreshSession</code> (<code>lib/api/httpClient.ts</code>), <code>logout</code></td>
+    <td>Ante un 401 (o token vencido) renueva una vez y repite; el refresh rota (una renovación a la vez, Web Locks entre pestañas)</td>
+  </tr>
+  <tr>
+    <td>Campanita (admin / cliente)</td>
+    <td><code>/api/notification</code> · <code>/api/client-notification</code>: <code>/stream</code>, <code>?limit=&amp;sinceId=</code>, <code>/unread-count</code>, <code>/{id}/read</code>, <code>/read-all</code></td>
+    <td><code>useNotifications(audience)</code> + <code>NotificationBell</code></td>
+    <td>Tipos en <code>lib/notification-types.ts</code></td>
+  </tr>
+  <tr>
+    <td>Olvidé mi contraseña (admin y cliente, público)</td>
+    <td><code>POST /api/auth/forgot-password</code> → <code>202</code><br><code>POST /api/auth/reset-password</code> → <code>204</code></td>
+    <td><code>requestPasswordReset</code> / <code>resetPassword</code></td>
+    <td>Páginas <code>/forgot-password</code> y <code>/reset-password?token=</code>; 400 enlace inválido o vencido (30 min)</td>
+  </tr>
+  <tr>
+    <td>Ubicación de la tienda</td>
+    <td><code>PUT /api/user/location</code><br><code>DELETE /api/user/location</code></td>
+    <td><code>updateStoreLocation</code> / <code>deleteStoreLocation</code></td>
+    <td>400 lat/lng faltantes</td>
+  </tr>
+  <tr>
+    <td>Tiendas cercanas (público)</td>
+    <td><code>GET /api/stores/nearby?lat=&amp;lng=&amp;radiusKm=&amp;limit=</code></td>
+    <td><code>fetchNearbyStores</code></td>
+    <td>400 radio &gt; 100 o limit &gt; 50</td>
+  </tr>
+  <tr>
     <td>Foto del admin</td>
     <td><code>PATCH /api/user/upload-profile</code> (multipart)</td>
     <td><code>uploadProfilePhoto</code></td>
@@ -181,6 +224,46 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
 
 </details>
 
+<h2 id="ventas-y-metricas">Ventas, historial y métricas</h2>
+
+<table width="100%">
+  <tr>
+    <th align="left">Acción</th>
+    <th align="left">Endpoint</th>
+    <th align="left">Servicio</th>
+    <th align="left">Notas</th>
+  </tr>
+  <tr>
+    <td>Ventas del admin</td>
+    <td><code>GET /api/sales-items/*</code></td>
+    <td><code>fetchSalesItems*</code></td>
+    <td>Incluye segunda mano: <code>saleType</code> = <code>NEW</code> | <code>SECOND_HAND</code></td>
+  </tr>
+  <tr>
+    <td>Historial del cliente</td>
+    <td><code>GET /api/client/user-payments</code></td>
+    <td><code>fetchClientHistoryPage</code></td>
+    <td>Igual, con <code>saleType</code></td>
+  </tr>
+  <tr>
+    <td>Cancelar compra (cliente, 24 h)</td>
+    <td><code>POST /api/sale/{id}/cancel</code><br><code>POST /api/sh-sale/{id}/cancel</code></td>
+    <td><code>cancelSale(saleId, saleType)</code></td>
+    <td>403 fuera de plazo<br>409 ya cancelada</td>
+  </tr>
+  <tr>
+    <td>Dashboard, rankings, Excel/PDF</td>
+    <td><code>?from=yyyy-MM-dd&amp;to=yyyy-MM-dd</code></td>
+    <td><code>DateRange</code> en <code>adminService</code></td>
+    <td>Opcional; ambos días incluidos</td>
+  </tr>
+</table>
+
+<ul>
+  <li>Los ids se repiten entre ventas nuevas y de segunda mano: las listas usan <code>saleKey(saleType, id)</code> (<code>lib/sale-type.ts</code>) como key y se muestran como <code>VEN-001</code> / <code>SH-001</code>.</li>
+  <li>Sin periodo, el dashboard muestra el año en curso y los rankings y reportes todo el histórico. El periodo solo se aplica con las dos fechas; la gráfica etiqueta cada mes con <code>monthName</code> + <code>year</code>.</li>
+</ul>
+
 <h2 id="verificacion">Verificación</h2>
 
 <pre><code>pnpm exec tsc --noEmit   # tipos
@@ -200,7 +283,7 @@ pnpm build               # build de producción</code></pre>
 
 <p>
   <b>Vercel:</b> <a href="https://application-biz-admin.vercel.app">application-biz-admin.vercel.app</a>,
-  con <code>BACKEND_API_URL</code> definido en Production.<br>
+  con <code>NEXT_PUBLIC_BACKEND_URL</code> (o el nombre viejo <code>BACKEND_API_URL</code>) definido en Production.<br>
   <b>API:</b> <a href="https://bizadmin.duckdns.org">bizadmin.duckdns.org</a>
 </p>
 

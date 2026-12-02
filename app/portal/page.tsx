@@ -1,6 +1,8 @@
 "use client"
 
 import React, { useState, useEffect, useCallback, useRef } from "react"
+import { NearbyStores } from "@/components/portal/nearby-stores"
+import type { NearbyStore } from "@/lib/services/storeService"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
@@ -23,7 +25,7 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel"
-import { fetchProducts, fetchActiveProductsWithImages, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
+import { fetchActiveProductsWithImages, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
 import { getPortalFavorites, savePortalFavorites, type CartItem } from "@/lib/portal-store"
 import { useCart } from "@/lib/cart-store"
 import { StoreCheckoutBar } from "@/components/portal/store-checkout-bar"
@@ -96,6 +98,9 @@ function TiendaPageContent() {
   const [location, setLocation] = useState<{ latitude: number; longitude: number } | null>(null)
   const [locating, setLocating] = useState(false)
   const [nearbySearch, setNearbySearch] = useState(false)
+  // Tienda elegida en "Tiendas cerca de ti": filtra el catálogo por userAdminId.
+  const [sellerFilter, setSellerFilter] = useState<{ adminId: number; name: string } | null>(null)
+  const resultsRef = useRef<HTMLDivElement | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
   const router = useRouter()
 
@@ -138,17 +143,10 @@ function TiendaPageContent() {
     try {
       setIsLoading(true)
 
-      // Endpoint nuevo: trae productos con sus imágenes embebidas (1 sola petición).
-      // Si el backend no lo soporta o responde vacío, caemos al flujo legacy sin romper nada.
-      let data: Product[] | null = null
-      try {
-        data = await fetchActiveProductsWithImages()
-      } catch {
-        data = null
-      }
-      if (!Array.isArray(data) || data.length === 0) {
-        data = await fetchProducts(100)
-      }
+      // Catálogo público = solo productos ACTIVOS CON IMAGEN (regla del backend). Sin respaldo a
+      // /activeProducts: ese endpoint trae productos sin imagen. Vacío = estado vacío.
+      const response = await fetchActiveProductsWithImages()
+      const data: Product[] = Array.isArray(response) ? response : []
 
       // Inicializar productos con imágenes vacías
       const storeProducts: StoreProduct[] = data.map((p: Product) => ({
@@ -276,7 +274,8 @@ function TiendaPageContent() {
       const matchesType =
         selectedPublicationType === "all" || getPublicationType(p) === selectedPublicationType
       const matchesAvailability = !onlyAvailable || p.stock > 0
-      return matchesSearch && matchesCategory && matchesType && matchesAvailability
+      const matchesSeller = !sellerFilter || p.userAdminId === sellerFilter.adminId
+      return matchesSearch && matchesCategory && matchesType && matchesAvailability && matchesSeller
     })
 
     return [...result].sort((a, b) => {
@@ -285,7 +284,7 @@ function TiendaPageContent() {
       if (sortBy === "name") return a.name.localeCompare(b.name, "es")
       return Number(b.stock > 0) - Number(a.stock > 0)
     })
-  }, [products, searchQuery, selectedCategory, selectedPublicationType, onlyAvailable, sortBy])
+  }, [products, searchQuery, selectedCategory, selectedPublicationType, onlyAvailable, sortBy, sellerFilter])
 
   const toggleFavorite = (id: number) => {
     setFavorites(prev => {
@@ -541,11 +540,6 @@ function TiendaPageContent() {
           </span>
           <span className="text-xs font-medium">{nearbySearch ? "Activo" : "Filtrar"}</span>
         </button>
-        {nearbySearch && (
-          <p className="mt-2 flex items-center gap-1.5 text-[11px] text-primary">
-            <MapPin className="size-3.5" /> La búsqueda por cercanía está lista; conectaremos las coordenadas de vendedores para ordenar los resultados.
-          </p>
-        )}
 
         <div className="mt-4 flex flex-col gap-3 border-t border-border pt-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
@@ -575,11 +569,34 @@ function TiendaPageContent() {
         </div>}
       </div>
 
+      {nearbySearch && (
+        <NearbyStores
+          location={location}
+          locating={locating}
+          onRequestLocation={requestLocation}
+          onSeeStore={(store: NearbyStore) => {
+            setSellerFilter({ adminId: store.adminId, name: store.businessName })
+            resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+          }}
+        />
+      )}
+
       {/* Results count */}
-      <div className="mb-4 flex items-center justify-between">
+      <div ref={resultsRef} className="mb-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
           <span className="font-semibold text-foreground">{filteredProducts.length}</span> productos encontrados
         </p>
+        {sellerFilter && (
+          <button
+            type="button"
+            onClick={() => setSellerFilter(null)}
+            className="inline-flex items-center gap-1.5 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-medium text-primary hover:bg-primary/15"
+          >
+            Tienda: {sellerFilter.name}
+            <span aria-hidden>✕</span>
+            <span className="sr-only">Quitar filtro de tienda</span>
+          </button>
+        )}
       </div>
 
       {/* Product Grid */}

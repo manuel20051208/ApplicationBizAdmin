@@ -12,7 +12,7 @@
 
 - Antes de resolver cualquier duda, investigar primero en la nota de Obsidian: `C:\Users\manue\Documents\Obsidian Vault\ApplicationBizAdmin.md`. Esa nota es la memoria canónica de decisiones, contratos, rutas clave y pendientes.
 - La nota principal funciona como índice; después de leerla, abrir únicamente el nodo enlazado relevante (`[[ApplicationBizAdmin - Auth y sesiones]]`, `[[ApplicationBizAdmin - Backend y contratos]]`, etc.) para ahorrar contexto y tokens.
-- `[[ApplicationBizAdmin - Historial]]` guarda el registro viejo (antes del 2026-11-26): **no leerlo salvo que el usuario lo pida explícitamente**. Mantener la nota principal corta (≤ ~10.000 caracteres): cuando el `## Registro de trabajo` crezca, mover las entradas más viejas al Historial.
+- `[[ApplicationBizAdmin - Historial]]` guarda el registro viejo (las entradas que ya no caben en la nota principal): **no leerlo salvo que el usuario lo pida explícitamente**. Mantener la nota principal corta (≤ ~10.000 caracteres): cuando el `## Registro de trabajo` crezca, mover las entradas más viejas al Historial.
 - Usar Graphify para orientarse en el código antes de hacer búsquedas amplias o recorrer archivos sin contexto:
   - `graphify query "tema o flujo" --budget 1000`
   - `graphify path "origen" "destino"`

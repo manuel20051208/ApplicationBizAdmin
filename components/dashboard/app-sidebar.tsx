@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState, useCallback } from "react"
+import { useEffect, useState, useCallback, useRef } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import {
@@ -17,19 +17,8 @@ import {
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
-import {
-  Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
-} from "@/components/ui/sidebar"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { AdminTopMenu, type AdminNavEntry } from "./admin-top-menu"
+import { NotificationBell } from "@/components/notifications/notification-bell"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
 import { isProfileStorageChange } from "@/lib/auth/session"
 import { fetchAdminProfile, getProfilePhotoUrl } from "@/lib/services/adminService"
@@ -74,12 +63,43 @@ const navItems = [
   },
 ]
 
+/** Menú de PC agrupado por tipo (el móvil sigue usando la lista plana `navItems`). */
+const topMenuEntries: AdminNavEntry[] = [
+  { kind: "link", title: "Dashboard", icon: LayoutDashboard, href: "/" },
+  {
+    kind: "group",
+    title: "Catálogo",
+    items: [
+      { title: "Inventario", description: "Productos nuevos, stock e imágenes", icon: Package, href: "/inventario" },
+      { title: "Segunda mano", description: "Publicaciones de productos usados", icon: PackageOpen, href: "/segunda-mano" },
+    ],
+  },
+  {
+    kind: "group",
+    title: "Negocio",
+    items: [
+      { title: "Ventas", description: "Historial de ventas nuevas y de segunda mano", icon: ShoppingCart, href: "/ventas" },
+      { title: "Clientes", description: "Resumen de compras por cliente", icon: Users, href: "/clientes" },
+      { title: "Cupones", description: "Descuentos públicos o exclusivos", icon: TicketPercent, href: "/cupones" },
+    ],
+  },
+]
+
 export function AppSidebar() {
   const pathname = usePathname()
   const router = useRouter()
   const { resolvedTheme, setTheme } = useTheme()
   const { setAccent } = useAccentColor()
   const [mounted, setMounted] = useState(false)
+  // Una sola campanita montada (una conexión SSE): la de la barra de PC o la flotante del móvil.
+  const [isDesktop, setIsDesktop] = useState<boolean | null>(null)
+  useEffect(() => {
+    const mql = window.matchMedia("(min-width: 768px)")
+    const update = () => setIsDesktop(mql.matches)
+    update()
+    mql.addEventListener("change", update)
+    return () => mql.removeEventListener("change", update)
+  }, [])
 
   const handleLinkHover = useCallback((href: string) => {
     // 1. Next.js router prefetch
@@ -173,6 +193,13 @@ export function AppSidebar() {
     }
   }, [])
 
+  // Barra móvil deslizable: al entrar a una sección, dejarla a la vista.
+  const mobileNavRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const active = mobileNavRef.current?.querySelector<HTMLElement>("[data-active]")
+    active?.scrollIntoView({ block: "nearest", inline: "center" })
+  }, [pathname])
+
   const handleLogout = () => {
     logout()
     // Recarga la ruta para que proxy.ts vea la cookie eliminada inmediatamente.
@@ -181,91 +208,25 @@ export function AppSidebar() {
 
   return (
     <>
-      <Sidebar collapsible="icon">
-      <SidebarHeader className="p-4">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="flex size-10 items-center justify-center rounded-lg bg-primary">
-            <Package className="size-5 text-primary-foreground" />
-          </div>
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-semibold text-foreground">{businessName}</span>
-            <span className="text-xs text-muted-foreground">Panel de Control</span>
-          </div>
-        </Link>
-      </SidebarHeader>
-
-      <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupLabel>Navegación</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.href}
-                    tooltip={item.title}
-                  >
-                    <Link
-                      href={item.href}
-                      data-speculation={item.href === "/configuracion" ? "prefetch" : "prerender"}
-                      onMouseEnter={() => handleLinkHover(item.href)}
-                    >
-                      <item.icon className="size-4" />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-
-      <SidebarFooter className="p-4">
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <SidebarMenuButton asChild tooltip="Configuración" isActive={pathname === "/configuracion"}>
-              <Link href="/configuracion" data-speculation="prefetch">
-                <Settings className="size-4" />
-                <span>Configuración</span>
-              </Link>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton tooltip="Cerrar sesión" onClick={handleLogout}>
-              <LogOut className="size-4" />
-              <span>Cerrar sesión</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-          <SidebarMenuItem>
-            <SidebarMenuButton
-              tooltip="Cambiar tema"
-              onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-            >
-              <Sun className="size-4 rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
-              <Moon className="absolute size-4 rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
-              <span>Cambiar tema</span>
-            </SidebarMenuButton>
-          </SidebarMenuItem>
-        </SidebarMenu>
-
-        <Link href="/configuracion" data-speculation="prefetch" className="flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-sidebar-accent group-data-[collapsible=icon]:justify-center">
-          <Avatar className="size-9">
-            <AvatarImage src={avatarUrl || "/placeholder-user.jpg"} alt={fullName} />
-            <AvatarFallback className="bg-primary/20 text-primary text-sm uppercase">
-              {fullName.substring(0, 2)}
-            </AvatarFallback>
-          </Avatar>
-          <div className="flex flex-col group-data-[collapsible=icon]:hidden">
-            <span className="text-sm font-medium text-foreground">{fullName}</span>
-            <span className="text-xs text-muted-foreground">Administrador</span>
-          </div>
-        </Link>
-      </SidebarFooter>
-      </Sidebar>
+      {/* PC: barra superior fija con grupos desplegables. Móvil: barra inferior (abajo). */}
+      <AdminTopMenu
+        entries={topMenuEntries}
+        pathname={pathname}
+        businessName={businessName}
+        fullName={fullName}
+        avatarUrl={avatarUrl}
+        onHover={handleLinkHover}
+        onLogout={handleLogout}
+        showBell={isDesktop === true}
+      />
 
       <div className="fixed right-3 top-2 z-[60] flex items-center gap-2 md:hidden">
+        {isDesktop === false && (
+          <NotificationBell
+            audience="admin"
+            className="size-10 rounded-full border border-border bg-background/90 shadow-lg backdrop-blur-xl"
+          />
+        )}
         <button
           type="button"
           aria-label={mounted && resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
@@ -284,9 +245,11 @@ export function AppSidebar() {
         </button>
       </div>
 
+      {/* Móvil: barra inferior que se desliza de lado (sin apiñar las 7 secciones). */}
       <nav
+        ref={mobileNavRef}
         aria-label="Navegación principal móvil"
-        className="fixed inset-x-0 bottom-0 z-50 flex h-16 items-center justify-around border-t border-border bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur-xl md:hidden"
+        className="mobile-nav-scroll fixed inset-x-0 bottom-0 z-50 flex h-16 snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain border-t border-border bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur-xl md:hidden"
       >
         {[...navItems, { title: "Configuración", icon: Settings, href: "/configuracion" }].map((item) => {
           const isActive = pathname === item.href
@@ -294,9 +257,10 @@ export function AppSidebar() {
             <Link
               key={item.title}
               href={item.href}
+              data-active={isActive || undefined}
               data-speculation={item.href === "/configuracion" ? "prefetch" : "prerender"}
               onMouseEnter={() => handleLinkHover(item.href)}
-              className={`flex min-w-0 flex-1 flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[10px] font-medium transition-colors ${isActive
+              className={`flex w-[5.25rem] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-medium transition-colors ${isActive
                 ? "text-primary"
                 : "text-muted-foreground hover:text-foreground"
                 }`}

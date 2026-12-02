@@ -5,15 +5,8 @@ import { toast } from "sonner"
 import { fetchClientsSummary } from "@/lib/services/clientService"
 import { getStoredUser } from "@/lib/auth/session"
 import { formatCurrency, formatRelativeDate } from "@/lib/format"
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
-import { Separator } from "@/components/ui/separator"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
@@ -128,19 +121,9 @@ export default function ClientesPage() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:h-16 sm:px-4">
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
-          <Breadcrumb className="hidden md:block">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Clientes</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
 
         <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
+          <h1 className="mb-6 text-3xl font-bold tracking-tight">Clientes</h1>
           <div className="mb-6 grid gap-4 sm:grid-cols-3">
             {isLoading && customers.length === 0 ? (
               <>
@@ -206,7 +189,7 @@ export default function ClientesPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Clientes">
                 <Table>
                   <TableHeader>
                     <TableRow className="border-border hover:bg-transparent">

@@ -13,6 +13,7 @@ import { fetchClientProfile, fetchClientProfilePhotoBlobUrl } from "@/lib/servic
 import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Input } from "@/components/ui/input"
+import { NotificationBell } from "@/components/notifications/notification-bell"
 
 export function PortalHeader() {
   const pathname = usePathname()
@@ -187,6 +188,8 @@ export function PortalHeader() {
 
         {/* Right side */}
           <div className="flex min-w-0 items-center gap-1.5 sm:gap-3">
+          {/* Campanita del cliente (V22: compra confirmada, cupón asignado, venta cancelada) */}
+          <NotificationBell audience="client" />
           {/* Theme toggle */}
           {mounted && (
             <Button

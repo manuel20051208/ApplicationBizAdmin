@@ -70,7 +70,8 @@ export function AccentColorProvider({ children }: { children: ReactNode }) {
   const [accent, setAccentState] = useState<AccentId>("green")
   const accentRef = useRef<AccentId>("green")
   const pathname = usePathname()
-  const isLogin = pathname === "/login"
+  // Login y páginas públicas de contraseña usan siempre el verde de marca.
+  const isLogin = pathname === "/login" || pathname === "/forgot-password" || pathname === "/reset-password" || pathname === "/verify-email"
 
   useLayoutEffect(() => {
     const sessionColorType = getStoredUser()?.colorTypes

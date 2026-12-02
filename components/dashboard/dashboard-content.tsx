@@ -2,11 +2,11 @@
 
 import { useEffect, useState, useCallback } from "react"
 import dynamic from "next/dynamic"
-import Image from "next/image"
 import { Download, DollarSign, FileText, Package, Users } from "lucide-react"
 import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
+import { DateRangePicker, formatIsoRange, type IsoDateRange } from "./date-range-picker"
 import { StatCard } from "./stat-card"
 import { RecentSalesTable } from "./recent-sales-table"
 import { formatCurrency } from "@/lib/format"
@@ -16,6 +16,7 @@ import {
   fetchDashboardPdf,
   fetchBestClients,
   fetchBestProducts,
+  type DateRange,
   type RevenueDataPoint,
 } from "@/lib/services/adminService"
 import { type SaleItemView } from "@/lib/services/saleService"
@@ -45,6 +46,54 @@ function RevenueChartSkeleton() {
       </CardContent>
     </Card>
   )
+}
+
+const SPANISH_MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
+const MONTH_LABELS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+
+function normalizeText(value: string) {
+  return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+}
+
+/** "yyyy-MM-dd" → { year, month (0-11) }; null si no es válido. */
+function parseYearMonth(value?: string | null) {
+  const match = /^(\d{4})-(\d{2})/.exec(value ?? "")
+  if (!match) return null
+  return { year: Number(match[1]), month: Number(match[2]) - 1 }
+}
+
+/**
+ * Un punto por mes entre from y to (el rango que aplicó el backend). Cada mes se busca en
+ * monthlyData por monthName + year, porque un rango puede cruzar años.
+ */
+function buildMonthlyPoints(monthlyData: any[], from?: string, to?: string): RevenueDataPoint[] {
+  const today = new Date()
+  const start = parseYearMonth(from) ?? { year: today.getFullYear(), month: 0 }
+  const end = parseYearMonth(to) ?? { year: today.getFullYear(), month: today.getMonth() }
+  const crossesYears = start.year !== end.year
+  const points: RevenueDataPoint[] = []
+
+  let { year, month } = start
+  while (year < end.year || (year === end.year && month <= end.month)) {
+    const fullName = normalizeText(SPANISH_MONTHS[month])
+    const shortName = normalizeText(MONTH_LABELS[month])
+    const found = monthlyData.find((m: any) => {
+      const name = normalizeText(typeof m?.monthName === "string" ? m.monthName : "")
+      const sameMonth = name === fullName || name.startsWith(shortName)
+      const sameYear = m?.year == null || Number(m.year) === year
+      return sameMonth && sameYear
+    })
+    points.push({
+      month: crossesYears ? `${MONTH_LABELS[month]} ${String(year).slice(-2)}` : MONTH_LABELS[month],
+      ingresos: Number(found?.monthlyTotal) || 0,
+    })
+    month += 1
+    if (month > 11) {
+      month = 0
+      year += 1
+    }
+  }
+  return points
 }
 
 interface RankingEntry {
@@ -155,34 +204,19 @@ export function DashboardContent() {
   const [exporting, setExporting] = useState(false)
   const [exportingPdf, setExportingPdf] = useState(false)
   const [loading, setLoading] = useState(true)
+  // Periodo elegido en el calendario (yyyy-MM-dd, siempre completo y ordenado). null = valores del backend.
+  const [selectedRange, setSelectedRange] = useState<IsoDateRange | null>(null)
+  const [appliedRange, setAppliedRange] = useState<IsoDateRange | null>(null)
+  const range: DateRange | undefined = selectedRange ?? undefined
+  const rangeKey = range ? `${range.from}:${range.to}` : ""
 
   const processDashboardData = useCallback((dashboardData: any) => {
     setTotalRevenue(dashboardData?.totalSales ?? 0);
     setTotalStock(dashboardData?.totalProducts ?? 0);
     setTotalClients(dashboardData?.totalClients ?? 0);
 
-    const SPANISH_MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"];
-    const MONTH_LABELS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
-    
-    const currentMonthIndex = new Date().getMonth();
-    const graphicPoints: RevenueDataPoint[] = [];
     const monthlyData = Array.isArray(dashboardData?.monthlyData) ? dashboardData.monthlyData : [];
-
-    for (let i = 0; i <= currentMonthIndex; i++) {
-      const monthNameFull = SPANISH_MONTHS[i];
-      const monthLabel = MONTH_LABELS[i];
-      
-      const found = monthlyData.find((m: any) => {
-        const monthName = typeof m?.monthName === "string" ? m.monthName : "";
-        return monthName.toLowerCase() === monthNameFull.toLowerCase() ||
-          monthName.toLowerCase().startsWith(monthLabel.toLowerCase());
-      });
-
-      graphicPoints.push({
-        month: monthLabel,
-        ingresos: found?.monthlyTotal ?? 0
-      });
-    }
+    const graphicPoints = buildMonthlyPoints(monthlyData, dashboardData?.from, dashboardData?.to);
     setGraphicData(graphicPoints);
 
     const salesArr = dashboardData?.showLatestSales?.content || [];
@@ -230,14 +264,19 @@ export function DashboardContent() {
   }, []);
 
   const loadDashboard = useCallback(async () => {
+    const [from, to] = rangeKey ? rangeKey.split(":") : []
+    const activeRange: DateRange | undefined = rangeKey ? { from, to } : undefined
+    // Cada periodo tiene su propia entrada de caché; sin periodo se reutiliza la precargada.
+    const suffix = rangeKey ? `:${rangeKey}` : ""
     try {
       setLoading(true)
 
       const [dashboardData, bestClients, bestProducts] = await Promise.all([
-        cachedFetch(CACHE_KEYS.DASHBOARD, () => fetchDashboardData(), CACHE_TTL.DASHBOARD),
-        cachedFetch(CACHE_KEYS.MEJORES_CLIENTES, () => fetchBestClients(), CACHE_TTL.MEJORES_CLIENTES),
-        cachedFetch(CACHE_KEYS.MEJORES_PRODUCTOS, () => fetchBestProducts(), CACHE_TTL.MEJORES_PRODUCTOS),
+        cachedFetch(CACHE_KEYS.DASHBOARD + suffix, () => fetchDashboardData(activeRange), CACHE_TTL.DASHBOARD),
+        cachedFetch(CACHE_KEYS.MEJORES_CLIENTES + suffix, () => fetchBestClients(activeRange), CACHE_TTL.MEJORES_CLIENTES),
+        cachedFetch(CACHE_KEYS.MEJORES_PRODUCTOS + suffix, () => fetchBestProducts(activeRange), CACHE_TTL.MEJORES_PRODUCTOS),
       ])
+      setAppliedRange(activeRange ? { from, to } : null)
 
       processDashboardData({
         ...dashboardData,
@@ -253,21 +292,24 @@ export function DashboardContent() {
     } finally {
       setLoading(false)
     }
-  }, [processDashboardData])
+  }, [processDashboardData, rangeKey])
 
   useEffect(() => {
     loadDashboard()
   }, [loadDashboard])
 
+  const rangeLabel = appliedRange ? formatIsoRange(appliedRange) : null
+  const fileSuffix = range ? `${range.from}_a_${range.to}` : new Date().toISOString().slice(0, 10)
+
   const handleExportExcel = useCallback(async () => {
     const toastId = toast.loading("Generando reporte Excel...")
     try {
       setExporting(true)
-      const blob = await fetchDashboardExcel()
+      const blob = await fetchDashboardExcel(range)
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = `reporte-dashboard-${new Date().toISOString().slice(0, 10)}.xlsx`
+      a.download = `reporte-dashboard-${fileSuffix}.xlsx`
       document.body.appendChild(a)
       a.click()
       a.remove()
@@ -279,17 +321,17 @@ export function DashboardContent() {
     } finally {
       setExporting(false)
     }
-  }, [])
+  }, [range?.from, range?.to, fileSuffix])
 
   const handleExportPdf = useCallback(async () => {
     const toastId = toast.loading("Generando reporte PDF...")
     try {
       setExportingPdf(true)
-      const blob = await fetchDashboardPdf()
+      const blob = await fetchDashboardPdf(range)
       const url = URL.createObjectURL(blob)
       const a = document.createElement("a")
       a.href = url
-      a.download = `reporte-dashboard-${new Date().toISOString().slice(0, 10)}.pdf`
+      a.download = `reporte-dashboard-${fileSuffix}.pdf`
       document.body.appendChild(a)
       a.click()
       a.remove()
@@ -301,22 +343,10 @@ export function DashboardContent() {
     } finally {
       setExportingPdf(false)
     }
-  }, [])
+  }, [range?.from, range?.to, fileSuffix])
 
   return (
     <div className="relative isolate flex flex-1 flex-col gap-5 overflow-hidden p-3 pb-24 sm:gap-6 sm:p-6 sm:pb-6">
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[560px] overflow-hidden">
-        <Image
-          src="/dashboard-bg.jpg"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center opacity-45"
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/10 via-background/75 to-background" />
-      </div>
-
       <div className="relative z-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
@@ -325,6 +355,7 @@ export function DashboardContent() {
           </p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+          <DateRangePicker value={selectedRange} onChange={setSelectedRange} />
           <Button
             onClick={handleExportPdf}
             disabled={exportingPdf}
@@ -350,7 +381,7 @@ export function DashboardContent() {
         <StatCard
           title="Ingresos Totales"
           value={totalRevenue !== null ? formatCurrency(totalRevenue) : "$0.00"}
-          change="Suma total de ventas"
+          change={rangeLabel ? "Ventas del periodo" : "Ventas del año en curso"}
           changeType="positive"
           icon={DollarSign}
           loading={loading && totalRevenue === null}
@@ -387,7 +418,7 @@ export function DashboardContent() {
       <div className="relative z-10 grid w-full min-w-0 grid-cols-1 items-stretch gap-6 lg:grid-cols-2">
         <RankingCard
           title="3 mejores clientes"
-          description="Clientes con mayor actividad y gasto"
+          description={rangeLabel ? `Clientes con mayor gasto · ${rangeLabel}` : "Clientes con mayor actividad y gasto (histórico)"}
           icon={Users}
           entries={topClients}
           loading={loading}
@@ -395,7 +426,7 @@ export function DashboardContent() {
         />
         <RankingCard
           title="3 mejores productos"
-          description="Productos con mayor rendimiento"
+          description={rangeLabel ? `Productos con mayor rendimiento · ${rangeLabel}` : "Productos con mayor rendimiento (histórico)"}
           icon={Package}
           entries={topProducts}
           loading={loading}

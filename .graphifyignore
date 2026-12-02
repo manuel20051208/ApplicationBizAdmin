@@ -1,0 +1,4 @@
+# Skills de agentes instaladas en el proyecto: no son código de la app
+.agents/
+.claude/
+skills-lock.json

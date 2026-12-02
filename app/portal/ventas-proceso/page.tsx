@@ -13,9 +13,12 @@ import { Badge } from "@/components/ui/badge"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { fetchClientHistory, type ClientHistoryProjection } from "@/lib/services/clientService"
 import { formatCurrency } from "@/lib/format"
+import { isSecondHand, saleCode, saleKey } from "@/lib/sale-type"
 
 type ProcessedSale = {
+  key: string
   saleId: number
+  saleType?: string
   state: string
   occurredAt: string
   items: ClientHistoryProjection[]
@@ -69,17 +72,21 @@ export default function VentasEnProcesoPage() {
       .then((items) => {
         if (!active) return
 
-        const grouped = new Map<number, ProcessedSale>()
+        // saleId se repite entre ventas nuevas y de segunda mano: agrupar por tipo + id.
+        const grouped = new Map<string, ProcessedSale>()
         items
           .filter((item) => !completedStates.has(normalizeState(item.state)))
           .forEach((item) => {
-            const current = grouped.get(item.saleId)
+            const key = saleKey(item.saleType, item.saleId)
+            const current = grouped.get(key)
             if (current) {
               current.items.push(item)
               current.total += item.totalAmount
             } else {
-              grouped.set(item.saleId, {
+              grouped.set(key, {
+                key,
                 saleId: item.saleId,
+                saleType: item.saleType,
                 state: item.state,
                 occurredAt: item.occurredAt,
                 items: [item],
@@ -146,10 +153,17 @@ export default function VentasEnProcesoPage() {
                   const config = stateConfig(sale.state)
                   const StatusIcon = config.icon
                   return (
-                    <div key={sale.saleId} className="rounded-xl border border-border bg-muted/20 p-4">
+                    <div key={sale.key} className="rounded-xl border border-border bg-muted/20 p-4">
                       <div className="flex flex-wrap items-start justify-between gap-3">
                         <div>
-                          <p className="font-mono text-sm font-bold text-primary">VEN-{String(sale.saleId).padStart(3, "0")}</p>
+                          <p className="flex items-center gap-2 font-mono text-sm font-bold text-primary">
+                            {saleCode(sale.saleType, sale.saleId)}
+                            {isSecondHand(sale.saleType) && (
+                              <Badge variant="outline" className="border-amber-500/30 bg-amber-500/10 font-sans text-[10px] text-amber-600">
+                                Segunda mano
+                              </Badge>
+                            )}
+                          </p>
                           <p className="mt-1 text-xs text-muted-foreground">{formatDate(sale.occurredAt)} · {sale.items.length} producto(s)</p>
                         </div>
                         <span className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${config.className}`}>

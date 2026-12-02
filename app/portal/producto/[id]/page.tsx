@@ -31,7 +31,7 @@ import {
   CarouselPrevious,
   type CarouselApi,
 } from "@/components/ui/carousel"
-import { fetchActiveProductsWithImages, fetchProducts, fetchProductById, fetchProductsByCategory, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
+import { fetchActiveProductsWithImages, fetchProductById, fetchRelatedProducts, fetchProductImages, getImageUrl, type Product, type ProductImage } from "@/lib/services/productService"
 import { fetchStoreDescription, getProfilePhotoUrl, type StoreDescription } from "@/lib/services/adminService"
 import {
   getPortalFavorites,
@@ -100,39 +100,12 @@ export default function ProductoPage() {
   const avgRating = reviewSummary?.averageStars ?? 0
   const totalReviews = reviewSummary?.totalReviews ?? reviews.length
 
-  // Relacionados: consulta aparte y ligera (solo esa categoría). No bloquea el detalle.
-  const loadSimilarProducts = useCallback(async (category?: string) => {
-    if (!category) return
+  // Relacionados: GET /api/product/{id}/related?limit=4 (misma categoría y tienda, activos con
+  // imagen; ya filtrado por el backend). No bloquea el detalle.
+  const loadSimilarProducts = useCallback(async (id: number) => {
     try {
-      const data = await fetchProductsByCategory(category)
-      if (!Array.isArray(data)) return
-
-      const list = data.map((p) => ({
-        ...p,
-        loadedImages: p.images || [],
-      }))
-      setCatalog(list)
-
-      // Algunos endpoints de categoría no incluyen imágenes; se piden solo
-      // para los 4 relacionados que se van a mostrar.
-      const missing = list.filter((p) => p.loadedImages.length === 0).slice(0, 4)
-      if (missing.length === 0) return
-
-      const loaded = await Promise.all(
-        missing.map(async (p) => {
-          try {
-            return { id: p.id, images: await fetchProductImages(p.id) }
-          } catch {
-            return { id: p.id, images: [] as ProductImage[] }
-          }
-        })
-      )
-      setCatalog((prev) =>
-        prev.map((p) => {
-          const match = loaded.find((r) => r.id === p.id)
-          return match ? { ...p, loadedImages: match.images } : p
-        })
-      )
+      const data = await fetchRelatedProducts(id, 4)
+      setCatalog(data.map((p) => ({ ...p, loadedImages: p.images || [] })))
     } catch {
       // Los relacionados son opcionales: nunca bloquean el producto.
     }
@@ -152,18 +125,11 @@ export default function ProductoPage() {
         found = null
       }
 
-      // Respaldo: si el endpoint puntual no responde, usar el listado.
+      // Respaldo: si el endpoint puntual no responde, buscarlo en el catálogo público
+      // (activos con imagen). Sin /activeProducts: trae productos sin imagen.
       if (!found) {
-        let data: Product[] | null = null
-        try {
-          data = await fetchProducts(100)
-        } catch {
-          data = null
-        }
-        if (!Array.isArray(data) || data.length === 0) {
-          data = await fetchActiveProductsWithImages()
-        }
-        found = data?.find((p) => p.id === productId) ?? null
+        const data = await fetchActiveProductsWithImages()
+        found = Array.isArray(data) ? data.find((p) => p.id === productId) ?? null : null
       }
 
       if (!found) {
@@ -183,7 +149,7 @@ export default function ProductoPage() {
       setLoading(false)
 
       // 2) Lo secundario se carga después: relacionados y datos de la tienda.
-      void loadSimilarProducts(found.category)
+      void loadSimilarProducts(found.id)
       const adminId = found.userAdminId
       if (adminId) {
         fetchStoreDescription(adminId).then(setStoreInfo).catch(() => setStoreInfo(null))
@@ -270,9 +236,7 @@ export default function ProductoPage() {
 
   const similarProducts = useMemo<ProductWithImages[]>(() => {
     if (!product) return []
-    return catalog
-      .filter((p) => p.id !== product.id && p.category === product.category)
-      .slice(0, 4)
+    return catalog.filter((p) => p.id !== product.id).slice(0, 4)
   }, [product, catalog])
 
   const toggleFavorite = (id: number) => {

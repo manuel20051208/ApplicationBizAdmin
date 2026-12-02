@@ -88,6 +88,17 @@ export async function fetchProductByName(name: string): Promise<Product> {
   return res.json();
 }
 
+/**
+ * Relacionados del detalle: GET /api/product/{id}/related?limit= — misma categoría y tienda,
+ * solo activos con al menos una imagen (ya filtrado por el backend).
+ */
+export async function fetchRelatedProducts(productId: number, limit = 4): Promise<Product[]> {
+  const res = await fetchClient(`${API_BASE}/${productId}/related?limit=${limit}`);
+  if (!res.ok) throw new Error("Error al obtener productos relacionados");
+  const data = await res.json();
+  return Array.isArray(data) ? data : [];
+}
+
 export async function fetchProductsByCategory(category: string): Promise<Product[]> {
   const res = await fetchClient(`${API_BASE}/search/category/${encodeURIComponent(category)}`);
   if (!res.ok) throw new Error("Error al buscar por categoría");

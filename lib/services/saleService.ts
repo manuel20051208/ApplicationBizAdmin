@@ -1,4 +1,5 @@
 import { fetchClient } from "../api/httpClient";
+import { isSecondHand, type SaleType } from "../sale-type";
 
 const SALES_API = "api/sales-items";
 
@@ -11,6 +12,8 @@ export interface SaleItemView {
   totalCalculated?: number;
   state?: string; // En la vista es 'state'
   date: string;
+  /** V16: "NEW" | "SECOND_HAND". El id puede repetirse entre tipos: usar saleKey(). */
+  saleType?: SaleType;
   // Campos alternativos con snake_case / camelCase (por si el backend serializa diferente)
   sale_id?: number;
   product_id?: number;
@@ -165,7 +168,7 @@ export class PurchaseError extends Error {
   }
 }
 
-async function toPurchaseError(res: Response): Promise<PurchaseError> {
+async function toPurchaseError(res: Response, fallback = "No se pudo procesar la compra."): Promise<PurchaseError> {
   const text = await res.text().catch(() => "")
   let message = text.trim()
   try {
@@ -178,7 +181,7 @@ async function toPurchaseError(res: Response): Promise<PurchaseError> {
   } catch {
     // Cuerpo no JSON: se usa el texto plano.
   }
-  return new PurchaseError(res.status, message || "No se pudo procesar la compra.")
+  return new PurchaseError(res.status, message || fallback)
 }
 
 /**
@@ -233,4 +236,34 @@ export async function purchase(request: PurchaseRequestDTO): Promise<PurchaseRes
   } else {
     return res.text() as Promise<PurchaseResponseDTO>;
   }
+}
+
+// ==================== CANCELACIÓN ====================
+
+export interface CancelSaleResponseDTO {
+  saleId: number;
+  status: string; // CANCELLED | PARTIALLY_CANCELLED
+  refundedNow: number;
+  refundedTotal: number;
+  totalAmount: number;
+  netAmount: number;
+  cancelledItemIds: number[];
+}
+
+/**
+ * Cancela una venta completa. La ruta depende del tipo:
+ * SECOND_HAND → POST /api/sh-sale/{saleId}/cancel; NEW → POST /api/sale/{saleId}/cancel.
+ * El cliente solo puede cancelar dentro de las 24 h siguientes a la compra (403 con message).
+ * Errores: PurchaseError con el `message` del backend (403 / 404 / 409).
+ */
+export async function cancelSale(saleId: number, saleType?: SaleType | string | null): Promise<CancelSaleResponseDTO> {
+  const base = isSecondHand(saleType) ? "api/sh-sale" : "api/sale";
+  const res = await fetchClient(`${base}/${saleId}/cancel`, {
+    method: "POST",
+    handleForbidden: true,
+  });
+  if (!res.ok) {
+    throw await toPurchaseError(res, "No se pudo cancelar la compra.");
+  }
+  return res.json() as Promise<CancelSaleResponseDTO>;
 }

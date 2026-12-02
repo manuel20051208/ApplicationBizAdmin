@@ -1,18 +1,11 @@
 "use client"
 
 import { useState, useEffect, useCallback, useMemo } from "react"
-import { SidebarProvider, SidebarInset, SidebarTrigger } from "@/components/ui/sidebar"
+import { SidebarProvider, SidebarInset } from "@/components/ui/sidebar"
 import { toast } from "sonner"
 import { formatCurrency, formatDate } from "@/lib/format"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { getStoredUser } from "@/lib/auth/session"
-import { Separator } from "@/components/ui/separator"
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbList,
-  BreadcrumbPage,
-} from "@/components/ui/breadcrumb"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
@@ -39,6 +32,7 @@ import {
   fetchSalesItemsByProduct,
   type SaleItemView,
 } from "@/lib/services/saleService"
+import { isSecondHand, saleCode, saleKey, saleTypeLabel } from "@/lib/sale-type"
 
 import { useDebounce } from "@/hooks/use-debounce"
 
@@ -99,7 +93,8 @@ export default function VentasPage() {
       const merged: SaleItemView[] = []
 
       for (const item of [...byClient, ...byProduct]) {
-        const key = String(item.id)
+        // Los ids se repiten entre ventas nuevas y de segunda mano.
+        const key = saleKey(item.saleType, item.id)
         if (!seen.has(key)) {
           seen.add(key)
           merged.push(item)
@@ -132,20 +127,10 @@ export default function VentasPage() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <header className="flex h-14 shrink-0 items-center gap-2 border-b border-border bg-background px-3 sm:h-16 sm:px-4">
-          <SidebarTrigger className="-ml-1 hidden md:inline-flex" />
-          <Separator orientation="vertical" className="mr-2 hidden h-4 md:block" />
-          <Breadcrumb className="hidden md:block">
-            <BreadcrumbList>
-              <BreadcrumbItem>
-                <BreadcrumbPage>Ventas</BreadcrumbPage>
-              </BreadcrumbItem>
-            </BreadcrumbList>
-          </Breadcrumb>
-        </header>
 
         <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
-          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
+          <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <h1 className="text-3xl font-bold tracking-tight">Ventas</h1>
             <div className="flex items-center gap-3">
               <Select value={String(sizePage)} onValueChange={(val) => setSizePage(Number(val))}>
                 <SelectTrigger className="w-[140px]">
@@ -234,12 +219,13 @@ export default function VentasPage() {
               </div>
             </CardHeader>
             <CardContent>
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto" tabIndex={0} role="region" aria-label="Historial de ventas">
                 {loading && sales.length === 0 ? (
                   <Table>
                     <TableHeader>
                       <TableRow className="border-border hover:bg-transparent">
                         <TableHead className="w-[100px] text-muted-foreground">ID</TableHead>
+                        <TableHead className="w-[120px] text-center text-muted-foreground">Tipo</TableHead>
                         <TableHead className="min-w-[180px] text-muted-foreground">Cliente</TableHead>
                         <TableHead className="min-w-[180px] text-muted-foreground">Producto</TableHead>
                         <TableHead className="w-[100px] text-center text-muted-foreground">Cantidad</TableHead>
@@ -252,6 +238,7 @@ export default function VentasPage() {
                       {Array.from({ length: 6 }).map((_, i) => (
                         <TableRow key={i} className="border-border">
                           <TableCell><div className="h-6 w-20 animate-pulse rounded-full bg-muted/50" /></TableCell>
+                          <TableCell><div className="mx-auto h-5 w-20 animate-pulse rounded-full bg-muted/40" /></TableCell>
                           <TableCell><div className="h-4 w-32 animate-pulse rounded-md bg-muted/50" /></TableCell>
                           <TableCell><div className="h-4 w-36 animate-pulse rounded-md bg-muted/40" /></TableCell>
                           <TableCell><div className="mx-auto h-4 w-8 animate-pulse rounded-md bg-muted/50" /></TableCell>
@@ -276,6 +263,7 @@ export default function VentasPage() {
                     <TableHeader>
                       <TableRow className="border-border hover:bg-transparent">
                         <TableHead className="w-[100px] text-muted-foreground">ID</TableHead>
+                        <TableHead className="w-[120px] text-center text-muted-foreground">Tipo</TableHead>
                         <TableHead className="min-w-[180px] text-muted-foreground">Cliente</TableHead>
                         <TableHead className="min-w-[180px] text-muted-foreground">Producto</TableHead>
                         <TableHead className="w-[100px] text-center text-muted-foreground">Cantidad</TableHead>
@@ -293,11 +281,19 @@ export default function VentasPage() {
                         const fecha = sale.date || sale.saleDate || ""
 
                         return (
-                          <TableRow key={sale.id ?? idx} className="border-border">
+                          <TableRow key={sale.id != null ? saleKey(sale.saleType, sale.id) : idx} className="border-border">
                             <TableCell>
                               <span className="inline-flex items-center rounded-full bg-primary/10 px-2.5 py-1 text-xs font-semibold font-mono text-primary">
-                                {String(sale.id).startsWith("ORD") ? sale.id : `VEN-${String(sale.id).padStart(3, '0')}`}
+                                {String(sale.id).startsWith("ORD") ? sale.id : saleCode(sale.saleType, sale.id)}
                               </span>
+                            </TableCell>
+                            <TableCell className="text-center">
+                              <Badge
+                                variant="outline"
+                                className={isSecondHand(sale.saleType) ? "border-amber-500/30 bg-amber-500/10 text-amber-600" : "text-muted-foreground"}
+                              >
+                                {saleTypeLabel(sale.saleType)}
+                              </Badge>
                             </TableCell>
                             <TableCell className="font-medium">{cliente}</TableCell>
                             <TableCell className="text-muted-foreground">{producto}</TableCell>

@@ -28,13 +28,13 @@ export function SessionProvider({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
   useEffect(() => {
-    // Si estamos en login, no validamos sesión para expulsar
-    if (pathname === "/login") return;
+    // En login y en olvidé/restablecer contraseña (públicas) no validamos sesión para expulsar.
+    if (pathname === "/login" || pathname === "/forgot-password" || pathname === "/reset-password" || pathname === "/verify-email") return;
 
     // Si hay un ?token= en la URL, estamos en medio de un flujo OAuth.
     // No validamos sesión aquí; GoogleCallbackAdmin se encargará.
     const urlParams = new URLSearchParams(window.location.search);
-    if (urlParams.has("token")) return;
+    if (urlParams.has("token") || urlParams.has("code")) return;
 
     const expiredMsg = sessionStorage.getItem("biz-session-expired-msg");
     if (expiredMsg) {

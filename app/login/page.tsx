@@ -14,8 +14,10 @@ import { Label } from "@/components/ui/label"
 import { toast } from "sonner"
 import { getNetworkErrorMessage, isNetworkOrApiDown } from "@/lib/api-errors"
 import {
+  EmailNotVerifiedError,
   loginAndSave,
   registerAndSave,
+  resendVerification,
   type AuthRole,
 } from "@/lib/services/authService"
 import { getStoredUser, isSessionExpired } from "@/lib/auth/session"
@@ -29,6 +31,22 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
+  // V20: cuenta creada sin sesión o login de una cuenta sin verificar → aviso con "Reenviar enlace".
+  const [verifyNotice, setVerifyNotice] = useState<{ email: string; reason: "registered" | "unverified" } | null>(null)
+  const [resending, setResending] = useState(false)
+  const [resendMessage, setResendMessage] = useState<string | null>(null)
+
+  const handleResend = async () => {
+    if (!verifyNotice) return
+    setResending(true)
+    try {
+      setResendMessage(await resendVerification(verifyNotice.email))
+    } catch (error) {
+      setResendMessage(isNetworkOrApiDown(error) ? getNetworkErrorMessage() : error instanceof Error ? error.message : "No se pudo reenviar el enlace.")
+    } finally {
+      setResending(false)
+    }
+  }
 
   useEffect(() => {
     setMounted(true)
@@ -62,6 +80,8 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
     setIsLoading(true)
+    setVerifyNotice(null)
+    setResendMessage(null)
 
     try {
       const authRole = role as AuthRole
@@ -76,8 +96,9 @@ export default function LoginPage() {
           formData
         )
       } else {
+        let registered
         if (role === "admin") {
-          await registerAndSave(
+          registered = await registerAndSave(
             authRole,
             {
               password: formData.password,
@@ -89,7 +110,7 @@ export default function LoginPage() {
             formData
           )
         } else {
-          await registerAndSave(
+          registered = await registerAndSave(
             authRole,
             {
               password: formData.password,
@@ -101,6 +122,13 @@ export default function LoginPage() {
             formData
           )
         }
+        // V20: el registro ya no inicia sesión; hay que verificar el correo y luego entrar.
+        if (registered.pendingVerification) {
+          setVerifyNotice({ email: formData.email.trim(), reason: "registered" })
+          setIsLogin(true)
+          setFormData((prev) => ({ ...prev, password: "" }))
+          return
+        }
         toast.success("Usuario registrado exitosamente");
       }
 
@@ -111,6 +139,10 @@ export default function LoginPage() {
         window.location.replace("/portal")
       }
     } catch (error) {
+      if (error instanceof EmailNotVerifiedError) {
+        setVerifyNotice({ email: error.email, reason: "unverified" })
+        return
+      }
       if (isNetworkOrApiDown(error)) {
         const { triggerOfflineNotification } = await import("@/lib/api-errors")
         triggerOfflineNotification()
@@ -127,6 +159,8 @@ export default function LoginPage() {
 
   const resetForm = () => {
     setFormData({ name: "", nameBusiness: "", email: "", password: "", phone: "" })
+    setVerifyNotice(null)
+    setResendMessage(null)
     setIsLogin(true)
     setShowPassword(false)
   }
@@ -264,6 +298,25 @@ export default function LoginPage() {
           </CardHeader>
 
           <CardContent>
+            {verifyNotice && (
+              <div role="status" className="mb-4 space-y-2 rounded-lg border border-primary/30 bg-primary/10 p-3 text-sm">
+                <p className="font-medium text-foreground">
+                  {verifyNotice.reason === "registered" ? "Cuenta creada: verifica tu correo" : "Tu correo aún no está verificado"}
+                </p>
+                <p className="text-muted-foreground">
+                  {verifyNotice.reason === "registered"
+                    ? <>Te enviamos un enlace a <span className="font-medium text-foreground">{verifyNotice.email}</span>. Ábrelo para activar tu cuenta y luego inicia sesión.</>
+                    : <>Abre el enlace que te enviamos a <span className="font-medium text-foreground">{verifyNotice.email}</span> y vuelve a iniciar sesión.</>}
+                </p>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Button type="button" size="sm" variant="outline" onClick={handleResend} disabled={resending}>
+                    {resending ? "Enviando..." : "Reenviar enlace"}
+                  </Button>
+                  {resendMessage && <span className="text-xs text-muted-foreground">{resendMessage}</span>}
+                </div>
+              </div>
+            )}
+
             <form onSubmit={handleSubmit} className="space-y-4">
               {/* ---- CAMPOS SOLO PARA REGISTRO ---- */}
               {!isLogin && isAdmin && (
@@ -382,7 +435,10 @@ export default function LoginPage() {
               {/* Forgot password (login only) */}
               {isLogin && (
                 <div className="text-right">
-                  <Link href="#" className="text-sm text-primary transition-colors hover:underline">
+                  <Link
+                    href={formData.email.trim() ? `/forgot-password?email=${encodeURIComponent(formData.email.trim())}` : "/forgot-password"}
+                    className="text-sm text-primary transition-colors hover:underline"
+                  >
                     ¿Olvidaste tu contraseña?
                   </Link>
                 </div>

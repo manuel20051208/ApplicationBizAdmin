@@ -4,7 +4,9 @@ import {
   handleSessionExpired,
   isSessionExpired,
   touchSession,
+  updateStoredUser,
 } from "@/lib/auth/session";
+import { isJwtExpired } from "@/lib/auth/jwt";
 import { API_BASE_URL } from "@/lib/config";
 
 export { API_BASE_URL };
@@ -41,6 +43,49 @@ function buildUrl(endpoint: string): string {
   return endpoint.startsWith("http") ? endpoint : `${API_BASE_URL}${path}`;
 }
 
+// ==================== RENOVACIÓN DE SESIÓN (refresh token) ====================
+
+let refreshInFlight: Promise<boolean> | null = null;
+
+/**
+ * Renueva el access token con POST /api/auth/refresh { refreshToken } → { token, refreshToken }.
+ * El refresh token ROTA y reusar uno viejo cierra todas las sesiones, así que:
+ * - una sola renovación a la vez en esta pestaña (las peticiones en paralelo esperan la misma);
+ * - entre pestañas, Web Locks + volver a leer el storage: si otra pestaña ya renovó, se usa ese token.
+ * `failedToken` es el access token que el backend rechazó (o que venció).
+ */
+export function refreshSession(failedToken?: string): Promise<boolean> {
+  if (!refreshInFlight) {
+    const run = () => doRefresh(failedToken);
+    const locks = typeof navigator !== "undefined" ? navigator.locks : undefined;
+    refreshInFlight = (locks ? locks.request("biz-auth-refresh", run) : run()).finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
+async function doRefresh(failedToken?: string): Promise<boolean> {
+  const user = getStoredUser();
+  if (!user?.refreshToken) return false;
+  // Otra pestaña ya lo renovó mientras esperábamos el lock.
+  if (user.token && user.token !== failedToken && !isJwtExpired(user.token)) return true;
+  try {
+    const res = await fetch(buildUrl("api/auth/refresh"), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ refreshToken: user.refreshToken }),
+    });
+    if (!res.ok) return false;
+    const data = (await res.json()) as { token?: string; refreshToken?: string };
+    if (!data?.token) return false;
+    updateStoredUser({ token: data.token, refreshToken: data.refreshToken || user.refreshToken });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function ensureValidSession(skipSessionCheck: boolean): void {
   if (skipSessionCheck || typeof window === "undefined") return;
   const user = getStoredUser();
@@ -55,7 +100,8 @@ function ensureValidSession(skipSessionCheck: boolean): void {
 
 export async function fetchClient(
   endpoint: string,
-  options: FetchOptions = {}
+  options: FetchOptions = {},
+  retried = false
 ): Promise<Response> {
   const {
     requireAuth = true,
@@ -78,7 +124,12 @@ export async function fetchClient(
   }
 
   if (requireAuth) {
-    const user = getStoredUser();
+    let user = getStoredUser();
+    // Access token vencido pero con refresh: renovarlo antes de mandar la petición.
+    if (user?.token && user.refreshToken && isJwtExpired(user.token)) {
+      await refreshSession(user.token);
+      user = getStoredUser();
+    }
     // Todas las peticiones protegidas deben viajar autenticadas, incluidas
     // las que usan FormData como la subida de la foto de perfil.
     if (!user?.token) {
@@ -100,9 +151,13 @@ export async function fetchClient(
 
     if (!response.ok) {
       if (response.status === 401 && requireAuth) {
+        // Primero intentar renovar con el refresh token y repetir la petición una vez.
+        const sentToken = headers.get("Authorization")?.replace(/^Bearer /, "");
+        if (!retried && getStoredUser()?.refreshToken && (await refreshSession(sentToken))) {
+          return fetchClient(endpoint, options, true);
+        }
         // El backend ya no acepta el token (API reiniciada, token vencido o
-        // revocado): cerrar la sesión y llevar al login con un mensaje claro,
-        // igual que la expiración por inactividad.
+        // revocado) y no se pudo renovar: cerrar la sesión y llevar al login.
         console.warn(`[HTTP 401] Petición no autorizada a ${url}`);
         if (!sessionRejectedHandled) {
           sessionRejectedHandled = true;
