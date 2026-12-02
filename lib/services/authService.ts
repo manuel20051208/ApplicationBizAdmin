@@ -208,3 +208,20 @@ export async function resendVerification(email: string): Promise<string> {
   if (!res.ok) throw new Error(message || `No se pudo reenviar el enlace (${res.status})`);
   return message || "Si hay una cuenta sin verificar con ese correo, te enviamos un nuevo enlace.";
 }
+
+/**
+ * Cierra la sesión en todos los dispositivos (POST /api/auth/logout-all): revoca
+ * todos los refresh tokens de la cuenta y el access token actual. Después borra la
+ * sesión local de ese rol.
+ */
+export async function logoutAllDevices(role: AuthRole): Promise<void> {
+  const res = await fetchClient("api/auth/logout-all", { method: "POST" });
+  if (!res.ok && res.status !== 401) {
+    const { readBackendMessage } = await import("@/lib/api-errors");
+    throw new Error(
+      (await readBackendMessage(res)) || `No se pudieron cerrar las sesiones (${res.status})`
+    );
+  }
+  const { logout } = await import("@/lib/auth/session");
+  logout(role);
+}

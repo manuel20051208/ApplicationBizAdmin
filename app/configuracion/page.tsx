@@ -48,6 +48,7 @@ import {
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { StoreLocationCard } from "@/components/dashboard/store-location-card"
+import { LogoutAllCard } from "@/components/auth/logout-all-card"
 import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
 import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
@@ -905,6 +906,8 @@ export default function ConfiguracionPage() {
                 </div>
               </CardContent>
             </Card>
+
+            <LogoutAllCard role="admin" />
 
             {/* Zona de Peligro */}
             <Card className="border-destructive/50">

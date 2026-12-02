@@ -15,6 +15,7 @@ import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
 import { LinkCardDialog } from "@/components/portal/link-card-dialog"
 import { MyReviews } from "@/components/portal/my-reviews"
+import { LogoutAllCard } from "@/components/auth/logout-all-card"
 import {
   getLinkedCardRaw,
   removeLinkedCard,
@@ -764,6 +765,7 @@ export default function ConfiguracionClientePage() {
               </div>
             </form>
           )}
+          {activeTab === "seguridad" && <LogoutAllCard role="customer" />}
 
           {/* ============ NOTIFICACIONES ============ */}
           {activeTab === "notificaciones" && (
