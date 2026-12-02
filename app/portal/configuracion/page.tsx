@@ -16,6 +16,7 @@ import { Switch } from "@/components/ui/switch"
 import { LinkCardDialog } from "@/components/portal/link-card-dialog"
 import { MyReviews } from "@/components/portal/my-reviews"
 import { LogoutAllCard } from "@/components/auth/logout-all-card"
+import { MyFavorites } from "@/components/portal/my-favorites"
 import {
   getLinkedCardRaw,
   removeLinkedCard,
@@ -856,26 +857,7 @@ export default function ConfiguracionClientePage() {
           )}
 
           {/* ============ FAVORITOS ============ */}
-          {activeTab === "favoritos" && (
-            <Card className="border border-border bg-card">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2 text-lg text-foreground">
-                  <Heart className="size-5 text-primary" />
-                  Favoritos
-                </CardTitle>
-                <CardDescription>Guarda los productos que más te gustan para encontrarlos rápido.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex flex-col items-center gap-3 py-6 text-center">
-                  <div className="flex size-14 items-center justify-center rounded-2xl bg-muted">
-                    <Heart className="size-7 text-muted-foreground" />
-                  </div>
-                  <p className="text-sm text-muted-foreground">Esta sección estará disponible pronto.</p>
-                  <span className="rounded-full bg-muted px-3 py-1 text-xs font-medium text-muted-foreground">Pronto</span>
-                </div>
-              </CardContent>
-            </Card>
-          )}
+          {activeTab === "favoritos" && <MyFavorites />}
 
           {/* ============ INTERACCIONES ============ */}
           {activeTab === "interacciones" && (

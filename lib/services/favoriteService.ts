@@ -31,3 +31,41 @@ export async function removeFavorite(productId: number): Promise<void> {
     throw new Error(detail || `No se pudo quitar el favorito (${res.status})`);
   }
 }
+
+/** Favorito con datos del producto (GET /api/favorites/my). */
+export interface FavoriteProduct {
+  productId: number;
+  name: string;
+  price: number;
+  category: string;
+  stock: number;
+  active: boolean;
+  storeId: number;
+  imageUrl?: string | null;
+  addedAt: string;
+}
+
+export interface FavoritePage {
+  content: FavoriteProduct[];
+  totalPages: number;
+  totalElements: number;
+  number: number;
+}
+
+/** Mis favoritos paginados, más recientes primero (page base 0). */
+export async function fetchMyFavorites(page = 0, size = 12): Promise<FavoritePage> {
+  const res = await fetchClient(`${FAVORITES_API}/my?page=${page}&size=${size}`, { method: "GET" });
+  if (!res.ok) {
+    const detail = await readBackendMessage(res);
+    throw new Error(detail || `No se pudieron cargar tus favoritos (${res.status})`);
+  }
+  const data = await res.json();
+  // Spring serializa la página plana o como { content, page: {...} } (via_dto).
+  const meta = data.page ?? data;
+  return {
+    content: (data.content ?? []).map((f: FavoriteProduct) => ({ ...f, price: Number(f.price) })),
+    totalPages: Number(meta.totalPages ?? 1),
+    totalElements: Number(meta.totalElements ?? 0),
+    number: Number(meta.number ?? page),
+  };
+}
