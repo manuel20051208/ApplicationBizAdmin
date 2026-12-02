@@ -1,4 +1,5 @@
 import { fetchClient } from "@/lib/api/httpClient"
+import { readBackendMessage } from "@/lib/api-errors"
 import { getImageUrl, type ProductImage } from "@/lib/services/productService"
 
 const API_BASE = "api/sh-product"
@@ -135,7 +136,17 @@ export async function uploadShProductImage(productId: number, file: File): Promi
   const body = new FormData()
   body.append("file", file)
   const response = await fetchClient(`${IMAGE_API}/upload/${productId}`, { method: "POST", body })
-  if (!response.ok) throw new Error("No se pudo subir la imagen")
+  if (!response.ok) throw new Error((await readBackendMessage(response)) || "No se pudo subir la imagen")
+  return response.json()
+}
+
+/** Cambia el orden de las imágenes SH (PATCH /api/sh-product-images/reorder); la primera es la portada. */
+export async function reorderShProductImages(productId: number, imageIds: number[]): Promise<ShProductImage[]> {
+  const response = await fetchClient(`${IMAGE_API}/reorder`, {
+    method: "PATCH",
+    body: JSON.stringify({ productId, imageIds }),
+  })
+  if (!response.ok) throw new Error((await readBackendMessage(response)) || "No se pudo cambiar el orden")
   return response.json()
 }
 

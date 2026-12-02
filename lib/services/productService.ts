@@ -1,6 +1,7 @@
 import { fetchClient } from "../api/httpClient";
 import { resolveMediaUrl, toHttps, optimizeCloudinaryUrl } from "@/lib/config";
 import { getStoredUser } from "./authService";
+import { readBackendMessage } from "../api-errors";
 
 const API_BASE = "api/product";
 const IMAGE_API = "api/product-images";
@@ -172,7 +173,23 @@ export async function uploadProductImage(productId: number, file: File): Promise
     method: "POST",
     body: formData,
   });
-  if (!res.ok) throw new Error("Error al subir imagen");
+  if (!res.ok) {
+    // 409 = ya tiene el máximo de imágenes (8); el backend manda el mensaje.
+    throw new Error((await readBackendMessage(res)) || "Error al subir imagen");
+  }
+  return res.json();
+}
+
+/**
+ * Cambia el orden de las imágenes (PATCH /api/product-images/reorder). `imageIds` debe
+ * traer todas las imágenes del producto en el orden deseado; la primera es la portada.
+ */
+export async function reorderProductImages(productId: number, imageIds: number[]): Promise<ProductImage[]> {
+  const res = await fetchClient(`${IMAGE_API}/reorder`, {
+    method: "PATCH",
+    body: JSON.stringify({ productId, imageIds }),
+  });
+  if (!res.ok) throw new Error((await readBackendMessage(res)) || "No se pudo cambiar el orden");
   return res.json();
 }
 

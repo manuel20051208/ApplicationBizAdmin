@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import { toast } from "sonner"
-import { PackageOpen, Plus, Search, Pencil, Trash2, Upload, ImageIcon } from "lucide-react"
+import { PackageOpen, Plus, Search, Pencil, Trash2, Upload, ImageIcon, ArrowLeft, ArrowRight } from "lucide-react"
 import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import { Button } from "@/components/ui/button"
@@ -19,7 +19,7 @@ import { useDebounce } from "@/hooks/use-debounce"
 import { compressImage } from "@/lib/image"
 import {
   deactivateShProduct, fetchShProductImages, fetchShProducts, getShImageUrl, saveShProduct,
-  updateShProduct, uploadShProductImage, type ShProduct, type ShProductPayload,
+  reorderShProductImages, updateShProduct, uploadShProductImage, type ShProduct, type ShProductPayload,
 } from "@/lib/services/shProductService"
 
 const categories = ["Electrónica", "Tecnología", "Computadoras", "Celulares", "Audio", "Ropa", "Hogar", "Muebles", "Deportes", "Gaming", "Otro"]
@@ -100,6 +100,18 @@ function ShImages({ product, onChanged }: { product: ShProduct; onChanged: () =>
   const [images, setImages] = useState(product.images || [])
   const [uploading, setUploading] = useState(false)
   useEffect(() => { fetchShProductImages(product.id).then(setImages).catch(() => setImages([])) }, [product.id])
+  const sorted = [...images].sort((a, b) => a.displayOrder - b.displayOrder)
+  // Mover una imagen a la izquierda/derecha; la primera es la portada.
+  const move = async (index: number, direction: -1 | 1) => {
+    const target = index + direction
+    if (target < 0 || target >= sorted.length) return
+    const next = [...sorted]
+    ;[next[index], next[target]] = [next[target], next[index]]
+    const previous = images
+    setImages(next.map((img, i) => ({ ...img, displayOrder: i + 1 })))
+    try { setImages(await reorderShProductImages(product.id, next.map((img) => img.id))); await onChanged() }
+    catch (error) { setImages(previous); toast.error(error instanceof Error ? error.message : "No se pudo cambiar el orden") }
+  }
   const upload = async (file?: File) => { if (!file) return; try { setUploading(true); const compressed = await compressImage(file); const image = await uploadShProductImage(product.id, compressed); setImages((current) => [...current, image]); await onChanged(); toast.success("Imagen subida") } catch (error) { toast.error(error instanceof Error ? error.message : "No se pudo subir") } finally { setUploading(false) } }
-  return <div className="space-y-4"><label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground hover:bg-muted/50"><Upload className="size-4" />{uploading ? "Subiendo..." : "Seleccionar imagen"}<input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={(event) => upload(event.target.files?.[0])} /></label>{images.length === 0 ? <p className="py-5 text-center text-sm text-muted-foreground">Sin imágenes cargadas.</p> : <div className="grid grid-cols-3 gap-2">{images.map((image) => <div key={image.id} className="relative aspect-square overflow-hidden rounded-lg bg-muted"><Image src={getShImageUrl(image)} alt={image.fileName || product.name} fill className="object-cover" sizes="120px" /></div>)}</div>}</div>
+  return <div className="space-y-4"><label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-border p-5 text-sm text-muted-foreground hover:bg-muted/50"><Upload className="size-4" />{uploading ? "Subiendo..." : "Seleccionar imagen"}<input type="file" accept="image/*" className="hidden" disabled={uploading} onChange={(event) => upload(event.target.files?.[0])} /></label>{images.length === 0 ? <p className="py-5 text-center text-sm text-muted-foreground">Sin imágenes cargadas.</p> : <div className="grid grid-cols-3 gap-2">{sorted.map((image, index) => <div key={image.id} className="relative aspect-square overflow-hidden rounded-lg bg-muted"><Image src={getShImageUrl(image)} alt={image.fileName || product.name} fill className="object-cover" sizes="120px" />{index === 0 && <span className="absolute left-1 top-1 rounded bg-background/80 px-1.5 py-0.5 text-[10px] font-medium">Portada</span>}{sorted.length > 1 && <div className="absolute inset-x-1 bottom-1 flex justify-between"><Button type="button" size="icon" variant="secondary" className="size-6" disabled={index === 0} aria-label="Mover imagen a la izquierda" onClick={() => move(index, -1)}><ArrowLeft className="size-3" /></Button><Button type="button" size="icon" variant="secondary" className="size-6" disabled={index === sorted.length - 1} aria-label="Mover imagen a la derecha" onClick={() => move(index, 1)}><ArrowRight className="size-3" /></Button></div>}</div>)}</div>}</div>
 }

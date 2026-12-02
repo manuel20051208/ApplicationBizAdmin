@@ -8,7 +8,7 @@ import { formatCurrency } from "@/lib/format"
 import { AppSidebar } from "@/components/dashboard/app-sidebar"
 import {
   fetchAllProducts, fetchAllProductsWithImages, saveProduct, deactivateProduct, updateProduct,
-  uploadProductImage, fetchProductImages, deleteProductImage,
+  uploadProductImage, fetchProductImages, deleteProductImage, reorderProductImages,
   getImageUrl,
   type Product, type ProductImage,
 } from "@/lib/services/productService"
@@ -58,7 +58,7 @@ import {
 } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
 import Image from "next/image"
-import { Plus, Trash2, Package, Search, Pencil, Upload, ImageIcon, Eye, Store, Phone, Mail, FileText, ShoppingCart, Tag } from "lucide-react"
+import { Plus, Trash2, Package, Search, Pencil, Upload, ImageIcon, Eye, Store, Phone, Mail, FileText, ShoppingCart, Tag, ArrowUp, ArrowDown } from "lucide-react"
 
 const PRODUCT_CATEGORIES = [
   "Electrónica",
@@ -324,12 +324,31 @@ for (const file of Array.from(files)) {
           toast.success(`Imagen ${file.name} subida correctamente`)
         } catch (err) {
           console.error("Error al subir imagen:", err)
-          toast.error("Error al subir imagen")
+          toast.error(err instanceof Error ? err.message : "Error al subir imagen")
         }
       }
     }
     if (fileInputRef.current) {
       fileInputRef.current.value = ""
+    }
+  }
+
+  // Mover una imagen arriba/abajo; la primera es la portada en la tienda.
+  const handleMoveImage = async (index: number, direction: -1 | 1) => {
+    if (!editingProduct) return
+    const current = [...(editingProduct.images || [])].sort((a, b) => a.displayOrder - b.displayOrder)
+    const target = index + direction
+    if (target < 0 || target >= current.length) return
+    ;[current[index], current[target]] = [current[target], current[index]]
+    const previous = editingProduct.images
+    const optimistic = current.map((img, i) => ({ ...img, displayOrder: i + 1 }))
+    setEditingProduct(prev => prev ? { ...prev, images: optimistic } : null)
+    try {
+      const saved = await reorderProductImages(editingProduct.id, current.map(img => img.id))
+      setEditingProduct(prev => prev ? { ...prev, images: saved } : null)
+    } catch (err) {
+      setEditingProduct(prev => prev ? { ...prev, images: previous } : null)
+      toast.error(err instanceof Error ? err.message : "No se pudo cambiar el orden")
     }
   }
 
@@ -794,17 +813,40 @@ for (const file of Array.from(files)) {
                         </p>
                       </div>
                     ) : (
-                      (editingProduct.images || []).map((image) => (
+                      [...(editingProduct.images || [])]
+                        .sort((a, b) => a.displayOrder - b.displayOrder)
+                        .map((image, index, list) => (
                         <div
                           key={image.id}
                           className="flex items-center gap-3 rounded-lg border border-border bg-secondary/30 p-3"
                         >
                           <span className="flex h-6 w-6 items-center justify-center rounded-full bg-primary/20 text-xs font-semibold text-primary">
-                            {image.displayOrder}
+                            {index + 1}
                           </span>
                           <span className="flex-1 truncate text-sm text-foreground">
                             {image.fileName}
+                            {index === 0 && <span className="ml-2 text-xs text-muted-foreground">(portada)</span>}
                           </span>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7"
+                            disabled={index === 0}
+                            aria-label="Subir imagen en el orden"
+                            onClick={() => handleMoveImage(index, -1)}
+                          >
+                            <ArrowUp className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7"
+                            disabled={index === list.length - 1}
+                            aria-label="Bajar imagen en el orden"
+                            onClick={() => handleMoveImage(index, 1)}
+                          >
+                            <ArrowDown className="h-4 w-4" />
+                          </Button>
                           <Button
                             variant="ghost"
                             size="icon"
