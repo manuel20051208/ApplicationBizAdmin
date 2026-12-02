@@ -77,7 +77,79 @@
       "label": "foldText()",
       "file_type": "code",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L30",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_sortkey",
+      "label": "SortKey",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L40",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_sortdir",
+      "label": "SortDir",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_segment",
+      "label": "Segment",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L42",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_segments",
+      "label": "SEGMENTS",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L48",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_sort_labels",
+      "label": "SORT_LABELS",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L55",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_sort_presets",
+      "label": "SORT_PRESETS",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L64",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_collator",
+      "label": "collator",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_segmentof",
+      "label": "segmentOf()",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L75",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_clientes_page_downloadcustomerscsv",
+      "label": "downloadCustomersCsv()",
+      "file_type": "code",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L84",
       "_origin": "ast"
     },
     {
@@ -85,7 +157,7 @@
       "label": "Customer",
       "file_type": "code",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L32",
+      "source_location": "L108",
       "_origin": "ast"
     },
     {
@@ -93,7 +165,7 @@
       "label": "ClientMetricSkeleton()",
       "file_type": "code",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L42",
+      "source_location": "L120",
       "_origin": "ast"
     },
     {
@@ -101,7 +173,7 @@
       "label": "ClientesPage()",
       "file_type": "code",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L56",
+      "source_location": "L134",
       "_origin": "ast"
     },
     {
@@ -117,7 +189,7 @@
       "label": "UserProfile",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L59",
+      "source_location": "L63",
       "_origin": "ast"
     },
     {
@@ -125,7 +197,7 @@
       "label": "ProfilePhoto()",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L67",
+      "source_location": "L71",
       "_origin": "ast"
     },
     {
@@ -133,7 +205,7 @@
       "label": "ConfiguracionPage()",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L87",
+      "source_location": "L91",
       "_origin": "ast"
     },
     {
@@ -525,7 +597,7 @@
       "label": "PublicationType",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L36",
+      "source_location": "L35",
       "_origin": "ast"
     },
     {
@@ -533,7 +605,7 @@
       "label": "publicationTypes",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L38",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
@@ -541,7 +613,7 @@
       "label": "getPublicationType()",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L45",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -549,7 +621,7 @@
       "label": "StoreProduct",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L58",
+      "source_location": "L57",
       "_origin": "ast"
     },
     {
@@ -557,7 +629,7 @@
       "label": "mapWithConcurrency()",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L64",
+      "source_location": "L63",
       "_origin": "ast"
     },
     {
@@ -565,7 +637,7 @@
       "label": "TiendaPage()",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L81",
+      "source_location": "L80",
       "_origin": "ast"
     },
     {
@@ -573,7 +645,7 @@
       "label": "TiendaPageContent()",
       "file_type": "code",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L85",
+      "source_location": "L84",
       "_origin": "ast"
     },
     {
@@ -1297,11 +1369,19 @@
       "_origin": "ast"
     },
     {
+      "id": "components_auth_logout_all_card_logoutallbutton",
+      "label": "LogoutAllButton()",
+      "file_type": "code",
+      "source_file": "components/auth/logout-all-card.tsx",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
       "id": "components_auth_logout_all_card_logoutallcard",
       "label": "LogoutAllCard()",
       "file_type": "code",
       "source_file": "components/auth/logout-all-card.tsx",
-      "source_location": "L22",
+      "source_location": "L65",
       "_origin": "ast"
     },
     {
@@ -1433,6 +1513,86 @@
       "_origin": "ast"
     },
     {
+      "id": "components_dashboard_change_password_dialog",
+      "label": "change-password-dialog.tsx",
+      "file_type": "code",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_change_password_dialog_changepassworddialog",
+      "label": "ChangePasswordDialog()",
+      "file_type": "code",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers",
+      "label": "chart-helpers.tsx",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_short",
+      "label": "SHORT",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_full",
+      "label": "FULL",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L8",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_compactcop",
+      "label": "compactCop",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_percent",
+      "label": "percent",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_fullmonth",
+      "label": "fullMonth()",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L14",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_monotonepath",
+      "label": "monotonePath()",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L22",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_chart_helpers_delta",
+      "label": "Delta()",
+      "file_type": "code",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
       "id": "components_dashboard_dashboard_content",
       "label": "dashboard-content.tsx",
       "file_type": "code",
@@ -1445,7 +1605,7 @@
       "label": "RevenueChart",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -1453,7 +1613,7 @@
       "label": "RevenueChartSkeleton()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "_origin": "ast"
     },
     {
@@ -1461,7 +1621,7 @@
       "label": "SPANISH_MONTHS",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -1469,7 +1629,7 @@
       "label": "MONTH_LABELS",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
@@ -1477,7 +1637,7 @@
       "label": "normalizeText()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "_origin": "ast"
     },
     {
@@ -1485,7 +1645,7 @@
       "label": "parseYearMonth()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L59",
+      "source_location": "L60",
       "_origin": "ast"
     },
     {
@@ -1493,7 +1653,7 @@
       "label": "buildMonthlyPoints()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L69",
+      "source_location": "L70",
       "_origin": "ast"
     },
     {
@@ -1501,7 +1661,7 @@
       "label": "RankingEntry",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L99",
+      "source_location": "L100",
       "_origin": "ast"
     },
     {
@@ -1509,7 +1669,7 @@
       "label": "getInitials()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L106",
+      "source_location": "L107",
       "_origin": "ast"
     },
     {
@@ -1517,7 +1677,7 @@
       "label": "RankingCard()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L115",
+      "source_location": "L120",
       "_origin": "ast"
     },
     {
@@ -1525,7 +1685,7 @@
       "label": "DashboardContent()",
       "file_type": "code",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L195",
+      "source_location": "L211",
       "_origin": "ast"
     },
     {
@@ -1833,19 +1993,43 @@
       "_origin": "ast"
     },
     {
-      "id": "components_dashboard_revenue_chart_chartvariant",
-      "label": "ChartVariant",
-      "file_type": "code",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L13",
-      "_origin": "ast"
-    },
-    {
       "id": "components_dashboard_revenue_chart_revenuechart",
       "label": "RevenueChart()",
       "file_type": "code",
       "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L15",
+      "source_location": "L20",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_settings_list",
+      "label": "settings-list.tsx",
+      "file_type": "code",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_settings_list_settingslist",
+      "label": "SettingsList()",
+      "file_type": "code",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_settings_list_settingrowprops",
+      "label": "SettingRowProps",
+      "file_type": "code",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_dashboard_settings_list_settingrow",
+      "label": "SettingRow()",
+      "file_type": "code",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L32",
       "_origin": "ast"
     },
     {
@@ -1861,15 +2045,15 @@
       "label": "StatCardProps",
       "file_type": "code",
       "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L5",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
-      "id": "components_dashboard_stat_card_statcardskeleton",
-      "label": "StatCardSkeleton()",
+      "id": "components_dashboard_stat_card_sparkline",
+      "label": "Sparkline()",
       "file_type": "code",
       "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L14",
+      "source_location": "L23",
       "_origin": "ast"
     },
     {
@@ -1877,7 +2061,7 @@
       "label": "StatCard()",
       "file_type": "code",
       "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L33",
+      "source_location": "L51",
       "_origin": "ast"
     },
     {
@@ -2349,7 +2533,23 @@
       "label": "RADIUS_OPTIONS",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L12",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_mode_options",
+      "label": "MODE_OPTIONS",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_kmformat",
+      "label": "kmFormat",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L36",
       "_origin": "ast"
     },
     {
@@ -2357,7 +2557,23 @@
       "label": "fmtKm()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L14",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_fmtmin",
+      "label": "fmtMin()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L40",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_seestore",
+      "label": "SeeStore",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L49",
       "_origin": "ast"
     },
     {
@@ -2365,7 +2581,39 @@
       "label": "StoreAvatar()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L16",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_segmented",
+      "label": "Segmented()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_fitroute",
+      "label": "FitRoute()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L98",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_stoppin",
+      "label": "StopPin()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L122",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_stores_routesummary",
+      "label": "routeSummary()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L131",
       "_origin": "ast"
     },
     {
@@ -2373,7 +2621,7 @@
       "label": "NearbyStores()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L34",
+      "source_location": "L144",
       "_origin": "ast"
     },
     {
@@ -5109,7 +5357,7 @@
       "label": "fetchJson()",
       "file_type": "code",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L190",
+      "source_location": "L194",
       "_origin": "ast"
     },
     {
@@ -5429,7 +5677,7 @@
       "label": "updateStoredUser()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L221",
+      "source_location": "L228",
       "_origin": "ast"
     },
     {
@@ -5437,7 +5685,7 @@
       "label": "clearAuthSession()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L228",
+      "source_location": "L239",
       "_origin": "ast"
     },
     {
@@ -5445,7 +5693,7 @@
       "label": "revokeServerSession()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L243",
+      "source_location": "L254",
       "_origin": "ast"
     },
     {
@@ -5453,7 +5701,7 @@
       "label": "logout()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L260",
+      "source_location": "L271",
       "_origin": "ast"
     },
     {
@@ -5461,7 +5709,7 @@
       "label": "saveAuthSession()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L276",
+      "source_location": "L287",
       "_origin": "ast"
     },
     {
@@ -5469,7 +5717,7 @@
       "label": "getLoginRedirectPath()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L346",
+      "source_location": "L357",
       "_origin": "ast"
     },
     {
@@ -5477,7 +5725,7 @@
       "label": "handleSessionExpired()",
       "file_type": "code",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L350",
+      "source_location": "L361",
       "_origin": "ast"
     },
     {
@@ -5641,11 +5889,19 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_format_todate",
+      "label": "toDate()",
+      "file_type": "code",
+      "source_file": "lib/format.ts",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_format_formatdate",
       "label": "formatDate()",
       "file_type": "code",
       "source_file": "lib/format.ts",
-      "source_location": "L11",
+      "source_location": "L30",
       "_origin": "ast"
     },
     {
@@ -5653,7 +5909,7 @@
       "label": "formatRelativeDate()",
       "file_type": "code",
       "source_file": "lib/format.ts",
-      "source_location": "L40",
+      "source_location": "L59",
       "_origin": "ast"
     },
     {
@@ -6405,7 +6661,7 @@
       "label": "EmailNotVerifiedError",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L62",
+      "source_location": "L64",
       "_origin": "ast"
     },
     {
@@ -6413,7 +6669,7 @@
       "label": ".constructor()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L65",
+      "source_location": "L67",
       "_origin": "ast"
     },
     {
@@ -6421,7 +6677,7 @@
       "label": "RegisterAdminPayload",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L72",
+      "source_location": "L74",
       "_origin": "ast"
     },
     {
@@ -6429,7 +6685,7 @@
       "label": "RegisterClientPayload",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L80",
+      "source_location": "L82",
       "_origin": "ast"
     },
     {
@@ -6437,7 +6693,7 @@
       "label": "register()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L88",
+      "source_location": "L90",
       "_origin": "ast"
     },
     {
@@ -6445,7 +6701,7 @@
       "label": "loginAndSave()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L107",
+      "source_location": "L109",
       "_origin": "ast"
     },
     {
@@ -6453,7 +6709,7 @@
       "label": "registerAndSave()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L122",
+      "source_location": "L124",
       "_origin": "ast"
     },
     {
@@ -6461,7 +6717,7 @@
       "label": "readAuthMessage()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L139",
+      "source_location": "L141",
       "_origin": "ast"
     },
     {
@@ -6469,7 +6725,7 @@
       "label": "requestPasswordReset()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "_origin": "ast"
     },
     {
@@ -6477,7 +6733,7 @@
       "label": "resetPassword()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L164",
+      "source_location": "L166",
       "_origin": "ast"
     },
     {
@@ -6485,7 +6741,7 @@
       "label": "verifyEmail()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L183",
+      "source_location": "L185",
       "_origin": "ast"
     },
     {
@@ -6493,7 +6749,7 @@
       "label": "resendVerification()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L200",
+      "source_location": "L202",
       "_origin": "ast"
     },
     {
@@ -6501,7 +6757,7 @@
       "label": "logoutAllDevices()",
       "file_type": "code",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L217",
+      "source_location": "L219",
       "_origin": "ast"
     },
     {
@@ -7945,6 +8201,118 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_storeservice_travelmode",
+      "label": "TravelMode",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storerouteoption",
+      "label": "StoreRouteOption",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L50",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storeroutecomparison",
+      "label": "StoreRouteComparison",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L68",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storeroute",
+      "label": "StoreRoute",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L76",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storerouteerror",
+      "label": "StoreRouteError",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L90",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storerouteerror_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L91",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_route_error_messages",
+      "label": "ROUTE_ERROR_MESSAGES",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L97",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_comparestoreroutes",
+      "label": "compareStoreRoutes()",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L108",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_fetchstoreroute",
+      "label": "fetchStoreRoute()",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L124",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_trip_max_stores",
+      "label": "TRIP_MAX_STORES",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L142",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storetripstop",
+      "label": "StoreTripStop",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L144",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_storetrip",
+      "label": "StoreTrip",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L160",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_trip_error_messages",
+      "label": "TRIP_ERROR_MESSAGES",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L172",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_storeservice_fetchstoretrip",
+      "label": "fetchStoreTrip()",
+      "file_type": "code",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L182",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_social_proof",
       "label": "social-proof.ts",
       "file_type": "code",
@@ -9325,7 +9693,7 @@
     },
     {
       "source": "app_clientes_page",
-      "target": "ref_sonner",
+      "target": "ref_next_link",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -9336,12 +9704,23 @@
     },
     {
       "source": "app_clientes_page",
-      "target": "lib_services_clientservice",
+      "target": "ref_sonner",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
       "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "lib_services_clientservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9352,7 +9731,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9363,7 +9742,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9374,7 +9753,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9385,7 +9764,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9396,7 +9775,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9407,7 +9786,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9418,7 +9797,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L7",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "lib_format_todate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9429,7 +9819,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9440,7 +9830,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9451,7 +9841,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L8",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9462,7 +9852,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9473,7 +9863,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L9",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9484,7 +9874,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9495,7 +9885,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L10",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9506,7 +9896,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9517,7 +9907,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9528,7 +9918,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9539,7 +9929,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9550,7 +9940,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9561,7 +9951,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9572,7 +9962,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9583,7 +9973,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9594,7 +9984,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9605,7 +9995,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9616,7 +10006,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L14",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9627,7 +10017,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9638,7 +10028,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9649,7 +10039,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9660,7 +10050,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9671,7 +10061,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9682,7 +10072,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9693,7 +10083,73 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L15",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select_select",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select_selectcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select_selectitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select_selecttrigger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "components_ui_select_selectvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9704,7 +10160,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L23",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9715,7 +10171,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L24",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9726,7 +10182,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L24",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9737,7 +10193,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L26",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9748,7 +10204,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L26",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9759,7 +10215,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L27",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9770,7 +10226,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L27",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9781,7 +10237,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L27",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9792,7 +10248,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L27",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9802,23 +10258,33 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L30",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "app_clientes_page",
-      "target": "app_clientes_page_customer",
+      "target": "app_clientes_page_sortkey",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L32",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "app_clientes_page",
-      "target": "app_clientes_page_clientmetricskeleton",
+      "target": "app_clientes_page_sortdir",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_segment",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
@@ -9828,11 +10294,102 @@
     },
     {
       "source": "app_clientes_page",
+      "target": "app_clientes_page_segments",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L48",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_sort_labels",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_sort_presets",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L64",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_collator",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_segmentof",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_downloadcustomerscsv",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_customer",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
+      "target": "app_clientes_page_clientmetricskeleton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page",
       "target": "app_clientes_page_clientespage",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L56",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page_clientespage",
+      "target": "app_clientes_page_segmentof",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -9843,7 +10400,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L115",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page_clientespage",
+      "target": "app_clientes_page_downloadcustomerscsv",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L386",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10393,7 +10961,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10404,7 +10972,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10415,7 +10983,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10426,7 +10994,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10437,18 +11005,95 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "app_configuracion_page",
-      "target": "components_auth_logout_all_card_logoutallcard",
+      "target": "components_auth_logout_all_card_logoutallbutton",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L53",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_dashboard_change_password_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_dashboard_change_password_dialog_changepassworddialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_dashboard_settings_list",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_dashboard_settings_list_settingslist",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_dashboard_settings_list_settingrow",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_ui_badge",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L57",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_ui_badge_badge",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10459,7 +11104,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L54",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10470,7 +11115,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L54",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10481,7 +11126,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L55",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10492,7 +11137,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L55",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10503,18 +11148,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L55",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page",
-      "target": "lib_auth_session_logout",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L55",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10525,7 +11159,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10536,7 +11170,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10547,18 +11181,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page",
-      "target": "lib_services_adminservice_changeadminpassword",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10569,7 +11192,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10580,7 +11203,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10591,7 +11214,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10602,7 +11225,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L57",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10613,7 +11236,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L57",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10623,7 +11246,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L59",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10633,7 +11256,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L67",
+      "source_location": "L71",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -10643,7 +11266,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L87",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15124,34 +15747,12 @@
     },
     {
       "source": "app_portal_page",
-      "target": "lib_services_storeservice",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/portal/page.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_portal_page",
-      "target": "lib_services_storeservice_nearbystore",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "app/portal/page.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_portal_page",
       "target": "ref_next_image",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L6",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15162,7 +15763,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L7",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15173,7 +15774,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L8",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15184,7 +15785,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L14",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15195,7 +15796,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L16",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15206,7 +15807,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L16",
+      "source_location": "L15",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15217,7 +15818,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L17",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15228,7 +15829,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L17",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15239,7 +15840,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L17",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15250,7 +15851,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L18",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15261,7 +15862,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L18",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15272,7 +15873,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L19",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15283,7 +15884,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L19",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15294,7 +15895,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15305,7 +15906,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15316,7 +15917,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15327,7 +15928,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15338,7 +15939,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15349,7 +15950,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15360,7 +15961,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L20",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15371,7 +15972,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15382,7 +15983,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15393,7 +15994,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15404,7 +16005,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15415,7 +16016,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15426,7 +16027,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L28",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15437,7 +16038,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L29",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15448,7 +16049,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L29",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15459,7 +16060,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L30",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15470,7 +16071,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L30",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15481,7 +16082,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L31",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15492,7 +16093,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L31",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15503,7 +16104,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L32",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15514,7 +16115,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L32",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15525,7 +16126,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L33",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15536,7 +16137,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L33",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15547,7 +16148,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L34",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15558,7 +16159,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L34",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15568,7 +16169,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L36",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15578,7 +16179,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L38",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15588,7 +16189,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L45",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15598,7 +16199,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L58",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15608,7 +16209,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L64",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15618,7 +16219,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L81",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15628,7 +16229,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L85",
+      "source_location": "L84",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15639,7 +16240,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L174",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15651,7 +16252,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L191",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -15662,7 +16263,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L273",
+      "source_location": "L272",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -19469,7 +20070,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L311",
+      "source_location": "L317",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -20754,11 +21355,21 @@
     },
     {
       "source": "components_auth_logout_all_card",
-      "target": "components_auth_logout_all_card_logoutallcard",
+      "target": "components_auth_logout_all_card_logoutallbutton",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/auth/logout-all-card.tsx",
       "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_auth_logout_all_card",
+      "target": "components_auth_logout_all_card_logoutallcard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/auth/logout-all-card.tsx",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21642,6 +22253,317 @@
       "_origin": "ast"
     },
     {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialogcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialogdescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialogheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialogtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_ui_dialog_dialogtrigger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "lib_services_authservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "lib_auth_session_logout",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "lib_services_adminservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "lib_services_adminservice_changeadminpassword",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog",
+      "target": "components_dashboard_change_password_dialog_changepassworddialog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_short",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_full",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_compactcop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_percent",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_fullmonth",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_monotonepath",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers",
+      "target": "components_dashboard_chart_helpers_delta",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_dashboard_dashboard_content",
       "target": "ref_react",
       "relation": "imports_from",
@@ -21841,12 +22763,45 @@
     },
     {
       "source": "components_dashboard_dashboard_content",
-      "target": "components_dashboard_recent_sales_table",
+      "target": "components_dashboard_chart_helpers",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
       "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_dashboard_content",
+      "target": "components_dashboard_chart_helpers_delta",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/dashboard-content.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_dashboard_content",
+      "target": "components_dashboard_chart_helpers_fullmonth",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/dashboard-content.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_dashboard_content",
+      "target": "components_dashboard_recent_sales_table",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/dashboard-content.tsx",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21857,7 +22812,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L11",
+      "source_location": "L12",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21868,7 +22823,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21879,7 +22834,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L12",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21890,7 +22845,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21901,7 +22856,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21912,7 +22867,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21923,7 +22878,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21934,7 +22889,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21945,7 +22900,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21956,7 +22911,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21967,7 +22922,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L13",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21978,7 +22933,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -21989,7 +22944,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L22",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22000,7 +22955,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22011,7 +22966,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22022,7 +22977,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22033,7 +22988,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L23",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22043,7 +22998,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22053,7 +23008,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L33",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22063,7 +23018,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22073,7 +23028,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22083,7 +23038,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L54",
+      "source_location": "L55",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22093,7 +23048,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L59",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22103,7 +23058,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L69",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22113,7 +23068,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L99",
+      "source_location": "L100",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22123,7 +23078,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22133,7 +23088,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L115",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22143,7 +23098,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L195",
+      "source_location": "L211",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22154,7 +23109,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L71",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22165,7 +23120,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L78",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22176,7 +23131,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L177",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22187,7 +23142,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L219",
+      "source_location": "L235",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -22199,7 +23154,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L289",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23525,8 +24480,52 @@
     },
     {
       "source": "components_dashboard_revenue_chart",
-      "target": "ref_next_themes",
+      "target": "components_dashboard_chart_helpers",
       "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "components_dashboard_chart_helpers_compactcop",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "components_dashboard_chart_helpers_delta",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "components_dashboard_chart_helpers_fullmonth",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "components_dashboard_chart_helpers_monotonepath",
+      "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/revenue-chart.tsx",
@@ -23569,17 +24568,6 @@
     },
     {
       "source": "components_dashboard_revenue_chart",
-      "target": "components_ui_card_carddescription",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L5",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
       "target": "components_ui_card_cardheader",
       "relation": "imports",
       "context": "import",
@@ -23597,6 +24585,28 @@
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/revenue-chart.tsx",
       "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23607,7 +24617,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L6",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23618,61 +24628,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L6",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
-      "target": "components_dashboard_mono_rounded_charts",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
       "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
-      "target": "components_dashboard_mono_rounded_charts_monoroundedbarchart",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
-      "target": "components_dashboard_mono_rounded_charts_monoroundedcomposedchart",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
-      "target": "components_dashboard_mono_rounded_charts_monoroundedlinechart",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L7",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_revenue_chart",
-      "target": "components_dashboard_revenue_chart_chartvariant",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23682,90 +24638,87 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/revenue-chart.tsx",
-      "source_location": "L15",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "components_dashboard_stat_card",
-      "target": "components_ui_card",
+      "source": "components_dashboard_settings_list",
+      "target": "ref_react",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
+      "source_file": "components/dashboard/settings-list.tsx",
       "source_location": "L1",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "components_dashboard_stat_card",
-      "target": "components_ui_card_card",
-      "relation": "imports",
+      "source": "components_dashboard_settings_list",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L1",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L2",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "components_dashboard_stat_card",
-      "target": "components_ui_card_cardcontent",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_stat_card",
-      "target": "components_ui_card_cardheader",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_stat_card",
-      "target": "components_ui_card_cardtitle",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L1",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "components_dashboard_stat_card",
+      "source": "components_dashboard_settings_list",
       "target": "lib_utils",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L2",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
-      "source": "components_dashboard_stat_card",
+      "source": "components_dashboard_settings_list",
       "target": "lib_utils_cn",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L2",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_settings_list",
+      "target": "components_dashboard_settings_list_settingslist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_settings_list",
+      "target": "components_dashboard_settings_list_settingrowprops",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_settings_list",
+      "target": "components_dashboard_settings_list_settingrow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "components_dashboard_stat_card",
-      "target": "ref_lucide_react",
+      "target": "ref_react",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -23776,8 +24729,20 @@
     },
     {
       "source": "components_dashboard_stat_card",
-      "target": "components_dashboard_stat_card_statcardprops",
-      "relation": "contains",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_stat_card",
+      "target": "components_ui_card",
+      "relation": "imports_from",
+      "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/stat-card.tsx",
       "source_location": "L5",
@@ -23786,11 +24751,54 @@
     },
     {
       "source": "components_dashboard_stat_card",
-      "target": "components_dashboard_stat_card_statcardskeleton",
+      "target": "components_ui_card_card",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_stat_card",
+      "target": "components_dashboard_chart_helpers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_stat_card",
+      "target": "components_dashboard_chart_helpers_monotonepath",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_stat_card",
+      "target": "components_dashboard_stat_card_statcardprops",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L14",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_stat_card",
+      "target": "components_dashboard_stat_card_sparkline",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23800,7 +24808,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L33",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26844,12 +27852,34 @@
     },
     {
       "source": "components_portal_nearby_stores",
-      "target": "components_ui_button",
+      "target": "components_ui_badge",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
       "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_ui_badge_badge",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26860,7 +27890,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L5",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_ui_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_ui_switch_switch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26871,7 +27923,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26882,7 +27934,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26893,7 +27945,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26904,7 +27956,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26915,7 +27967,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26926,7 +27978,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26937,7 +27989,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_ui_map_usemap",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26948,7 +28011,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26959,7 +28022,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26970,7 +28033,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26981,7 +28044,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26992,7 +28055,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27003,7 +28066,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L8",
+      "source_location": "L10",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27014,18 +28077,51 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "components_portal_nearby_stores",
-      "target": "lib_services_storeservice_fetchnearbystores",
+      "target": "lib_services_storeservice_trip_max_stores",
       "relation": "imports",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_comparestoreroutes",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_fetchstoreroute",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_fetchstoretrip",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27036,7 +28132,62 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_storeroute",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_storetrip",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_storeroutecomparison",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_storerouteoption",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "lib_services_storeservice_travelmode",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27047,7 +28198,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L10",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27058,7 +28209,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L10",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27068,7 +28219,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L12",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_mode_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_kmformat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L36",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27078,7 +28249,27 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L14",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_fmtmin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L40",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_seestore",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27088,7 +28279,47 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L16",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_segmented",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L65",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_fitroute",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L98",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_stoppin",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_stores_routesummary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27098,7 +28329,51 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L34",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_routesummary",
+      "target": "components_portal_nearby_stores_fmtkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_routesummary",
+      "target": "components_portal_nearby_stores_fmtmin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_nearbystores",
+      "target": "components_portal_nearby_stores_fmtmin",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L289",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_nearbystores",
+      "target": "components_portal_nearby_stores_routesummary",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L370",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27109,7 +28384,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L149",
+      "source_location": "L406",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34030,7 +35305,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L190",
+      "source_location": "L194",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34108,7 +35383,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/api/httpClient.ts",
-      "source_location": "L194",
+      "source_location": "L198",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34633,7 +35908,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L221",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34643,7 +35918,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L228",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34653,7 +35928,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L243",
+      "source_location": "L254",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34663,7 +35938,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L260",
+      "source_location": "L271",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34673,7 +35948,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L276",
+      "source_location": "L287",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34683,7 +35958,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L346",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34693,7 +35968,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L350",
+      "source_location": "L361",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34869,7 +36144,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L222",
+      "source_location": "L234",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34880,7 +36155,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L225",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34891,7 +36166,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L234",
+      "source_location": "L245",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34902,7 +36177,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L262",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34913,7 +36188,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L262",
+      "source_location": "L273",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34924,7 +36199,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L264",
+      "source_location": "L275",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34935,7 +36210,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L265",
+      "source_location": "L276",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34946,7 +36221,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L265",
+      "source_location": "L276",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34957,7 +36232,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L266",
+      "source_location": "L277",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34968,7 +36243,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L273",
+      "source_location": "L284",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34979,7 +36254,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L307",
+      "source_location": "L318",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34990,7 +36265,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L334",
+      "source_location": "L345",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35001,7 +36276,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L335",
+      "source_location": "L346",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35012,7 +36287,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L339",
+      "source_location": "L350",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35023,7 +36298,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L351",
+      "source_location": "L362",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35034,7 +36309,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/auth/session.ts",
-      "source_location": "L356",
+      "source_location": "L367",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35255,11 +36530,21 @@
     },
     {
       "source": "lib_format",
+      "target": "lib_format_todate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/format.ts",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_format",
       "target": "lib_format_formatdate",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/format.ts",
-      "source_location": "L11",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -35269,7 +36554,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/format.ts",
-      "source_location": "L40",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36932,7 +38217,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L62",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36942,7 +38227,7 @@
       "relation": "method",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L65",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36952,7 +38237,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L72",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36962,7 +38247,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L80",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36972,7 +38257,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L88",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36982,7 +38267,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L107",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -36992,7 +38277,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L122",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37002,7 +38287,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L139",
+      "source_location": "L141",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37012,7 +38297,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L148",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37022,7 +38307,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L164",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37032,7 +38317,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L183",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37042,7 +38327,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L200",
+      "source_location": "L202",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37052,7 +38337,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L217",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37064,7 +38349,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L49",
+      "source_location": "L51",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37076,7 +38361,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L100",
+      "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37087,7 +38372,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L112",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37098,7 +38383,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L127",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37110,7 +38395,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L140",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37121,7 +38406,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L155",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37132,7 +38417,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L172",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37143,7 +38428,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L191",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37154,7 +38439,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L207",
+      "source_location": "L209",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37166,7 +38451,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L220",
+      "source_location": "L222",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37178,7 +38463,7 @@
       "deferred": true,
       "confidence": "EXTRACTED",
       "source_file": "lib/services/authService.ts",
-      "source_location": "L225",
+      "source_location": "L227",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40183,6 +41468,146 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_travelmode",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storerouteoption",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storeroutecomparison",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L68",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storeroute",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L76",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storerouteerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L90",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_storerouteerror",
+      "target": "lib_services_storeservice_storerouteerror_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L91",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_route_error_messages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_comparestoreroutes",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_fetchstoreroute",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_trip_max_stores",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storetripstop",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_storetrip",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L160",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_trip_error_messages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice",
+      "target": "lib_services_storeservice_fetchstoretrip",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L182",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_social_proof",
       "target": "lib_social_proof_hash",
       "relation": "contains",
@@ -40286,7 +41711,7 @@
     },
     {
       "source": "next_env_d",
-      "target": "next_dev_types_routes_d",
+      "target": "next_types_routes_d",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -41699,6 +43124,17 @@
       "_origin": "ast"
     },
     {
+      "source": "app_clientes_page_downloadcustomerscsv",
+      "target": "lib_format_formatdate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "app_forgot_password_page_forgotpasswordform",
       "target": "lib_services_authservice_requestpasswordreset",
       "relation": "calls",
@@ -41771,7 +43207,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L92",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41782,7 +43218,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L93",
+      "source_location": "L92",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41793,7 +43229,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L150",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41804,7 +43240,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L167",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41815,7 +43251,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L420",
+      "source_location": "L419",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -41826,7 +43262,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L750",
+      "source_location": "L749",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42018,13 +43454,24 @@
       "_origin": "ast"
     },
     {
+      "source": "components_dashboard_stat_card_sparkline",
+      "target": "components_dashboard_chart_helpers_monotonepath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/stat-card.tsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_nearby_stores_storeavatar",
       "target": "lib_services_adminservice_getprofilephotourl",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L17",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42035,7 +43482,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L21",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_segmented",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_fitroute",
+      "target": "components_ui_map_usemap",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43421,7 +44890,7 @@
       "context": "type",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L58",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43432,7 +44901,7 @@
       "context": "field",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/page.tsx",
-      "source_location": "L59",
+      "source_location": "L58",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43697,7 +45166,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L58",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43709,7 +45178,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L162",
+      "source_location": "L312",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43721,7 +45190,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L293",
+      "source_location": "L513",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43733,7 +45202,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/clientes/page.tsx",
-      "source_location": "L295",
+      "source_location": "L515",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43745,7 +45214,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L99",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43757,7 +45226,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L108",
+      "source_location": "L112",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43769,7 +45238,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L120",
+      "source_location": "L124",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43781,7 +45250,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L132",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43793,7 +45262,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L150",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43805,7 +45274,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L161",
+      "source_location": "L165",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43817,31 +45286,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L171",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page_configuracionpage",
-      "target": "lib_services_adminservice_changeadminpassword",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L249",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "app_configuracion_page_configuracionpage",
-      "target": "lib_auth_session_logout",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "app/configuracion/page.tsx",
-      "source_location": "L252",
+      "source_location": "L175",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43853,7 +45298,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L266",
+      "source_location": "L230",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43865,7 +45310,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L391",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43877,7 +45322,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L461",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43889,7 +45334,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L464",
+      "source_location": "L428",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45401,7 +46846,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L186",
+      "source_location": "L192",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45413,7 +46858,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L293",
+      "source_location": "L299",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45425,7 +46870,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L299",
+      "source_location": "L305",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45437,7 +46882,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L301",
+      "source_location": "L307",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45449,7 +46894,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/ventas/page.tsx",
-      "source_location": "L314",
+      "source_location": "L320",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45562,14 +47007,14 @@
       "_origin": "ast"
     },
     {
-      "source": "components_auth_logout_all_card_logoutallcard",
+      "source": "components_auth_logout_all_card_logoutallbutton",
       "target": "lib_services_authservice_logoutalldevices",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/auth/logout-all-card.tsx",
-      "source_location": "L28",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45742,6 +47187,30 @@
       "_origin": "ast"
     },
     {
+      "source": "components_dashboard_change_password_dialog_changepassworddialog",
+      "target": "lib_services_adminservice_changeadminpassword",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L61",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_change_password_dialog_changepassworddialog",
+      "target": "lib_auth_session_logout",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/change-password-dialog.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_dashboard_dashboard_content_dashboardcontent",
       "target": "lib_api_apicache_cachedfetch",
       "relation": "calls",
@@ -45749,7 +47218,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L275",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45761,7 +47230,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L275",
+      "source_location": "L291",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45773,7 +47242,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L276",
+      "source_location": "L292",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45785,7 +47254,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L277",
+      "source_location": "L293",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45797,7 +47266,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L301",
+      "source_location": "L317",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45809,7 +47278,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L308",
+      "source_location": "L326",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45821,7 +47290,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L330",
+      "source_location": "L348",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45833,7 +47302,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L383",
+      "source_location": "L401",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_dashboard_content_dashboardcontent",
+      "target": "components_dashboard_chart_helpers_fullmonth",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/dashboard-content.tsx",
+      "source_location": "L404",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45946,14 +47427,50 @@
       "_origin": "ast"
     },
     {
-      "source": "components_dashboard_stat_card_statcard",
+      "source": "components_dashboard_revenue_chart_revenuechart",
+      "target": "components_dashboard_chart_helpers_monotonepath",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart_revenuechart",
+      "target": "components_dashboard_chart_helpers_fullmonth",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L124",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_revenue_chart_revenuechart",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/revenue-chart.tsx",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_settings_list_settingslist",
       "target": "lib_utils_cn",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
-      "source_file": "components/dashboard/stat-card.tsx",
-      "source_location": "L50",
+      "source_file": "components/dashboard/settings-list.tsx",
+      "source_location": "L13",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46343,25 +47860,37 @@
     },
     {
       "source": "components_portal_nearby_stores_nearbystores",
-      "target": "lib_services_storeservice_fetchnearbystores",
+      "target": "lib_services_storeservice_comparestoreroutes",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L55",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "components_portal_nearby_stores_nearbystores",
-      "target": "lib_utils_cn",
+      "target": "lib_services_storeservice_fetchstoreroute",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L110",
+      "source_location": "L205",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_nearbystores",
+      "target": "lib_services_storeservice_fetchstoretrip",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L225",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46373,7 +47902,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L128",
+      "source_location": "L327",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_nearbystores",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L510",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47201,7 +48742,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L93",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47213,7 +48754,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L113",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47225,7 +48766,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L129",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47237,7 +48778,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L149",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47249,7 +48790,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L165",
+      "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47261,7 +48802,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L184",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47273,7 +48814,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L201",
+      "source_location": "L203",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47285,7 +48826,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L218",
+      "source_location": "L220",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47297,7 +48838,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
-      "source_location": "L226",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48670,6 +50211,102 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_storeservice_comparestoreroutes",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_comparestoreroutes",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L116",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_fetchstoreroute",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_fetchstoreroute",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_fetchstoretrip",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_storeservice_fetchstoretrip",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/storeService.ts",
+      "source_location": "L196",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page_clientespage",
+      "target": "app_clientes_page_sort_presets",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L244",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_clientes_page_clientespage",
+      "target": "app_clientes_page_segments",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "app/clientes/page.tsx",
+      "source_location": "L245",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "app_inventario_page_inventariopage",
       "target": "lib_api_apicache_cache_keys",
       "relation": "references",
@@ -48701,7 +50338,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/page.tsx",
-      "source_location": "L237",
+      "source_location": "L236",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48726,6 +50363,30 @@
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
       "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_chart_helpers_fullmonth",
+      "target": "components_dashboard_chart_helpers_short",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/chart-helpers.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores_nearbystores",
+      "target": "components_portal_nearby_stores_mode_options",
+      "relation": "references",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L260",
       "weight": 1.0,
       "_origin": "ast"
     },

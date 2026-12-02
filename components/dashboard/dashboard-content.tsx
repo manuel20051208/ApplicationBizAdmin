@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { DateRangePicker, formatIsoRange, type IsoDateRange } from "./date-range-picker"
 import { StatCard } from "./stat-card"
+import { Delta, fullMonth } from "./chart-helpers"
 import { RecentSalesTable } from "./recent-sales-table"
 import { formatCurrency } from "@/lib/format"
 import {
@@ -35,7 +36,7 @@ function RevenueChartSkeleton() {
     <Card className="h-full min-h-[160px] border-border bg-card/60 py-4 backdrop-blur-md">
       <CardHeader>
         <CardTitle className="text-lg font-semibold text-foreground">
-          Resumen de Ingresos
+          Ingresos por mes
         </CardTitle>
         <CardDescription>
           Ingresos mensuales por mes
@@ -112,80 +113,95 @@ function getInitials(name: string) {
     .join("") || "?"
 }
 
-function RankingCard({ title, description, icon: Icon, entries, loading, emptyMessage }: {
+/**
+ * Ranking en barras: cada fila es el nombre + una barra proporcional a sus compras (la más alta = 100%).
+ * Se lee de un vistazo quién va primero y por cuánto, cosa que el podio no decía.
+ */
+function RankingCard({ title, description, icon: Icon, entries, loading, emptyMessage, showAvatar }: {
   title: string
   description: string
   icon: typeof Users
   entries: RankingEntry[]
   loading: boolean
   emptyMessage: string
+  showAvatar?: boolean
 }) {
-  const podium = entries.slice(0, 3)
-  const podiumOrder = podium.length === 3 ? [podium[1], podium[0], podium[2]] : podium
-  const rankStyles = [
-    "order-2 min-h-36",
-    "order-1 min-h-28",
-    "order-3 min-h-24",
-  ]
+  const rows = entries.slice(0, 5)
+  const max = Math.max(1, ...rows.map((e) => e.quantity))
+  const total = rows.reduce((sum, e) => sum + e.quantity, 0)
 
   return (
-    <Card className="h-full border-border bg-card/60 backdrop-blur-md">
-      <CardHeader className="pb-3">
-        <CardTitle className="flex items-center gap-2 text-lg font-semibold text-foreground">
-          <Icon className="size-5 text-primary" />
+    <Card className="h-full gap-4 border-border bg-card/60">
+      <CardHeader className="pb-0">
+        <CardTitle className="flex items-center gap-2 text-base font-semibold text-foreground">
+          <Icon className="size-4 text-muted-foreground" aria-hidden="true" />
           {title}
         </CardTitle>
         <CardDescription>{description}</CardDescription>
       </CardHeader>
       <CardContent>
         {loading ? (
-          <div className="space-y-3">
+          <div className="space-y-5">
             {[1, 2, 3].map((rank) => (
-              <div key={rank} className="flex items-center gap-3">
-                <div className="size-8 animate-pulse rounded-full bg-muted/60" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-3 w-28 animate-pulse rounded bg-muted/60" />
-                  <div className="h-2 w-20 animate-pulse rounded bg-muted/40" />
+              <div key={rank} className="space-y-2">
+                <div className="flex justify-between">
+                  <div className="h-3 w-32 animate-pulse rounded bg-muted/60" />
+                  <div className="h-3 w-10 animate-pulse rounded bg-muted/50" />
                 </div>
-                <div className="h-3 w-12 animate-pulse rounded bg-muted/50" />
+                <div className="h-2 animate-pulse rounded-full bg-muted/40" />
               </div>
             ))}
           </div>
-        ) : entries.length === 0 ? (
+        ) : rows.length === 0 ? (
           <div className="flex min-h-32 flex-col items-center justify-center text-center">
-            <Icon className="mb-2 size-8 text-muted-foreground/40" />
+            <Icon className="mb-2 size-8 text-muted-foreground/40" aria-hidden="true" />
             <p className="text-sm font-medium text-foreground">Sin datos disponibles</p>
-            <p className="mt-1 max-w-52 text-xs text-muted-foreground">
-              {emptyMessage}
-            </p>
+            <p className="mt-1 max-w-52 text-xs text-muted-foreground">{emptyMessage}</p>
           </div>
         ) : (
-          <div className="relative grid min-h-56 grid-cols-3 items-end gap-2 overflow-hidden rounded-2xl border border-border/70 bg-card/30 px-2 pb-0 pt-8 shadow-inner sm:px-6">
-            <div className="pointer-events-none absolute inset-x-8 top-5 h-20 rounded-full bg-primary/10 blur-3xl" />
-            {podiumOrder.map((entry, position) => {
-              const rank = podium.length === 3 ? [2, 1, 3][position] : position + 1
-              const pedestalHeight = rank === 1 ? "h-28" : rank === 2 ? "h-20" : "h-16"
-              const pedestalStyle = rank === 1
-                ? "from-primary/40 to-primary/20"
-                : rank === 2
-                  ? "from-primary/25 to-primary/10"
-                  : "from-primary/20 to-primary/5"
+          <ol className="space-y-4">
+            {rows.map((entry, index) => {
+              const first = index === 0
+              const share = total > 0 ? Math.round((entry.quantity / total) * 100) : 0
               return (
-                <div key={entry.id} className={`relative z-10 flex flex-col items-center justify-end text-center ${rankStyles[rank - 1] || ""}`}>
-                  <div className="mb-2 flex min-h-16 flex-col items-center justify-end">
-                    <div className="relative flex size-12 items-center justify-center rounded-full border-2 border-primary/30 bg-primary/10 text-sm font-black text-primary shadow-lg shadow-primary/10">
+                <li key={entry.id} className="flex items-center gap-3">
+                  <span
+                    className={`flex size-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold tabular-nums ${first ? "bg-primary text-primary-foreground" : "border border-border text-muted-foreground"}`}
+                  >
+                    <span className="sr-only">Puesto </span>
+                    {index + 1}
+                  </span>
+                  {showAvatar && (
+                    <span className="hidden size-8 shrink-0 items-center justify-center rounded-full bg-muted text-[11px] font-semibold text-foreground sm:flex" aria-hidden="true">
                       {getInitials(entry.name)}
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-baseline justify-between gap-3">
+                      <p className={`truncate text-sm text-foreground ${first ? "font-semibold" : "font-medium"}`} title={entry.name}>
+                        {entry.name}
+                      </p>
+                      <p className="shrink-0 text-sm tabular-nums text-foreground">
+                        {entry.quantity.toLocaleString("es-CO")}
+                        <span className="ml-1 text-xs text-muted-foreground">{entry.quantity === 1 ? "compra" : "compras"}</span>
+                      </p>
+                    </div>
+                    <div className="mt-1.5 flex items-center gap-2">
+                      <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-muted" aria-hidden="true">
+                        <div
+                          className={`ranking-bar h-full rounded-full bg-primary ${first ? "" : "opacity-55"}`}
+                          style={{ width: `${(entry.quantity / max) * 100}%`, animationDelay: `${index * 80}ms` }}
+                        />
+                      </div>
+                      <span className="w-9 shrink-0 text-right text-[11px] tabular-nums text-muted-foreground" title="Parte de las compras de este top">
+                        {share}%
+                      </span>
                     </div>
                   </div>
-                  <p className="mb-1 w-full max-w-32 truncate text-xs font-bold text-foreground">{entry.name}</p>
-                  <p className="mb-2 text-[11px] font-medium text-muted-foreground">{entry.quantity} compras</p>
-                  <div className={`relative flex w-full max-w-36 items-end justify-center rounded-t-xl bg-gradient-to-b ${pedestalStyle} ${pedestalHeight}`}>
-                    <span className="mb-3 flex size-9 items-center justify-center rounded-full bg-primary text-lg font-black text-primary-foreground shadow-md shadow-primary/20">{rank}</span>
-                  </div>
-                </div>
+                </li>
               )
             })}
-          </div>
+          </ol>
         )}
       </CardContent>
     </Card>
@@ -299,6 +315,8 @@ export function DashboardContent() {
   }, [loadDashboard])
 
   const rangeLabel = appliedRange ? formatIsoRange(appliedRange) : null
+  const lastMonth = graphicData.length > 0 ? graphicData[graphicData.length - 1] : null
+  const prevMonth = graphicData.length > 1 ? graphicData[graphicData.length - 2] : null
   const fileSuffix = range ? `${range.from}_a_${range.to}` : new Date().toISOString().slice(0, 10)
 
   const handleExportExcel = useCallback(async () => {
@@ -379,26 +397,29 @@ export function DashboardContent() {
 
       <div className="relative z-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <StatCard
-          title="Ingresos Totales"
-          value={totalRevenue !== null ? formatCurrency(totalRevenue) : "$0.00"}
-          change={rangeLabel ? "Ventas del periodo" : "Ventas del año en curso"}
-          changeType="positive"
+          title={rangeLabel ? "Ingresos del periodo" : "Ingresos del año"}
+          value={formatCurrency(totalRevenue ?? 0)}
+          caption={lastMonth ? (
+            <span className="inline-flex flex-wrap items-center gap-x-1.5 gap-y-0.5">
+              <span>{fullMonth(lastMonth.month)}:</span>
+              <Delta current={lastMonth.ingresos} previous={prevMonth?.ingresos ?? null} previousLabel={prevMonth ? fullMonth(prevMonth.month) : null} />
+            </span>
+          ) : (rangeLabel ?? "Ventas del año en curso")}
+          trend={graphicData.map((p) => p.ingresos)}
           icon={DollarSign}
           loading={loading && totalRevenue === null}
         />
         <StatCard
-          title="Productos en Stock"
-          value={totalStock !== null ? totalStock.toLocaleString() : "0"}
-          change="Productos activos"
-          changeType="neutral"
+          title="Productos en stock"
+          value={(totalStock ?? 0).toLocaleString("es-CO")}
+          caption="Productos activos en tu catálogo"
           icon={Package}
           loading={loading && totalStock === null}
         />
         <StatCard
-          title="Clientes Registrados"
-          value={totalClients !== null ? totalClients.toLocaleString() : "0"}
-          change="Total de clientes"
-          changeType="positive"
+          title="Clientes registrados"
+          value={(totalClients ?? 0).toLocaleString("es-CO")}
+          caption="Total de clientes de tu tienda"
           icon={Users}
           loading={loading && totalClients === null}
         />
@@ -422,6 +443,7 @@ export function DashboardContent() {
           icon={Users}
           entries={topClients}
           loading={loading}
+          showAvatar
           emptyMessage="El ranking aparecerá cuando el backend entregue los mejores clientes."
         />
         <RankingCard

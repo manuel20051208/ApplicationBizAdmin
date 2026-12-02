@@ -218,11 +218,22 @@ export function isSessionExpired(user?: UserData | null): boolean {
   return false;
 }
 
-export function updateStoredUser(updates: Partial<UserData>): void {
-  const user = getStoredUser();
+/**
+ * Mezcla `updates` en la sesión guardada. Con `role` escribe en ESA sesión; sin él, en la activa.
+ * Las pantallas de admin y de portal pasan su rol: si en el mismo navegador hay sesión de los dos,
+ * una pestaña del admin no debe escribir su foto o nombre en la sesión del cliente (ni al revés).
+ */
+export function updateStoredUser(updates: Partial<UserData>): void;
+export function updateStoredUser(role: AuthRole, updates: Partial<UserData>): void;
+export function updateStoredUser(
+  roleOrUpdates: AuthRole | Partial<UserData>,
+  maybeUpdates?: Partial<UserData>
+): void {
+  const role = typeof roleOrUpdates === "string" ? roleOrUpdates : undefined;
+  const updates = typeof roleOrUpdates === "string" ? maybeUpdates ?? {} : roleOrUpdates;
+  const user = getStoredUser(role);
   if (!user) return;
-  const updatedUser = { ...user, ...updates, lastActivityAt: Date.now() };
-  writeSession(user.role, updatedUser);
+  writeSession(role ?? user.role, { ...user, ...updates, lastActivityAt: Date.now() });
 }
 
 export function clearAuthSession(): void {

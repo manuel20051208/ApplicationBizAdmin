@@ -45,15 +45,19 @@ import {
   Lock,
   Loader2,
   Building2,
-  Eye,
-  EyeOff,
+  LogOut,
+  Mail,
+  MonitorSmartphone,
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { StoreLocationCard } from "@/components/dashboard/store-location-card"
-import { LogoutAllCard } from "@/components/auth/logout-all-card"
+import { LogoutAllButton } from "@/components/auth/logout-all-card"
+import { ChangePasswordDialog } from "@/components/dashboard/change-password-dialog"
+import { SettingsList, SettingRow } from "@/components/dashboard/settings-list"
+import { Badge } from "@/components/ui/badge"
 import { McpKeysCard } from "@/components/dashboard/mcp-keys-card"
-import { getStoredUser, updateStoredUser, logout } from "@/lib/services/authService"
-import { fetchAdminProfile, updateAdminProfile, changeAdminPassword, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
+import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
+import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
 
 interface UserProfile {
@@ -158,7 +162,7 @@ export default function ConfiguracionPage() {
               setEditName(adminData.fullName || stored.fullName || "")
               setEditPhone(adminData.phone ? String(adminData.phone) : stored.phone ? String(stored.phone) : "")
               setEditBusinessName(adminData.businessName || stored.businessName || "")
-              updateStoredUser({
+              updateStoredUser("admin", {
                 fullName: adminData.fullName || stored.fullName,
                 email: adminData.email || stored.email,
                 phone: adminData.phone ?? stored.phone,
@@ -177,7 +181,7 @@ export default function ConfiguracionPage() {
               ) || null
               if (apiPhoto) {
                 setProfile(prev => ({ ...prev, avatar: apiPhoto }))
-                updateStoredUser({
+                updateStoredUser("admin", {
                   profilePhotoUrl: apiPhoto,
                   profilePhoto: apiPhoto,
                   photo: apiPhoto,
@@ -215,48 +219,8 @@ export default function ConfiguracionPage() {
   const [isAddPhoneOpen, setIsAddPhoneOpen] = useState(false)
   const [isAvatarOpen, setIsAvatarOpen] = useState(false)
 
-  // Estados para Cambio de Contraseña
-  const [isPasswordOpen, setIsPasswordOpen] = useState(false)
-  const [currentPassword, setCurrentPassword] = useState("")
-  const [newPassword, setNewPassword] = useState("")
-  const [isChangingPassword, setIsChangingPassword] = useState(false)
-  const [passwordError, setPasswordError] = useState<string | null>(null)
-  const [showPasswords, setShowPasswords] = useState(false)
-  const pwdInputType = showPasswords ? "text" : "password"
-  // Mientras haya un error del backend, los campos lo enlazan para que el lector de pantalla lo lea.
-  const pwdErrorProps = passwordError
-    ? { "aria-invalid": true, "aria-describedby": "admin-password-error" }
-    : {}
-
-  const canChangePassword = Boolean(currentPassword && newPassword)
-
-  const resetPasswordForm = () => {
-    setCurrentPassword("")
-    setNewPassword("")
-    setPasswordError(null)
-    setShowPasswords(false)
-  }
-
-  const handleChangePassword = async (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (newPassword.length < 8) {
-      setPasswordError("La nueva contraseña debe tener al menos 8 caracteres")
-      return
-    }
-    setPasswordError(null)
-    setIsChangingPassword(true)
-    try {
-      await changeAdminPassword({ currentPassword, newPassword })
-      // El backend revocó los refresh tokens: cerrar la sesión local y volver a entrar.
-      toast.success("Contraseña actualizada. Inicia sesión con tu nueva contraseña.")
-      logout("admin")
-      window.location.replace("/login")
-    } catch (err) {
-      // 400 con el motivo (contraseña actual incorrecta, cuenta de Google, etc.).
-      setPasswordError(err instanceof Error ? err.message : "No se pudo cambiar la contraseña")
-      setIsChangingPassword(false)
-    }
-  }
+  // "No especificado" es el texto de relleno del perfil: cuenta como sin teléfono.
+  const hasPhone = Boolean(profile.phone) && profile.phone !== "No especificado"
 
   const handleSaveName = async () => {
     const user = getStoredUser();
@@ -272,7 +236,7 @@ export default function ConfiguracionPage() {
       });
 
       setProfile({ ...profile, name: updatedProfile.fullName });
-      updateStoredUser({ fullName: updatedProfile.fullName });
+      updateStoredUser("admin", { fullName: updatedProfile.fullName });
       setIsEditNameOpen(false);
       toast.success("Nombre actualizado");
     } catch (err) {
@@ -295,7 +259,7 @@ export default function ConfiguracionPage() {
       })
 
       setProfile({ ...profile, businessName: updatedProfile.businessName })
-      updateStoredUser({ businessName: updatedProfile.businessName })
+      updateStoredUser("admin", { businessName: updatedProfile.businessName })
       window.dispatchEvent(new Event("user-profile-updated"))
       setIsEditBusinessNameOpen(false)
       toast.success("Nombre del negocio actualizado")
@@ -320,7 +284,7 @@ export default function ConfiguracionPage() {
         businessName: profile.businessName,
       });
       setProfile({ ...profile, phone: newPhoneStr });
-      updateStoredUser({ phone: updatedProfile.phone });
+      updateStoredUser("admin", { phone: updatedProfile.phone });
       return true;
     } catch (err) {
       console.error("Error al guardar teléfono", err);
@@ -397,7 +361,7 @@ export default function ConfiguracionPage() {
       }
 
       setProfile(prev => ({ ...prev, avatar: savedPhoto }))
-      updateStoredUser({
+      updateStoredUser("admin", {
         profilePhotoUrl: savedPhoto,
         profilePhoto: savedPhoto,
         photo: savedPhoto,
@@ -424,7 +388,7 @@ export default function ConfiguracionPage() {
     setProfile(prev => ({ ...prev, avatar: null }))
     setSelectedFile(null)
     setPreviewImage(null)
-    updateStoredUser({
+    updateStoredUser("admin", {
       profilePhotoUrl: undefined,
       profilePhoto: undefined,
       fotoPerfil: undefined,
@@ -459,7 +423,7 @@ export default function ConfiguracionPage() {
     if (!user?.id) return
 
     const colorTypes = colorTypeFromAccent(accentId)
-    updateStoredUser({ colorTypes })
+    updateStoredUser("admin", { colorTypes })
     try {
       await updateColorTypes(colorTypes)
     } catch (err) {
@@ -660,244 +624,137 @@ export default function ConfiguracionPage() {
             {/* Ubicación de la tienda (tiendas cercanas) */}
             <StoreLocationCard />
 
-            {/* Información de Usuario */}
+            {/* Información de Usuario: nombre, correo y teléfono en una sola lista */}
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2">
-                  <User className="h-5 w-5 text-primary" />
+                  <User className="h-5 w-5 text-primary" aria-hidden />
                   Información de Usuario
                 </CardTitle>
-                <CardDescription>
-                  Actualiza tu nombre personal
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Nombre</p>
-                    <p className="font-medium">{profile.name}</p>
-                  </div>
-                  <Dialog open={isEditNameOpen} onOpenChange={setIsEditNameOpen}>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" size="sm" className="gap-2">
-                        <Edit className="h-4 w-4" />
-                        Cambiar
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Cambiar Nombre de Usuario</DialogTitle>
-                        <DialogDescription>
-                          Modifica el nombre que verás en tu perfil.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="grid gap-4 py-4">
-                        <div className="grid gap-2">
-                          <Label htmlFor="name">Nuevo nombre</Label>
-                          <Input
-                            id="name"
-                            value={editName}
-                            onChange={(e) => setEditName(e.target.value)}
-                          />
-                        </div>
-                      </div>
-                      <DialogFooter>
-                        <DialogClose asChild>
-                          <Button variant="outline">Cancelar</Button>
-                        </DialogClose>
-                        <Button onClick={handleSaveName}>Guardar</Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-                </div>
-                <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Email</p>
-                    <p className="font-medium">{profile.email}</p>
-                  </div>
-                  <span className="rounded-full bg-secondary px-3 py-1 text-xs text-muted-foreground">
-                    No editable
-                  </span>
-                </div>
-              </CardContent>
-            </Card>
-
-            {/* Teléfono */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Phone className="h-5 w-5 text-primary" />
-                  Número de Teléfono
-                </CardTitle>
-                <CardDescription>
-                  Gestiona tu número de contacto
-                </CardDescription>
+                <CardDescription className="text-pretty">Tu nombre, correo y teléfono de contacto</CardDescription>
               </CardHeader>
               <CardContent>
-                {profile.phone ? (
-                  <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                    <div>
-                      <p className="text-sm text-muted-foreground">Teléfono</p>
-                      <p className="font-medium">{profile.phone}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Dialog open={isEditPhoneOpen} onOpenChange={setIsEditPhoneOpen}>
+                <SettingsList>
+                  <SettingRow icon={User} label="Nombre" value={profile.name} action={
+                    <Dialog open={isEditNameOpen} onOpenChange={setIsEditNameOpen}>
+                      <DialogTrigger asChild>
+                        <Button variant="outline" size="sm" className="gap-2">
+                          <Edit className="h-4 w-4" aria-hidden />
+                          Cambiar
+                        </Button>
+                      </DialogTrigger>
+                      <DialogContent>
+                        <DialogHeader>
+                          <DialogTitle>Cambiar Nombre de Usuario</DialogTitle>
+                          <DialogDescription>Modifica el nombre que verás en tu perfil.</DialogDescription>
+                        </DialogHeader>
+                        <div className="grid gap-2 py-4">
+                          <Label htmlFor="name">Nuevo nombre</Label>
+                          <Input id="name" autoComplete="name" value={editName} onChange={(e) => setEditName(e.target.value)} />
+                        </div>
+                        <DialogFooter>
+                          <DialogClose asChild>
+                            <Button variant="outline">Cancelar</Button>
+                          </DialogClose>
+                          <Button onClick={handleSaveName}>Guardar</Button>
+                        </DialogFooter>
+                      </DialogContent>
+                    </Dialog>
+                  } />
+
+                  <SettingRow icon={Mail} label="Email" value={profile.email} action={
+                    <Badge variant="secondary" className="font-normal text-muted-foreground">No editable</Badge>
+                  } />
+
+                  <SettingRow icon={Phone} label="Teléfono" value={hasPhone ? profile.phone : undefined} action={
+                    hasPhone ? (
+                      <>
+                        <Dialog open={isEditPhoneOpen} onOpenChange={setIsEditPhoneOpen}>
+                          <DialogTrigger asChild>
+                            <Button variant="outline" size="sm" className="gap-2">
+                              <Edit className="h-4 w-4" aria-hidden />
+                              Editar
+                            </Button>
+                          </DialogTrigger>
+                          <DialogContent>
+                            <DialogHeader>
+                              <DialogTitle>Editar Número de Teléfono</DialogTitle>
+                              <DialogDescription>Actualiza tu número de contacto.</DialogDescription>
+                            </DialogHeader>
+                            <div className="grid gap-2 py-4">
+                              <Label htmlFor="phone">Número de teléfono</Label>
+                              <PhoneInput id="phone" value={editPhone} onChange={(val) => setEditPhone(val)} />
+                            </div>
+                            <DialogFooter>
+                              <DialogClose asChild>
+                                <Button variant="outline">Cancelar</Button>
+                              </DialogClose>
+                              <Button onClick={handleSavePhone}>Guardar</Button>
+                            </DialogFooter>
+                          </DialogContent>
+                        </Dialog>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="size-8 text-destructive hover:bg-destructive/20 hover:text-destructive"
+                          onClick={handleDeletePhone}
+                          aria-label="Quitar el teléfono"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden />
+                        </Button>
+                      </>
+                    ) : (
+                      <Dialog open={isAddPhoneOpen} onOpenChange={setIsAddPhoneOpen}>
                         <DialogTrigger asChild>
                           <Button variant="outline" size="sm" className="gap-2">
-                            <Edit className="h-4 w-4" />
-                            Editar
+                            <Plus className="h-4 w-4" aria-hidden />
+                            Agregar
                           </Button>
                         </DialogTrigger>
                         <DialogContent>
                           <DialogHeader>
-                            <DialogTitle>Editar Número de Teléfono</DialogTitle>
-                            <DialogDescription>
-                              Actualiza tu número de contacto.
-                            </DialogDescription>
+                            <DialogTitle>Agregar Número de Teléfono</DialogTitle>
+                            <DialogDescription>Agrega un número para que te contacten.</DialogDescription>
                           </DialogHeader>
-                          <div className="grid gap-4 py-4">
-                            <div className="grid gap-2">
-                              <Label htmlFor="phone">Número de teléfono</Label>
-                              <PhoneInput
-                                id="phone"
-                                value={editPhone}
-                                onChange={(val) => setEditPhone(val)}
-                              />
-                            </div>
+                          <div className="grid gap-2 py-4">
+                            <Label htmlFor="new-phone">Número de teléfono</Label>
+                            <PhoneInput id="new-phone" value={newPhone} onChange={(val) => setNewPhone(val)} />
                           </div>
                           <DialogFooter>
                             <DialogClose asChild>
                               <Button variant="outline">Cancelar</Button>
                             </DialogClose>
-                            <Button onClick={handleSavePhone}>Guardar</Button>
+                            <Button onClick={handleAddPhone}>Agregar</Button>
                           </DialogFooter>
                         </DialogContent>
                       </Dialog>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        className="gap-2 text-destructive hover:bg-destructive/20 hover:text-destructive"
-                        onClick={handleDeletePhone}
-                      >
-                        <Trash2 className="h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                ) : (
-                  <Dialog open={isAddPhoneOpen} onOpenChange={setIsAddPhoneOpen}>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" className="w-full gap-2">
-                        <Plus className="h-4 w-4" />
-                        Agregar Número de Teléfono
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Agregar Número de Teléfono</DialogTitle>
-                        <DialogDescription>
-                          Agrega un número para que te contacten.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <div className="grid gap-4 py-4">
-                        <div className="grid gap-2">
-                          <Label htmlFor="new-phone">Número de teléfono</Label>
-                          <PhoneInput
-                            id="new-phone"
-                            value={newPhone}
-                            onChange={(val) => setNewPhone(val)}
-                          />
-                        </div>
-                      </div>
-                      <DialogFooter>
-                        <DialogClose asChild>
-                          <Button variant="outline">Cancelar</Button>
-                        </DialogClose>
-                        <Button onClick={handleAddPhone}>Agregar</Button>
-                      </DialogFooter>
-                    </DialogContent>
-                  </Dialog>
-                )}
-              </CardContent>
-            </Card>
-
-            {/* Seguridad */}
-            <Card>
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2">
-                  <Lock className="h-5 w-5 text-primary" />
-                  Seguridad
-                </CardTitle>
-                <CardDescription>
-                  Gestiona la contraseña de tu cuenta
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="flex items-center justify-between rounded-lg border border-border p-4">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Contraseña</p>
-                    <p className="font-medium">••••••••</p>
-                  </div>
-                  <Dialog open={isPasswordOpen} onOpenChange={(open) => {
-                    if (isChangingPassword) return
-                    setIsPasswordOpen(open)
-                    if (!open) resetPasswordForm()
-                  }}>
-                    <DialogTrigger asChild>
-                      <Button variant="outline" size="sm" className="gap-2">
-                        <Edit className="h-4 w-4" />
-                        Cambiar
-                      </Button>
-                    </DialogTrigger>
-                    <DialogContent>
-                      <DialogHeader>
-                        <DialogTitle>Cambiar Contraseña</DialogTitle>
-                        <DialogDescription>
-                          Escribe tu contraseña actual y la nueva (mínimo 8 caracteres). Después tendrás que iniciar sesión otra vez.
-                        </DialogDescription>
-                      </DialogHeader>
-                      <form onSubmit={(e) => void handleChangePassword(e)} className="flex flex-col gap-4 py-4">
-                        {/* Usuario oculto: le dice al gestor de contraseñas de qué cuenta es la clave nueva. */}
-                        <input type="email" name="username" autoComplete="username" value={profile.email ?? ""}
-                          readOnly hidden />
-                        <div className="space-y-2">
-                          <Label htmlFor="admin-current-password">Contraseña actual</Label>
-                          <Input id="admin-current-password" name="current-password" type={pwdInputType}
-                            autoComplete="current-password" required enterKeyHint="next" {...pwdErrorProps}
-                            value={currentPassword}
-                            onChange={(e) => { setCurrentPassword(e.target.value); setPasswordError(null) }} />
-                        </div>
-                        <div className="space-y-2">
-                          <Label htmlFor="admin-new-password">Nueva contraseña</Label>
-                          <Input id="admin-new-password" name="new-password" type={pwdInputType}
-                            autoComplete="new-password" required minLength={8} enterKeyHint="done"
-                            aria-describedby={passwordError ? "admin-password-hint admin-password-error" : "admin-password-hint"}
-                            aria-invalid={passwordError ? true : undefined}
-                            value={newPassword}
-                            onChange={(e) => { setNewPassword(e.target.value); setPasswordError(null) }} />
-                          <p id="admin-password-hint" className="text-xs text-muted-foreground">Mínimo 8 caracteres.</p>
-                        </div>
-                        <Button type="button" variant="ghost" size="sm" className="w-fit gap-2 px-2"
-                          aria-pressed={showPasswords} onClick={() => setShowPasswords((v) => !v)}>
-                          {showPasswords ? <EyeOff className="h-4 w-4" aria-hidden /> : <Eye className="h-4 w-4" aria-hidden />}
-                          {showPasswords ? "Ocultar contraseñas" : "Mostrar contraseñas"}
-                        </Button>
-                        {passwordError && (
-                          <p id="admin-password-error" role="alert" className="text-sm text-destructive">{passwordError}</p>
-                        )}
-                        <Button type="submit" disabled={!canChangePassword || isChangingPassword}>
-                          {isChangingPassword && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-                          {isChangingPassword ? "Cambiando..." : "Cambiar contraseña"}
-                        </Button>
-                      </form>
-                    </DialogContent>
-                  </Dialog>
-                </div>
+                    )
+                  } />
+                </SettingsList>
               </CardContent>
             </Card>
 
             <McpKeysCard />
 
-            <LogoutAllCard role="admin" />
+            {/* Sesiones abiertas: contraseña + cerrar sesión en todos lados */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <MonitorSmartphone className="h-5 w-5 text-primary" aria-hidden />
+                  Sesiones abiertas
+                </CardTitle>
+                <CardDescription className="text-pretty">Tu contraseña y los equipos donde tienes la sesión iniciada</CardDescription>
+              </CardHeader>
+              <CardContent>
+                <SettingsList>
+                  <SettingRow icon={Lock} label="Contraseña" value="••••••••"
+                    action={<ChangePasswordDialog email={profile.email} />} />
+                  <SettingRow icon={LogOut} label="Otros dispositivos"
+                    description="¿Usaste tu cuenta en otro equipo o crees que alguien más entró? Cierra la sesión en todos lados."
+                    action={<LogoutAllButton role="admin" size="sm" label="Cerrar todas" />} />
+                </SettingsList>
+              </CardContent>
+            </Card>
 
             {/* Zona de Peligro */}
             <Card className="border-destructive/50">

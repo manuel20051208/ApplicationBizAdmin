@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect, useCallback, useRef } from "react"
 import { NearbyStores } from "@/components/portal/nearby-stores"
-import type { NearbyStore } from "@/lib/services/storeService"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
@@ -564,7 +563,7 @@ function TiendaPageContent() {
           location={location}
           locating={locating}
           onRequestLocation={requestLocation}
-          onSeeStore={(store: NearbyStore) => {
+          onSeeStore={(store) => {
             setSellerFilter({ adminId: store.adminId, name: store.businessName })
             resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
           }}

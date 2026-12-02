@@ -8,6 +8,25 @@ export function formatCurrency(amount: number): string {
   return cop.format(amount)
 }
 
+/** Convierte lo que manda el backend (arreglo [y,m,d,h,min,s], "yyyy-MM-dd" o ISO) a Date; null si no se puede. */
+export function toDate(dateValue: unknown): Date | null {
+  if (!dateValue || dateValue === "—") return null
+  let dateObj: Date
+  if (Array.isArray(dateValue)) {
+    const [year, month, day, hour = 0, minute = 0, second = 0] = dateValue
+    dateObj = new Date(year, month - 1, day || 1, hour, minute, second)
+  } else {
+    const dateStr = String(dateValue)
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) {
+      const [year, month, day] = dateStr.split("-")
+      dateObj = new Date(Number(year), Number(month) - 1, Number(day))
+    } else {
+      dateObj = new Date(dateStr)
+    }
+  }
+  return isNaN(dateObj.getTime()) ? null : dateObj
+}
+
 export function formatDate(dateValue: unknown): string {
   if (!dateValue) return "—"
   try {

@@ -1,62 +1,74 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { cn } from "@/lib/utils"
-import { LucideIcon } from "lucide-react"
+"use client"
+
+import { useId, type ReactNode } from "react"
+import type { LucideIcon } from "lucide-react"
+import { Card } from "@/components/ui/card"
+import { monotonePath } from "@/components/dashboard/chart-helpers"
 
 interface StatCardProps {
   title: string
   value: string
-  change: string
-  changeType: "positive" | "negative" | "neutral"
+  /** Línea de contexto bajo el número (texto o un <Delta />). */
+  caption?: ReactNode
   icon: LucideIcon
   loading?: boolean
+  /** Serie para la mini curva del fondo (p. ej. ingresos por mes). Sin serie no se dibuja nada. */
+  trend?: number[]
 }
 
-function StatCardSkeleton({ title, icon: Icon }: { title: string; icon: LucideIcon }) {
+const SPARK_W = 100
+const SPARK_H = 40
+
+/** Mini curva a la derecha del número. Decorativa: el número y la gráfica grande ya dicen el dato. */
+function Sparkline({ values }: { values: number[] }) {
+  const id = `spark-${useId().replace(/[^a-zA-Z0-9]/g, "")}`
+  const max = Math.max(...values)
+  if (values.length < 2 || max <= 0) return null
+  const points = values.map((v, i) => ({
+    x: (i / (values.length - 1)) * SPARK_W,
+    y: 4 + (SPARK_H - 6) * (1 - v / max),
+  }))
+  const line = monotonePath(points)
   return (
-    <Card className="h-full min-h-[160px] gap-2 border-border bg-card/60 py-3 backdrop-blur-md">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
-          {title}
-        </CardTitle>
-        <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-          <Icon className="size-5 text-primary" />
-        </div>
-      </CardHeader>
-      <CardContent className="flex flex-1 -translate-y-2 flex-col justify-center">
-        <div className="h-9 w-28 animate-pulse rounded-md bg-muted/60" />
-        <div className="mt-2 h-4 w-24 animate-pulse rounded-md bg-muted/40" />
-      </CardContent>
-    </Card>
+    <svg
+      viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className="pointer-events-none h-14 w-28 shrink-0 overflow-visible sm:w-32 [mask-image:linear-gradient(to_right,transparent,black_30%)]"
+    >
+      <defs>
+        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0%" stopColor="var(--primary)" stopOpacity="0.22" />
+          <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      <path d={`${line} L${SPARK_W},${SPARK_H} L0,${SPARK_H} Z`} fill={`url(#${id})`} />
+      <path d={line} fill="none" stroke="var(--primary)" strokeWidth={1.75} vectorEffect="non-scaling-stroke" strokeLinejoin="round" pathLength={1} className="pulse-line" />
+    </svg>
   )
 }
 
-export function StatCard({ title, value, change, changeType, icon: Icon, loading }: StatCardProps) {
-  if (loading) {
-    return <StatCardSkeleton title={title} icon={Icon} />
-  }
-
+export function StatCard({ title, value, caption, icon: Icon, loading, trend }: StatCardProps) {
   return (
-    <Card className="h-full min-h-[160px] gap-2 border-border bg-card/60 py-3 backdrop-blur-md">
-      <CardHeader className="flex flex-row items-center justify-between pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground">
-          {title}
-        </CardTitle>
-        <div className="flex size-10 items-center justify-center rounded-lg bg-primary/10">
-          <Icon className="size-5 text-primary" />
+    <Card className="h-full min-h-[148px] justify-between gap-3 overflow-hidden border-border bg-card/60 px-5 py-5">
+      <p className="flex items-center gap-2 text-sm text-muted-foreground">
+        <Icon className="size-4" aria-hidden="true" />
+        {title}
+      </p>
+      {loading ? (
+        <div className="space-y-2">
+          <div className="h-9 w-32 animate-pulse rounded-md bg-muted/60" />
+          <div className="h-4 w-40 animate-pulse rounded-md bg-muted/40" />
         </div>
-      </CardHeader>
-      <CardContent className="flex flex-1 -translate-y-2 flex-col justify-center">
-        <div className="text-3xl font-bold text-foreground animate-in fade-in-0 duration-500">{value}</div>
-        <p className={cn(
-          "text-sm mt-1 animate-in fade-in-0 duration-700",
-          changeType === "positive" && "text-emerald-500",
-          changeType === "negative" && "text-red-500",
-          changeType === "neutral" && "text-muted-foreground"
-        )}>
-          {change}
-        </p>
-      </CardContent>
+      ) : (
+        <div>
+          <div className="flex items-end justify-between gap-3">
+            <p className="min-w-0 text-3xl font-semibold tracking-tight tabular-nums text-foreground sm:text-[2rem]">{value}</p>
+            {trend && <Sparkline values={trend} />}
+          </div>
+          {caption && <div className="mt-1 text-sm text-muted-foreground">{caption}</div>}
+        </div>
+      )}
     </Card>
   )
 }
-

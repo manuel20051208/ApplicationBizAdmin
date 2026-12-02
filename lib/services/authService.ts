@@ -41,6 +41,8 @@ export async function login(
     method: "POST",
     requireAuth: false,
     skipSessionCheck: true,
+    // El 403 aquí es "correo sin verificar": lo muestra el aviso del login, no el toast genérico.
+    handleForbidden: true,
     body: JSON.stringify(body),
   });
   if (!res.ok) {

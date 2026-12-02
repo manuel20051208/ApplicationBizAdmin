@@ -79,7 +79,7 @@ async function doRefresh(failedToken?: string): Promise<boolean> {
     if (!res.ok) return false;
     const data = (await res.json()) as { token?: string; refreshToken?: string };
     if (!data?.token) return false;
-    updateStoredUser({ token: data.token, refreshToken: data.refreshToken || user.refreshToken });
+    updateStoredUser(user.role, { token: data.token, refreshToken: data.refreshToken || user.refreshToken });
     return true;
   } catch {
     return false;
@@ -177,6 +177,10 @@ export async function fetchClient(
     return response;
   } catch (error) {
     if (error instanceof ApiError && error.status === 401) {
+      throw error;
+    }
+    // Cancelada a propósito (AbortController): no es que el backend esté caído.
+    if (error instanceof DOMException && error.name === "AbortError") {
       throw error;
     }
     import("@/lib/api-errors").then(({ triggerOfflineNotification }) => {

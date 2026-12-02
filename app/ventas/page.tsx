@@ -120,6 +120,12 @@ export default function VentasPage() {
 
   useEffect(() => { setPage(0) }, [sizePage, debouncedSearchTerm])
 
+  // Desde /clientes ("Compras") llega ?cliente=<nombre>: arranca la búsqueda con ese cliente.
+  useEffect(() => {
+    const cliente = new URLSearchParams(window.location.search).get("cliente")
+    if (cliente) setSearchTerm(cliente)
+  }, [])
+
   const totalRevenue = useMemo(() => sales.reduce((sum, s) => sum + (s.total_calculated ?? s.totalCalculated ?? s.totalPrice ?? 0), 0), [sales])
   const totalItems = useMemo(() => sales.reduce((sum, s) => sum + (s.quantity || 0), 0), [sales])
   const uniqueClients = useMemo(() => new Set(sales.map(s => (s.client_name || s.full_name || s.clientName || "").toLowerCase())).size, [sales])

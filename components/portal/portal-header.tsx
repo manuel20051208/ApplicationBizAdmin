@@ -42,7 +42,7 @@ export function PortalHeader() {
 
       if (profileName) {
         setClientName(profileName)
-        updateStoredUser({
+        updateStoredUser("customer", {
           fullName: profileName,
           email: profile.email,
           phone: profile.phone ?? undefined,
@@ -54,7 +54,7 @@ export function PortalHeader() {
       // El color de acento es el que devuelve la API en el perfil del cliente.
       if (profile.colorTypes) {
         setAccent(accentIdFromColorType(profile.colorTypes))
-        updateStoredUser({ colorTypes: profile.colorTypes })
+        updateStoredUser("customer", { colorTypes: profile.colorTypes })
       }
 
       if (profile.photo) {

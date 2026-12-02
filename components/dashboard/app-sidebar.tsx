@@ -162,7 +162,7 @@ export function AppSidebar() {
         if (freshPhoto) setAvatarUrl(getProfilePhotoUrl(freshPhoto))
         if (profile.colorTypes) setAccent(accentIdFromColorType(profile.colorTypes))
 
-        updateStoredUser({
+        updateStoredUser("admin", {
           fullName: freshName,
           email: profile.email || userData?.email,
           phone: profile.phone ?? userData?.phone,

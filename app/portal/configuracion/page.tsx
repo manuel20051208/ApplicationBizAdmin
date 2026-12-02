@@ -160,7 +160,7 @@ export default function ConfiguracionClientePage() {
           address: fallbackVal(data.address || prev.address),
         }))
         // Actualizar localStorage con datos frescos
-        updateStoredUser({
+        updateStoredUser("customer", {
           fullName: data.fullName,
           email: data.email,
           phone: data.phone ?? undefined,
@@ -223,7 +223,7 @@ export default function ConfiguracionClientePage() {
           }
           currentAvatarBlobUrlRef.current = blobUrl
           setProfile(prev => ({ ...prev, avatar: blobUrl }))
-          updateStoredUser({
+          updateStoredUser("customer", {
             profilePhoto: blobUrl,
             fotoPerfil: blobUrl,
             photo: blobUrl,
@@ -253,7 +253,7 @@ export default function ConfiguracionClientePage() {
     setProfile(prev => ({ ...prev, avatar: null }))
     setPreviewImage(null)
     setSelectedFile(null)
-    updateStoredUser({
+    updateStoredUser("customer", {
       profilePhoto: undefined,
       fotoPerfil: undefined,
       photo: undefined,
@@ -344,7 +344,7 @@ export default function ConfiguracionClientePage() {
         phone: updated.phone ? String(updated.phone) : prev.phone,
         address: updated.address || prev.address,
       }))
-      updateStoredUser({
+      updateStoredUser("customer", {
         fullName: updated.fullName,
         email: updated.email,
         phone: updated.phone ?? undefined,
@@ -360,7 +360,7 @@ export default function ConfiguracionClientePage() {
   }
 
   const handleAccentChange = async (accentId: AccentId) => {
-    updateStoredUser({ colorTypes: colorTypeFromAccent(accentId) })
+    updateStoredUser("customer", { colorTypes: colorTypeFromAccent(accentId) })
     try {
       await updateClientColorTypes(colorTypeFromAccent(accentId))
     } catch (err) {

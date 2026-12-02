@@ -18,8 +18,12 @@ import {
 } from "@/components/ui/alert-dialog"
 import { logoutAllDevices, type AuthRole } from "@/lib/services/authService"
 
-/** Tarjeta "Cerrar sesión en todos los dispositivos" (POST /api/auth/logout-all). */
-export function LogoutAllCard({ role }: { role: AuthRole }) {
+/** Botón + confirmación "Cerrar sesión en todos los dispositivos" (POST /api/auth/logout-all). */
+export function LogoutAllButton({ role, label = "Cerrar sesión en todos los dispositivos", size }: {
+  role: AuthRole
+  label?: string
+  size?: "default" | "sm"
+}) {
   const [loading, setLoading] = useState(false)
 
   const handleConfirm = async () => {
@@ -34,6 +38,32 @@ export function LogoutAllCard({ role }: { role: AuthRole }) {
   }
 
   return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>
+        <Button variant="outline" size={size} className="gap-2" disabled={loading}>
+          <LogOut className="size-4" aria-hidden />
+          {loading ? "Cerrando sesiones..." : label}
+        </Button>
+      </AlertDialogTrigger>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>¿Cerrar todas las sesiones?</AlertDialogTitle>
+          <AlertDialogDescription>
+            Se cerrará tu sesión en este y en todos los demás dispositivos. Tendrás que volver a iniciar sesión.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancelar</AlertDialogCancel>
+          <AlertDialogAction onClick={handleConfirm}>Cerrar todas</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+/** Tarjeta "Sesiones abiertas" (la usa el portal del cliente). */
+export function LogoutAllCard({ role }: { role: AuthRole }) {
+  return (
     <Card className="border border-border bg-card">
       <CardHeader>
         <CardTitle className="flex items-center gap-2 text-lg text-foreground">
@@ -45,26 +75,7 @@ export function LogoutAllCard({ role }: { role: AuthRole }) {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <AlertDialog>
-          <AlertDialogTrigger asChild>
-            <Button variant="outline" className="gap-2" disabled={loading}>
-              <LogOut className="size-4" aria-hidden />
-              {loading ? "Cerrando sesiones..." : "Cerrar sesión en todos los dispositivos"}
-            </Button>
-          </AlertDialogTrigger>
-          <AlertDialogContent>
-            <AlertDialogHeader>
-              <AlertDialogTitle>¿Cerrar todas las sesiones?</AlertDialogTitle>
-              <AlertDialogDescription>
-                Se cerrará tu sesión en este y en todos los demás dispositivos. Tendrás que volver a iniciar sesión.
-              </AlertDialogDescription>
-            </AlertDialogHeader>
-            <AlertDialogFooter>
-              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-              <AlertDialogAction onClick={handleConfirm}>Cerrar todas</AlertDialogAction>
-            </AlertDialogFooter>
-          </AlertDialogContent>
-        </AlertDialog>
+        <LogoutAllButton role={role} />
       </CardContent>
     </Card>
   )
