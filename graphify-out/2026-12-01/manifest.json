@@ -70,13 +70,13 @@
     "semantic_hash": ""
   },
   "components/auth/GoogleCallbackAdmin.tsx": {
-    "mtime": 1796170350.6427298,
-    "ast_hash": "c7ea699f6e1f2d3e83de265403afe29e",
+    "mtime": 1796171160.8991785,
+    "ast_hash": "cee70ef727a1e177dc6d506648996ba6",
     "semantic_hash": ""
   },
   "components/auth/GoogleCallbackClient.tsx": {
-    "mtime": 1796170350.6427298,
-    "ast_hash": "687b20d79018a4559dd43f25cef580f4",
+    "mtime": 1796171160.9079535,
+    "ast_hash": "0f2bb32b6b408f1dcbb9928357193bd9",
     "semantic_hash": ""
   },
   "components/dashboard/app-sidebar.tsx": {
@@ -270,8 +270,8 @@
     "semantic_hash": "fcf1955a57df5349b5d0e9744f75921c"
   },
   "hooks/use-notifications.ts": {
-    "mtime": 1796170538.4629934,
-    "ast_hash": "ca6700712e78bb58c45581d5c847ad15",
+    "mtime": 1796171160.9099119,
+    "ast_hash": "87388e7e9a5df07295745b6b11e70485",
     "semantic_hash": ""
   },
   "hooks/useGoogleOAuthCallback.ts": {
@@ -285,8 +285,8 @@
     "semantic_hash": ""
   },
   "lib/api/httpClient.ts": {
-    "mtime": 1795993242.286802,
-    "ast_hash": "c4c97c597cb8ad475526251dce8be8d8",
+    "mtime": 1796171160.9079535,
+    "ast_hash": "eb0b52f9c8e7920cf4a69aaa930af05a",
     "semantic_hash": ""
   },
   "lib/auth/constants.ts": {
@@ -300,9 +300,9 @@
     "semantic_hash": "5422232e6e3ac09abf9be25a653793fe"
   },
   "lib/auth/session.ts": {
-    "mtime": 1794488475.897657,
-    "ast_hash": "5741b8c93d782ece5df8864009bdd15e",
-    "semantic_hash": "5741b8c93d782ece5df8864009bdd15e"
+    "mtime": 1796171198.084565,
+    "ast_hash": "f11ce85b94f25bd8c8aacd78da4e7e39",
+    "semantic_hash": ""
   },
   "lib/portal-store.ts": {
     "mtime": 1789590022.0247226,
@@ -600,8 +600,8 @@
     "semantic_hash": "f16c06bb094f0fc9154a7da135993a07"
   },
   "README.md": {
-    "mtime": 1796170666.3733714,
-    "ast_hash": "ac19def5a0281fedd4ca87bf2274c37c",
+    "mtime": 1796171230.328948,
+    "ast_hash": "88acaf20ac26014569560a8ade126031",
     "semantic_hash": ""
   },
   "docs/cupones.md": {
