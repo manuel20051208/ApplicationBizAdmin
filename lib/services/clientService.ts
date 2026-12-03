@@ -231,18 +231,17 @@ export async function changeClientPassword(payload: ChangePasswordPayload): Prom
 
 /**
  * Actualiza el color de acento (field colorTypes) del cliente autenticado.
- * Trae el perfil actual para mandar un payload completo sin pisar el nombre.
+ * PATCH /api/client/modify es parcial: basta { colorTypes }, sin releer el perfil antes.
  */
 export async function updateClientColorTypes(colorTypes: string): Promise<ClientProfile> {
-  const current = await fetchClientProfile();
-  // Se reenvían los datos actuales para no vaciar campos en el PATCH.
-  return updateClientProfile({
-    fullName: current.fullName,
-    email: current.email,
-    phone: current.phone ?? null,
-    address: current.address ?? null,
-    colorTypes,
+  const res = await fetchClient("api/client/modify", {
+    method: "PATCH",
+    body: JSON.stringify({ colorTypes }),
   });
+  if (!res.ok) {
+    throw new Error((await readBackendMessage(res)) ?? "No se pudo guardar el color");
+  }
+  return res.json();
 }
 
 // ==================== CLIENT PURCHASE HISTORY ====================

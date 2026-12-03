@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { Search, ShoppingBag, Package, Receipt, Settings, LogOut, User, Sun, Moon, Truck } from "lucide-react"
+import { ShoppingBag, Package, Receipt, Settings, LogOut, User, Sun, Moon, Truck } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -12,7 +12,7 @@ import { accentIdFromColorType, useAccentColor } from "@/components/accent-color
 import { fetchClientProfile, fetchClientProfilePhotoBlobUrl } from "@/lib/services/clientService"
 import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Input } from "@/components/ui/input"
+import { ProductSearch } from "@/components/portal/product-search"
 import { NotificationBell } from "@/components/notifications/notification-bell"
 
 export function PortalHeader() {
@@ -23,7 +23,6 @@ export function PortalHeader() {
   const [mounted, setMounted] = useState(false)
   const [clientName, setClientName] = useState("Cliente")
   const [avatarUrl, setAvatarUrl] = useState("")
-  const [storeSearch, setStoreSearch] = useState("")
   const currentHeaderBlobUrlRef = useRef<string | null>(null)
 
   const loadUserData = async () => {
@@ -124,11 +123,6 @@ export function PortalHeader() {
     window.location.replace("/login")
   }
 
-  const handleStoreSearch = (value: string) => {
-    setStoreSearch(value)
-    window.dispatchEvent(new CustomEvent("portal-store-search", { detail: value }))
-  }
-
   const navItems = [
     { label: "Tienda", href: "/portal", icon: Package },
     { label: "Segunda mano", href: "/portal/segunda-mano", icon: Package },
@@ -149,16 +143,7 @@ export function PortalHeader() {
             <span className="hidden text-lg font-bold tracking-tight text-foreground sm:inline">BizShop</span>
           </Link>
           {pathname === "/portal" && (
-            <div className="relative w-[min(9.5rem,36vw)] sm:w-64 md:w-40 xl:w-52 2xl:w-64">
-              <Search className="pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground" />
-              <Input
-                value={storeSearch}
-                onChange={(event) => handleStoreSearch(event.target.value)}
-                placeholder="Buscar productos..."
-                aria-label="Buscar productos"
-                className="h-8 rounded-lg border-border bg-background/70 pl-8 pr-2 text-xs"
-              />
-            </div>
+            <ProductSearch className="w-[min(9.5rem,36vw)] sm:w-64 md:w-40 xl:w-52 2xl:w-64" />
           )}
         </div>
 

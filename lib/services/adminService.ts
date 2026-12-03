@@ -157,7 +157,8 @@ export async function updateAdminProfile(profile: AdminProfile): Promise<AdminPr
   const payload = {
     fullName: profile.fullName?.trim(),
     email: profile.email?.trim(),
-    phone: Number(profile.phone),
+    // Teléfono vacío → no se manda (el PATCH es parcial); Number("") lo guardaba como 0.
+    phone: String(profile.phone ?? "").trim() ? Number(String(profile.phone).trim()) : undefined,
     businessName: profile.businessName?.trim(),
     colorTypes: profile.colorTypes,
   };
@@ -199,12 +200,19 @@ export interface BestProductRanking {
 
 /**
  * Actualiza el color de acento (field colorTypes -> enum ColorTypes) del administrador.
- * Trae el perfil actual para hacer un PATCH parcial sin pisar otros campos.
+ * PATCH /api/user/modify es parcial (lo que no llega no se toca): se manda solo { colorTypes }.
+ * Antes se releía y reenviaba el perfil completo, y fallaba con 400 si businessName estaba
+ * vacío, además de guardar phone = 0 a quien no tenía teléfono.
  */
 export async function updateColorTypes(colorTypes: string): Promise<AdminProfile> {
-  const current = await fetchAdminProfile();
-  // updateAdminProfile manda solo { fullName, email, phone, businessName, colorTypes }.
-  return updateAdminProfile({ ...current, colorTypes });
+  const res = await fetchClient(`api/user/modify`, {
+    method: "PATCH",
+    body: JSON.stringify({ colorTypes }),
+  });
+  if (!res.ok) {
+    throw new Error((await readBackendMessage(res)) ?? "No se pudo guardar el color");
+  }
+  return res.json();
 }
 
 /**

@@ -1,107 +1,70 @@
 "use client"
 
-import { Suspense, useEffect, useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
-import { CheckCircle2, Loader2, Mail, XCircle } from "lucide-react"
+import { CheckCircle2, Loader2, Mail } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AuthShell } from "@/components/auth/auth-shell"
+import { CodeInput, isCompleteCode } from "@/components/auth/code-input"
 import { getNetworkErrorMessage, isNetworkOrApiDown } from "@/lib/api-errors"
+import { clearPendingEmail, readPendingEmail, rememberPendingEmail } from "@/lib/auth/pending-email"
 import { resendVerification, verifyEmail } from "@/lib/services/authService"
 
-// El token sirve una sola vez: Strict Mode monta el efecto dos veces en desarrollo, así que las
-// dos pasadas comparten la misma petición.
-const inflight = new globalThis.Map<string, Promise<void>>()
-
-function verifyOnce(token: string) {
-  let pending = inflight.get(token)
-  if (!pending) {
-    pending = verifyEmail(token)
-    inflight.set(token, pending)
-  }
-  return pending
-}
-
-/** Formulario para pedir otro enlace (POST /api/auth/resend-verification). */
-function ResendForm() {
+/**
+ * Verificar correo con el código de 6 dígitos (POST /api/auth/verify-email { email, code }).
+ * El botón del correo abre esta página sin parámetros: el correo se prellena si quedó guardado
+ * tras el registro o el login de una cuenta sin verificar.
+ */
+function VerifyEmailForm() {
   const [email, setEmail] = useState("")
-  const [sending, setSending] = useState(false)
-  const [message, setMessage] = useState<string | null>(null)
+  const [code, setCode] = useState("")
+  const [verifying, setVerifying] = useState(false)
+  const [verified, setVerified] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const [resending, setResending] = useState(false)
+  const [resendMessage, setResendMessage] = useState<string | null>(null)
+
+  useEffect(() => {
+    setEmail((current) => current || readPendingEmail())
+  }, [])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!email.trim()) return
-    setSending(true)
+    if (!email.trim() || !isCompleteCode(code)) return
+    setVerifying(true)
+    setError(null)
     try {
-      setMessage(await resendVerification(email))
+      await verifyEmail(email, code)
+      clearPendingEmail()
+      setVerified(true)
     } catch (err) {
-      setMessage(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo reenviar el enlace.")
+      setError(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo verificar el correo.")
     } finally {
-      setSending(false)
+      setVerifying(false)
     }
   }
 
-  return (
-    <form onSubmit={handleSubmit} className="space-y-3 text-left">
-      <div className="space-y-2">
-        <Label htmlFor="resend-email" className="text-sm font-medium">Pedir otro enlace</Label>
-        <div className="relative">
-          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-          <Input
-            id="resend-email"
-            type="email"
-            placeholder="tu@correo.com"
-            autoComplete="email"
-            className="pl-10"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            required
-          />
-        </div>
-      </div>
-      <Button type="submit" variant="outline" className="w-full gap-2" disabled={sending}>
-        {sending && <Loader2 className="size-4 animate-spin" />}
-        Reenviar enlace
-      </Button>
-      {message && <p role="status" className="text-sm text-muted-foreground">{message}</p>}
-    </form>
-  )
-}
-
-function VerifyEmailContent() {
-  const token = useSearchParams().get("token")?.trim() ?? ""
-  const [status, setStatus] = useState<"loading" | "ok" | "error">(token ? "loading" : "error")
-  const [error, setError] = useState<string | null>(token ? null : "El enlace no es válido: le falta el código de verificación.")
-
-  useEffect(() => {
-    if (!token) return
-    let active = true
-    verifyOnce(token)
-      .then(() => {
-        if (active) setStatus("ok")
-      })
-      .catch((err) => {
-        if (!active) return
-        setStatus("error")
-        setError(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo verificar el correo.")
-      })
-    return () => {
-      active = false
+  const handleResend = async () => {
+    if (!email.trim()) {
+      setResendMessage("Escribe tu correo para enviarte otro código.")
+      return
     }
-  }, [token])
-
-  if (status === "loading") {
-    return (
-      <div role="status" className="flex flex-col items-center gap-3 py-6 text-center">
-        <Loader2 className="size-8 animate-spin text-primary" />
-        <p className="text-sm text-muted-foreground">Verificando tu correo…</p>
-      </div>
-    )
+    setResending(true)
+    try {
+      rememberPendingEmail(email)
+      setResendMessage(await resendVerification(email))
+      setCode("")
+      setError(null)
+    } catch (err) {
+      setResendMessage(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo reenviar el código.")
+    } finally {
+      setResending(false)
+    }
   }
 
-  if (status === "ok") {
+  if (verified) {
     return (
       <div role="status" className="space-y-4 text-center">
         <CheckCircle2 className="mx-auto size-10 text-primary" />
@@ -117,22 +80,48 @@ function VerifyEmailContent() {
   }
 
   return (
-    <div className="space-y-5 text-center">
-      <div role="alert" className="space-y-2">
-        <XCircle className="mx-auto size-10 text-destructive" />
-        <p className="text-sm text-destructive">{error}</p>
+    <form onSubmit={handleSubmit} className="space-y-4">
+      <div className="space-y-2">
+        <Label htmlFor="verify-email" className="text-sm font-medium">Correo electrónico</Label>
+        <div className="relative">
+          <Mail className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            id="verify-email"
+            type="email"
+            placeholder="tu@correo.com"
+            autoComplete="email"
+            className="pl-10"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+        </div>
       </div>
-      <ResendForm />
-    </div>
+      <CodeInput value={code} onChange={setCode} />
+
+      {error && <p role="alert" className="text-sm text-destructive">{error}</p>}
+
+      <Button type="submit" className="w-full gap-2" disabled={verifying || !email.trim() || !isCompleteCode(code)}>
+        {verifying && <Loader2 className="size-4 animate-spin" />}
+        Verificar correo
+      </Button>
+
+      <div className="space-y-2 text-center">
+        <Button type="button" variant="ghost" size="sm" onClick={handleResend} disabled={resending}>
+          {resending && <Loader2 className="size-4 animate-spin" />}
+          Pedir otro código
+        </Button>
+        {resendMessage && <p role="status" className="text-xs text-muted-foreground">{resendMessage}</p>}
+        <p className="text-xs text-muted-foreground">Solo vale el último código que te enviamos.</p>
+      </div>
+    </form>
   )
 }
 
 export default function VerifyEmailPage() {
   return (
-    <AuthShell title="Verificación de correo" description="Activamos tu cuenta con el enlace que te enviamos por correo.">
-      <Suspense fallback={<div className="h-24 animate-pulse rounded-md bg-muted/50" />}>
-        <VerifyEmailContent />
-      </Suspense>
+    <AuthShell title="Verifica tu correo" description="Escribe el código de 6 dígitos que te enviamos por correo para activar tu cuenta.">
+      <VerifyEmailForm />
     </AuthShell>
   )
 }

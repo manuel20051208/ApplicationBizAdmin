@@ -2,20 +2,22 @@
 
 import { Suspense, useState } from "react"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
-import { CheckCircle2, Loader2, Mail } from "lucide-react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { Loader2, Mail } from "lucide-react"
+import { toast } from "sonner"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { AuthShell } from "@/components/auth/auth-shell"
 import { getNetworkErrorMessage, isNetworkOrApiDown } from "@/lib/api-errors"
 import { requestPasswordReset } from "@/lib/services/authService"
+import { rememberPendingEmail } from "@/lib/auth/pending-email"
 
 function ForgotPasswordForm() {
   const searchParams = useSearchParams()
+  const router = useRouter()
   const [email, setEmail] = useState(searchParams.get("email") ?? "")
   const [sending, setSending] = useState(false)
-  const [sentMessage, setSentMessage] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -27,33 +29,17 @@ function ForgotPasswordForm() {
     setSending(true)
     setError(null)
     try {
-      // El backend responde lo mismo exista o no la cuenta: se muestra tal cual.
-      setSentMessage(await requestPasswordReset(email))
+      // El backend responde lo mismo exista o no la cuenta: se muestra tal cual y se pasa
+      // directo a escribir el código (con el correo ya prellenado).
+      const message = await requestPasswordReset(email)
+      rememberPendingEmail(email)
+      toast.success(message)
+      router.push("/reset-password")
     } catch (err) {
-      setError(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo enviar el enlace.")
+      setError(isNetworkOrApiDown(err) ? getNetworkErrorMessage() : err instanceof Error ? err.message : "No se pudo enviar el código.")
     } finally {
       setSending(false)
     }
-  }
-
-  if (sentMessage) {
-    return (
-      <div className="space-y-4 text-center">
-        <CheckCircle2 className="mx-auto size-10 text-primary" />
-        <p className="text-sm text-foreground">{sentMessage}</p>
-        <p className="text-xs text-muted-foreground">
-          El enlace vence en 30 minutos. Si tienes cuenta de administrador y de cliente con este correo, te llega uno por cada cuenta.
-        </p>
-        <div className="flex flex-col gap-2">
-          <Button asChild>
-            <Link href="/login">Volver al inicio de sesión</Link>
-          </Button>
-          <Button variant="ghost" onClick={() => setSentMessage(null)}>
-            Enviar de nuevo
-          </Button>
-        </div>
-      </div>
-    )
   }
 
   return (
@@ -77,8 +63,11 @@ function ForgotPasswordForm() {
       {error && <p className="text-sm text-destructive">{error}</p>}
       <Button type="submit" className="w-full gap-2" disabled={sending}>
         {sending && <Loader2 className="size-4 animate-spin" />}
-        Enviar enlace
+        Enviar código
       </Button>
+      <p className="text-center text-xs text-muted-foreground">
+        ¿Ya tienes un código? <Link href="/reset-password" className="underline underline-offset-2 hover:text-foreground">Escríbelo aquí</Link>
+      </p>
     </form>
   )
 }
@@ -87,7 +76,7 @@ export default function ForgotPasswordPage() {
   return (
     <AuthShell
       title="¿Olvidaste tu contraseña?"
-      description="Escribe el correo de tu cuenta y te enviamos un enlace para crear una nueva."
+      description="Escribe el correo de tu cuenta y te enviamos un código de 6 dígitos para crear una nueva."
     >
       <Suspense fallback={<div className="h-24 animate-pulse rounded-md bg-muted/50" />}>
         <ForgotPasswordForm />

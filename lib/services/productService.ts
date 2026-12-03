@@ -64,7 +64,7 @@ export async function fetchProducts(sizePage: number = 50): Promise<Product[]> {
 }
 
 export async function fetchActiveProductsWithImages(adminId?: number): Promise<Product[]> {
-  const res = await fetchClient(`${API_BASE}/search/active-with-images`);
+  const res = await fetchClient(`${API_BASE}/search/active-with-images`, { requireAuth: false });
   if (!res.ok) throw new Error("Error al obtener productos con imágenes");
   return res.json();
 }
@@ -78,7 +78,7 @@ export async function fetchAllProductsWithImages(sizePage?: number): Promise<Pro
 }
 
 export async function fetchProductById(id: number): Promise<Product[]> {
-  const res = await fetchClient(`${API_BASE}/search/id/${id}`);
+  const res = await fetchClient(`${API_BASE}/search/id/${id}`, { requireAuth: false });
   if (!res.ok) throw new Error("Error al buscar producto por ID");
   return res.json();
 }
@@ -94,7 +94,7 @@ export async function fetchProductByName(name: string): Promise<Product> {
  * solo activos con al menos una imagen (ya filtrado por el backend).
  */
 export async function fetchRelatedProducts(productId: number, limit = 4): Promise<Product[]> {
-  const res = await fetchClient(`${API_BASE}/${productId}/related?limit=${limit}`);
+  const res = await fetchClient(`${API_BASE}/${productId}/related?limit=${limit}`, { requireAuth: false });
   if (!res.ok) throw new Error("Error al obtener productos relacionados");
   const data = await res.json();
   return Array.isArray(data) ? data : [];
@@ -107,7 +107,7 @@ export async function fetchProductsByCategory(category: string): Promise<Product
 }
 
 export async function fetchProductImages(productId: number): Promise<ProductImage[]> {
-  const res = await fetchClient(`${IMAGE_API}/${productId}`);
+  const res = await fetchClient(`${IMAGE_API}/${productId}`, { requireAuth: false });
   if (!res.ok) throw new Error("Error al obtener imágenes");
   return res.json();
 }

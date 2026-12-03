@@ -72,6 +72,7 @@ export default function ProductoPage() {
   const [product, setProduct] = useState<ProductWithImages | null>(null)
   const [catalog, setCatalog] = useState<ProductWithImages[]>([])
   const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState(false)
   const { favorites, toggleFavorite } = useFavorites()
   const { cart, setCart } = useCart()
   const [qty, setQty] = useState(1)
@@ -109,6 +110,9 @@ export default function ProductoPage() {
   }, [])
 
   const loadProduct = useCallback(async () => {
+    setLoading(true)
+    setLoadError(false)
+    setProduct(null)
     try {
       // 1) Consultar solo el producto pedido (una fila) en vez de bajar el
       // catálogo completo antes de pintar el detalle.
@@ -153,6 +157,7 @@ export default function ProductoPage() {
       }
     } catch (err) {
       console.error("Error al cargar producto:", err)
+      setLoadError(true)
     } finally {
       setLoading(false)
     }
@@ -204,7 +209,11 @@ export default function ProductoPage() {
   }, [productId])
 
   useEffect(() => {
-    if (Number.isFinite(productId)) loadProduct()
+    if (Number.isSafeInteger(productId) && productId > 0) {
+      void loadProduct()
+    } else {
+      setLoading(false)
+    }
   }, [loadProduct, productId])
 
   useEffect(() => {
@@ -309,8 +318,12 @@ export default function ProductoPage() {
     return (
       <div className="flex flex-col items-center justify-center py-24 text-center">
         <PackageEmpty />
-        <h2 className="mt-4 text-lg font-semibold text-foreground">Producto no encontrado</h2>
-        <p className="mt-1 text-sm text-muted-foreground">Es posible que ya no esté disponible.</p>
+        <h2 className="mt-4 text-lg font-semibold text-foreground">
+          {loadError ? "No se pudo cargar el producto" : "Producto no encontrado"}
+        </h2>
+        <p className="mt-1 text-sm text-muted-foreground">
+          {loadError ? "Inténtalo de nuevo más tarde." : "Es posible que ya no esté disponible."}
+        </p>
         <Button className="mt-6 gap-2" onClick={() => router.push("/portal")}>
           <ArrowLeft className="size-4" />
           Volver a la tienda

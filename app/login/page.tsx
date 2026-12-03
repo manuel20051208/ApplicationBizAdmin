@@ -21,6 +21,7 @@ import {
   type AuthRole,
 } from "@/lib/services/authService"
 import { getStoredUser, isSessionExpired } from "@/lib/auth/session"
+import { rememberPendingEmail } from "@/lib/auth/pending-email"
 
 type Role = "admin" | "customer"
 
@@ -31,7 +32,7 @@ export default function LoginPage() {
   const [isLogin, setIsLogin] = useState(true)
   const [showPassword, setShowPassword] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
-  // V20: cuenta creada sin sesión o login de una cuenta sin verificar → aviso con "Reenviar enlace".
+  // V20: cuenta creada sin sesión o login de una cuenta sin verificar → aviso con "Escribir el código" / "Pedir otro código".
   const [verifyNotice, setVerifyNotice] = useState<{ email: string; reason: "registered" | "unverified" } | null>(null)
   const [resending, setResending] = useState(false)
   const [resendMessage, setResendMessage] = useState<string | null>(null)
@@ -42,7 +43,7 @@ export default function LoginPage() {
     try {
       setResendMessage(await resendVerification(verifyNotice.email))
     } catch (error) {
-      setResendMessage(isNetworkOrApiDown(error) ? getNetworkErrorMessage() : error instanceof Error ? error.message : "No se pudo reenviar el enlace.")
+      setResendMessage(isNetworkOrApiDown(error) ? getNetworkErrorMessage() : error instanceof Error ? error.message : "No se pudo reenviar el código.")
     } finally {
       setResending(false)
     }
@@ -123,10 +124,11 @@ export default function LoginPage() {
           )
         }
         // V20: el registro ya no inicia sesión; hay que verificar el correo y luego entrar.
+        // El código de 6 dígitos llega al correo: se lleva directo a la pantalla del código.
         if (registered.pendingVerification) {
-          setVerifyNotice({ email: formData.email.trim(), reason: "registered" })
-          setIsLogin(true)
-          setFormData((prev) => ({ ...prev, password: "" }))
+          rememberPendingEmail(formData.email)
+          toast.success("Cuenta creada. Te enviamos un código para verificar tu correo.")
+          window.location.assign("/verify-email")
           return
         }
         toast.success("Usuario registrado exitosamente");
@@ -140,6 +142,7 @@ export default function LoginPage() {
       }
     } catch (error) {
       if (error instanceof EmailNotVerifiedError) {
+        rememberPendingEmail(error.email)
         setVerifyNotice({ email: error.email, reason: "unverified" })
         return
       }
@@ -305,12 +308,15 @@ export default function LoginPage() {
                 </p>
                 <p className="text-muted-foreground">
                   {verifyNotice.reason === "registered"
-                    ? <>Te enviamos un enlace a <span className="font-medium text-foreground">{verifyNotice.email}</span>. Ábrelo para activar tu cuenta y luego inicia sesión.</>
-                    : <>Abre el enlace que te enviamos a <span className="font-medium text-foreground">{verifyNotice.email}</span> y vuelve a iniciar sesión.</>}
+                    ? <>Te enviamos un código a <span className="font-medium text-foreground">{verifyNotice.email}</span>. Escríbelo para activar tu cuenta y luego inicia sesión.</>
+                    : <>Escribe el código de 6 dígitos que te enviamos a <span className="font-medium text-foreground">{verifyNotice.email}</span> y vuelve a iniciar sesión.</>}
                 </p>
                 <div className="flex flex-wrap items-center gap-2">
+                  <Button asChild size="sm">
+                    <Link href="/verify-email">Escribir el código</Link>
+                  </Button>
                   <Button type="button" size="sm" variant="outline" onClick={handleResend} disabled={resending}>
-                    {resending ? "Enviando..." : "Reenviar enlace"}
+                    {resending ? "Enviando..." : "Pedir otro código"}
                   </Button>
                   {resendMessage && <span className="text-xs text-muted-foreground">{resendMessage}</span>}
                 </div>

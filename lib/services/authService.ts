@@ -136,7 +136,7 @@ export async function registerAndSave(
 // Sirven para admin y cliente, y van sin token.
 
 const FORGOT_PASSWORD_FALLBACK =
-  "Si el correo esta registrado, te enviamos un enlace para restablecer la contrasena.";
+  "Si el correo esta registrado, te enviamos un codigo para restablecer la contrasena.";
 
 async function readAuthMessage(res: Response): Promise<string | null> {
   const { readBackendMessage } = await import("@/lib/api-errors");
@@ -155,43 +155,44 @@ export async function requestPasswordReset(email: string): Promise<string> {
     body: JSON.stringify({ email: email.trim() }),
   });
   const message = await readAuthMessage(res);
-  if (!res.ok) throw new Error(message || `No se pudo enviar el enlace (${res.status})`);
+  if (!res.ok) throw new Error(message || `No se pudo enviar el código (${res.status})`);
   return message || FORGOT_PASSWORD_FALLBACK;
 }
 
 /**
- * POST /api/auth/reset-password { token, newPassword } → 204. Cierra las sesiones abiertas
- * de esa cuenta. 400 = enlace inválido/usado/vencido (30 min) o contraseña que no cumple.
+ * POST /api/auth/reset-password { email, code, newPassword } → 204. Cierra las sesiones abiertas
+ * de esa cuenta. 400 = código incorrecto/vencido/reemplazado, demasiados intentos (5 por código,
+ * 10 por cuenta en 24 h) o contraseña que no cumple; el `message` se muestra tal cual.
  */
-export async function resetPassword(token: string, newPassword: string): Promise<void> {
+export async function resetPassword(email: string, code: string, newPassword: string): Promise<void> {
   const res = await fetchClient("api/auth/reset-password", {
     method: "POST",
     requireAuth: false,
     skipSessionCheck: true,
-    body: JSON.stringify({ token, newPassword }),
+    body: JSON.stringify({ email: email.trim(), code: code.trim(), newPassword }),
   });
   if (!res.ok) {
     const message = await readAuthMessage(res);
-    throw new Error(message || "El enlace no es válido o ya venció. Pide otro enlace.");
+    throw new Error(message || "El código no es válido o ya venció. Pide otro código.");
   }
 }
 
 // ==================== VERIFICACIÓN DE CORREO (V20) ====================
 
 /**
- * POST /api/auth/verify-email { token } → 204 (correo verificado; después se inicia sesión normal).
- * 400 = enlace inválido, usado o vencido (24 h). Público.
+ * POST /api/auth/verify-email { email, code } → 204 (correo verificado; después se inicia sesión
+ * normal). 400 = código incorrecto/vencido/reemplazado o demasiados intentos. Público.
  */
-export async function verifyEmail(token: string): Promise<void> {
+export async function verifyEmail(email: string, code: string): Promise<void> {
   const res = await fetchClient("api/auth/verify-email", {
     method: "POST",
     requireAuth: false,
     skipSessionCheck: true,
-    body: JSON.stringify({ token }),
+    body: JSON.stringify({ email: email.trim(), code: code.trim() }),
   });
   if (!res.ok) {
     const message = await readAuthMessage(res);
-    throw new Error(message || "El enlace no es válido o ya venció. Pide uno nuevo.");
+    throw new Error(message || "El código no es válido o ya venció. Pide otro código.");
   }
 }
 
@@ -207,8 +208,8 @@ export async function resendVerification(email: string): Promise<string> {
     body: JSON.stringify({ email: email.trim() }),
   });
   const message = await readAuthMessage(res);
-  if (!res.ok) throw new Error(message || `No se pudo reenviar el enlace (${res.status})`);
-  return message || "Si hay una cuenta sin verificar con ese correo, te enviamos un nuevo enlace.";
+  if (!res.ok) throw new Error(message || `No se pudo reenviar el código (${res.status})`);
+  return message || "Si hay una cuenta sin verificar con ese correo, te enviamos un código nuevo.";
 }
 
 /**
