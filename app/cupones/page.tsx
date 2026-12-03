@@ -2,8 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react"
 import {
+  CalendarClock,
   CheckCircle2,
   Copy,
+  Layers,
   Loader2,
   MoreHorizontal,
   Pencil,
@@ -60,6 +62,11 @@ import {
   fetchMyShCoupons,
   sendShCouponToClient,
   updateShProductCoupon,
+  createBasicCoupon,
+  updateBasicCoupon,
+  toLocalDateTime,
+  nowLocalInput,
+  isScheduled,
   type CouponAssignment,
   type ProductCoupon,
   type ShProductCoupon,
@@ -70,6 +77,11 @@ function formatDate(value: string) {
   return Number.isNaN(date.getTime())
     ? value
     : date.toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "numeric" })
+}
+
+function formatShortDate(value: string) {
+  const date = new Date(value)
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit" })
 }
 
 function isExpired(value: string) {
@@ -94,6 +106,12 @@ export default function CuponesPage() {
   const [quantity, setQuantity] = useState("1")
   const [unlimitedQuantity, setUnlimitedQuantity] = useState(false)
   const [expiresAt, setExpiresAt] = useState("")
+  // Básico = toda la tienda, sin límite de usos, público (POST/PUT {base}/basic).
+  // Avanzado = productos, usos y clientes elegidos (el formulario de siempre).
+  const [mode, setMode] = useState<"basic" | "advanced">("basic")
+  const [startsAt, setStartsAt] = useState(() => nowLocalInput())
+  // Editando un básico: true cuando el admin pidió "Convertir en avanzado".
+  const [converting, setConverting] = useState(false)
   const [allClients, setAllClients] = useState(true)
   // Público = sin asignaciones: cualquiera con el código, 1 uso por cliente.
   // Con clientes = exclusivo: solo los asignados, hasta su usageLimit.
@@ -211,9 +229,15 @@ export default function CuponesPage() {
       ? Object.values(clientLimits).every((raw) => raw.trim() === "" || parseUsageLimit(raw) != null)
       : true
     const isEditing = editingCoupon != null || editingShCoupon != null
+    if (mode === "basic") {
+      const start = new Date(startsAt).getTime()
+      const end = new Date(expiresAt).getTime()
+      return Boolean(code.trim() && value > 0 && value <= 100 && startsAt && expiresAt && end > start && end > Date.now())
+    }
+    const startOk = !startsAt || !expiresAt || new Date(startsAt).getTime() < new Date(expiresAt).getTime()
     const audienceOk = isEditing || isPublic || ((allClients || selectedClients.length > 0) && globalLimitOk && overridesOk)
-    return Boolean(code.trim() && expiresAt && value > 0 && value <= 100 && (unlimitedQuantity || uses > 0) && effectiveCount > 0 && audienceOk)
-  }, [code, discount, quantity, unlimitedQuantity, expiresAt, effectiveCount, allClients, selectedClients.length, editingCoupon, editingShCoupon, usageLimit, usageLimitMode, clientLimits, isPublic])
+    return Boolean(code.trim() && expiresAt && startOk && value > 0 && value <= 100 && (unlimitedQuantity || uses > 0) && effectiveCount > 0 && audienceOk)
+  }, [code, discount, quantity, unlimitedQuantity, expiresAt, startsAt, mode, effectiveCount, allClients, selectedClients.length, editingCoupon, editingShCoupon, usageLimit, usageLimitMode, clientLimits, isPublic])
 
   const resetForm = () => {
     setCode("")
@@ -232,12 +256,24 @@ export default function CuponesPage() {
     setClientLimits({})
     setEditingCoupon(null)
     setEditingShCoupon(null)
+    setMode("basic")
+    setStartsAt(nowLocalInput())
+    setConverting(false)
+  }
+
+  // Cambiar de modo solo al crear; al editar lo fija el tipo del cupón (o "Convertir en avanzado").
+  const handleModeChange = (next: "basic" | "advanced") => {
+    setMode(next)
+    if (next === "basic" && !startsAt) setStartsAt(nowLocalInput())
   }
 
   const handleStartEdit = (coupon: ProductCoupon) => {
     setCouponType("product")
     setEditingCoupon(coupon)
     setEditingShCoupon(null)
+    setMode(coupon.appliesToAll ? "basic" : "advanced")
+    setConverting(false)
+    setStartsAt(coupon.startDate ? coupon.startDate.slice(0, 16) : "")
     setCode(coupon.cuponCode)
     setDiscount(String(coupon.discount))
     setQuantity(coupon.quantity != null ? String(coupon.quantity) : "1")
@@ -253,6 +289,9 @@ export default function CuponesPage() {
     setCouponType("secondhand")
     setEditingCoupon(null)
     setEditingShCoupon(coupon)
+    setMode(coupon.appliesToAll ? "basic" : "advanced")
+    setConverting(false)
+    setStartsAt(coupon.startDate ? coupon.startDate.slice(0, 16) : "")
     setCode(coupon.shCuponCode)
     setDiscount(String(coupon.discount))
     setQuantity(coupon.quantity != null ? String(coupon.quantity) : "1")
@@ -270,21 +309,35 @@ export default function CuponesPage() {
     const value = Number(discount)
     const uses = Number(quantity)
     if (!canSubmit) {
-      toast.error("Completa el código, descuento, vigencia, usos y productos aplicables")
+      toast.error(mode === "basic"
+        ? "Completa el código, el descuento y las fechas (el fin debe ser posterior al inicio)"
+        : "Completa el código, descuento, vigencia, usos y productos aplicables")
       return
     }
+    const startDate = startsAt ? toLocalDateTime(startsAt) : null
 
     setSaving(true)
     try {
-      if (editingCoupon) {
+      if (mode === "basic") {
+        const payload = { cuponCode: code.trim().toUpperCase(), startDate: toLocalDateTime(startsAt), endDate: toLocalDateTime(expiresAt), discount: value }
+        const editingId = editingCoupon?.id ?? editingShCoupon?.id
+        if (editingId != null) {
+          await updateBasicCoupon(couponType, editingId, payload)
+          toast.success("Cupón actualizado correctamente")
+        } else {
+          await createBasicCoupon(couponType, payload)
+          toast.success("Cupón básico creado: aplica a toda la tienda")
+        }
+      } else if (editingCoupon) {
         await updateProductCoupon(editingCoupon.id, {
           cuponCode: code.trim().toUpperCase(),
           cuponDateLimit: expiresAt,
           discount: value,
           quantity: uses,
           productIds: effectiveProductIds,
+          startDate,
         })
-        toast.success("Cupón actualizado correctamente")
+        toast.success(converting ? "Cupón convertido en avanzado: ya puedes asignarlo o enviarlo" : "Cupón actualizado correctamente")
       } else if (editingShCoupon) {
         await updateShProductCoupon(editingShCoupon.id, {
           shCuponCode: code.trim().toUpperCase(),
@@ -292,8 +345,9 @@ export default function CuponesPage() {
           discount: value,
           quantity: unlimitedQuantity ? null : uses,
           shProductIds: effectiveProductIds,
+          startDate,
         })
-        toast.success("Cupón SH actualizado correctamente")
+        toast.success(converting ? "Cupón convertido en avanzado: ya puedes asignarlo o enviarlo" : "Cupón SH actualizado correctamente")
       } else {
         const createdCoupon = couponType === "secondhand"
           ? await createShProductCoupon({
@@ -302,6 +356,7 @@ export default function CuponesPage() {
             discount: value,
             quantity: unlimitedQuantity ? null : uses,
             shProductIds: effectiveProductIds,
+            startDate,
           })
           : await createProductCoupon({
             cuponCode: code.trim().toUpperCase(),
@@ -310,6 +365,7 @@ export default function CuponesPage() {
             discount: value,
             quantity: uses,
             productIds: effectiveProductIds,
+            startDate,
           })
         const globalLimit = parseUsageLimit(usageLimit)
         const assignRequests = isPublic ? [] : usageLimitMode === "custom"
@@ -524,32 +580,103 @@ export default function CuponesPage() {
               </CardHeader>
               <CardContent>
                 <form className="space-y-4" onSubmit={handleSubmit}>
+                  {/* Modo: Básico (toda la tienda) o Avanzado (productos, usos y clientes). */}
+                  <div className="space-y-2">
+                    <div role="radiogroup" aria-label="Tipo de cupón" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted/40 p-1">
+                      {([
+                        { id: "basic", label: "Básico", icon: Tag },
+                        { id: "advanced", label: "Avanzado", icon: Layers },
+                      ] as const).map((option) => {
+                        const isActive = mode === option.id
+                        const isEditing = editingCoupon != null || editingShCoupon != null
+                        const locked = isEditing && !isActive
+                        return (
+                          <button
+                            key={option.id}
+                            type="button"
+                            role="radio"
+                            aria-checked={isActive}
+                            disabled={locked}
+                            onClick={() => handleModeChange(option.id)}
+                            className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-3 py-1.5 text-sm transition-all disabled:cursor-not-allowed disabled:opacity-40 ${isActive ? "bg-background font-medium text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
+                          >
+                            <option.icon className="size-3.5" aria-hidden="true" />
+                            {option.label}
+                          </button>
+                        )
+                      })}
+                    </div>
+                    <p className="text-xs text-muted-foreground">
+                      {mode === "basic"
+                        ? "Aplica a toda la tienda (también a lo que agregues después), sin límite de usos. Cada cliente lo usa 1 vez."
+                        : converting
+                          ? "Elige productos y usos. Al guardar, el cupón queda avanzado y ya se puede asignar o enviar."
+                          : "Elige productos, número de usos y qué clientes pueden usarlo."}
+                    </p>
+                    {mode === "basic" && (editingCoupon != null || editingShCoupon != null) && (
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="w-full gap-1.5"
+                        onClick={() => { setConverting(true); setMode("advanced"); setAllProducts(true); setSelectedProducts([]); setQuantity("1"); setUnlimitedQuantity(couponType === "secondhand") }}
+                      >
+                        <Layers className="size-4" /> Convertir en avanzado
+                      </Button>
+                    )}
+                  </div>
+
                   <div className="grid gap-2">
                     <Label htmlFor="coupon-code">Código</Label>
-                    <Input id="coupon-code" value={code} onChange={(event) => setCode(event.target.value.toUpperCase())} placeholder="VERDE20" maxLength={30} />
+                    <Input
+                      id="coupon-code"
+                      value={code}
+                      // Máx. 15; en cupones de productos nuevos solo letras y números.
+                      onChange={(event) => setCode((couponType === "product" ? event.target.value.replace(/[^a-zA-Z0-9]/g, "") : event.target.value).toUpperCase())}
+                      placeholder="VERANO10"
+                      maxLength={15}
+                    />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2">
+                  <div className={`grid gap-4 ${mode === "advanced" ? "sm:grid-cols-2" : ""}`}>
                     <div className="grid gap-2">
                       <Label htmlFor="coupon-discount">Descuento (%)</Label>
                       <Input id="coupon-discount" type="number" min="1" max="100" value={discount} onChange={(event) => setDiscount(event.target.value)} placeholder="20" />
                     </div>
-                    <div className="grid gap-2">
+                    {mode === "advanced" && <div className="grid gap-2">
                       <Label htmlFor="coupon-quantity">Nº de usos</Label>
                       <Input id="coupon-quantity" type="number" min="1" value={quantity} disabled={couponType === "secondhand" && unlimitedQuantity} onChange={(event) => setQuantity(event.target.value)} />
                       {couponType === "secondhand" && <label className="flex items-center gap-2 text-xs text-muted-foreground"><input type="checkbox" checked={unlimitedQuantity} onChange={(event) => setUnlimitedQuantity(event.target.checked)} className="size-3.5 accent-[var(--primary)]" /> Uso ilimitado</label>}
+                    </div>}
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="grid gap-2">
+                      <Label htmlFor="coupon-starts">Empieza{mode === "advanced" && <span className="font-normal text-muted-foreground"> (opcional)</span>}</Label>
+                      <Input
+                        id="coupon-starts"
+                        type="datetime-local"
+                        value={startsAt}
+                        onChange={(event) => setStartsAt(event.target.value)}
+                        className="[color-scheme:light] dark:[color-scheme:dark]"
+                      />
+                      {mode === "advanced" && !startsAt && <span className="text-xs text-muted-foreground">Vacío = vale desde ya.</span>}
+                    </div>
+                    <div className="grid gap-2">
+                      <Label htmlFor="coupon-expires">Vence</Label>
+                      <Input
+                        id="coupon-expires"
+                        type="datetime-local"
+                        value={expiresAt}
+                        min={startsAt || nowLocalInput()}
+                        onChange={(event) => setExpiresAt(event.target.value)}
+                        className="[color-scheme:light] dark:[color-scheme:dark]"
+                      />
                     </div>
                   </div>
-                  <div className="grid gap-2">
-                    <Label htmlFor="coupon-expires">Vence</Label>
-                    <Input
-                      id="coupon-expires"
-                      type="datetime-local"
-                      value={expiresAt}
-                      min={new Date().toISOString().slice(0, 16)}
-                      onChange={(event) => setExpiresAt(event.target.value)}
-                      className="[color-scheme:light] dark:[color-scheme:dark]"
-                    />
-                  </div>
+                  {startsAt && expiresAt && new Date(expiresAt).getTime() <= new Date(startsAt).getTime() && (
+                    <p className="text-xs text-destructive">La fecha de fin debe ser posterior a la de inicio.</p>
+                  )}
+
+                  {mode === "advanced" && <>
 
                   <div className="space-y-3 rounded-xl border border-border bg-muted/20 p-3">
                     <div className="flex items-center justify-between gap-2">
@@ -659,10 +786,11 @@ export default function CuponesPage() {
                     </div>
                     </>)}
                   </div>
+                  </>}
 
                   <Button type="submit" className="w-full gap-2" disabled={saving || loading || !canSubmit}>
                     {saving ? <Loader2 className="size-4 animate-spin" /> : editingCoupon != null || editingShCoupon != null ? <Pencil className="size-4" /> : <Tag className="size-4" />}
-                    {saving ? (editingCoupon != null || editingShCoupon != null ? "Guardando..." : "Creando...") : editingCoupon != null || editingShCoupon != null ? "Guardar cambios" : "Crear cupón"}
+                    {saving ? (editingCoupon != null || editingShCoupon != null ? "Guardando..." : "Creando...") : converting ? "Convertir y guardar" : editingCoupon != null || editingShCoupon != null ? "Guardar cambios" : mode === "basic" ? "Crear cupón básico" : "Crear cupón"}
                   </Button>
                   {(editingCoupon != null || editingShCoupon != null) && <Button type="button" variant="outline" className="w-full" onClick={resetForm}>Cancelar edición</Button>}
                 </form>
@@ -685,29 +813,46 @@ export default function CuponesPage() {
                   const isSh = "shCuponCode" in coupon
                   const couponCode = isSh ? coupon.shCuponCode : coupon.cuponCode
                   const productIds = isSh ? coupon.shProductIds : coupon.productIds
+                  const isBasic = coupon.appliesToAll === true
+                  const scheduled = isScheduled(coupon.startDate)
+                  const startEdit = () => { if (isSh) handleStartEditSh(coupon as ShProductCoupon); else handleStartEdit(coupon as ProductCoupon) }
                   return <div key={coupon.id} className="flex flex-col gap-3 rounded-xl border border-border p-4 sm:flex-row sm:items-center sm:justify-between">
                     <div className="min-w-0 space-y-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono text-lg font-bold tracking-wide">{couponCode}</span>
                         <Badge variant="secondary" className="font-semibold text-primary">{coupon.discount}%</Badge>
-                        <span className={`inline-flex items-center gap-1 text-xs font-medium ${active ? "text-primary" : "text-muted-foreground"}`}>
-                          {active ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
-                          {active ? "Activo" : "Expirado"}
-                        </span>
+                        <Badge variant="outline" className="font-normal">{isBasic ? "Básico" : "Avanzado"}</Badge>
+                        {scheduled && !expired ? (
+                          <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-600 dark:text-amber-400">
+                            <CalendarClock className="size-3.5" /> Programado (desde {formatShortDate(coupon.startDate as string)})
+                          </span>
+                        ) : (
+                          <span className={`inline-flex items-center gap-1 text-xs font-medium ${active ? "text-primary" : "text-muted-foreground"}`}>
+                            {active ? <CheckCircle2 className="size-3.5" /> : <XCircle className="size-3.5" />}
+                            {active ? "Activo" : expired ? "Expirado" : "Inactivo"}
+                          </span>
+                        )}
                       </div>
                       <div className="flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs text-muted-foreground">
                         <span>Vence {formatDate(coupon.cuponDateLimit)}</span>
                         <span aria-hidden>·</span>
-                        <span>{productIds?.length || 0} productos</span>
+                        <span>{isBasic ? "Toda la tienda" : `${productIds?.length || 0} productos`}</span>
                         <span aria-hidden>·</span>
-                        <span>{coupon.quantity ?? "Ilimitados"} usos</span>
+                        <span>{isBasic ? "Sin límite · 1 por cliente" : `${coupon.quantity ?? "Ilimitados"} usos`}</span>
                         <CouponCountdown dateLimit={coupon.cuponDateLimit} />
                       </div>
                     </div>
                     <div className="flex shrink-0 items-center gap-2">
-                      <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => { setSendClientId(""); setSendUsageLimit(""); setCouponToSend({ coupon, isSh }) }}>
-                        <Send className="size-4" /> Enviar
-                      </Button>
+                      {/* Un básico no se asigna ni se envía (409): primero hay que convertirlo en avanzado. */}
+                      {isBasic ? (
+                        <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => { startEdit(); setConverting(true); setMode("advanced"); setAllProducts(true); setSelectedProducts([]); setQuantity("1"); setUnlimitedQuantity(isSh) }}>
+                          <Layers className="size-4" /> Convertir en avanzado
+                        </Button>
+                      ) : (
+                        <Button type="button" variant="outline" size="sm" className="gap-1.5" onClick={() => { setSendClientId(""); setSendUsageLimit(""); setCouponToSend({ coupon, isSh }) }}>
+                          <Send className="size-4" /> Enviar
+                        </Button>
+                      )}
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button type="button" variant="outline" size="icon" title="Más acciones" aria-label="Más acciones">
@@ -715,12 +860,14 @@ export default function CuponesPage() {
                           </Button>
                         </DropdownMenuTrigger>
                         <DropdownMenuContent align="end" className="w-48">
-                          <DropdownMenuItem onClick={() => { if (isSh) handleStartEditSh(coupon as ShProductCoupon); else handleStartEdit(coupon as ProductCoupon) }}>
+                          <DropdownMenuItem onClick={startEdit}>
                             <Pencil /> Editar
                           </DropdownMenuItem>
-                          <DropdownMenuItem onClick={() => void handleOpenAssignments(coupon, isSh)}>
-                            <Users /> Clientes
-                          </DropdownMenuItem>
+                          {!isBasic && (
+                            <DropdownMenuItem onClick={() => void handleOpenAssignments(coupon, isSh)}>
+                              <Users /> Clientes
+                            </DropdownMenuItem>
+                          )}
                           <DropdownMenuItem onClick={() => { void navigator.clipboard?.writeText(couponCode); toast.success("Código copiado") }}>
                             <Copy /> Copiar código
                           </DropdownMenuItem>

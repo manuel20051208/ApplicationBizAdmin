@@ -51,9 +51,11 @@ import {
   type ServiceCouponUsageRow,
   type ServiceOffered,
 } from "@/lib/services/serviceOfferedService"
+import { createBasicCoupon, isScheduled, nowLocalInput, toLocalDateTime, updateBasicCoupon } from "@/lib/services/couponService"
 
 const EMPTY_SERVICE = { name: "", value: "", description: "" }
-const EMPTY_COUPON = { code: "", discount: "", quantity: "1", expiresAt: "" }
+// mode: "basic" = toda la tienda, sin límite de usos, público (POST/PUT /basic); "advanced" = con usos y clientes.
+const EMPTY_COUPON = { mode: "basic" as "basic" | "advanced", code: "", discount: "", quantity: "1", startsAt: "", expiresAt: "", converting: false }
 
 function formatDate(value: string) {
   const date = new Date(value)
@@ -174,27 +176,34 @@ export default function ServiciosPage() {
       return
     }
     setEditingCoupon(null)
-    setCouponForm(EMPTY_COUPON)
+    setCouponForm({ ...EMPTY_COUPON, startsAt: nowLocalInput() })
     setCouponDialogOpen(true)
   }
 
   const openEditCoupon = (coupon: ServiceCoupon) => {
     setEditingCoupon(coupon)
     setCouponForm({
+      mode: coupon.appliesToAll ? "basic" : "advanced",
       code: coupon.serviceCuponCode,
       discount: String(coupon.discount),
       quantity: String(coupon.quantity ?? 1),
+      startsAt: coupon.startDate ? coupon.startDate.slice(0, 16) : "",
       expiresAt: coupon.cuponDateLimit ? coupon.cuponDateLimit.slice(0, 16) : "",
+      converting: false,
     })
     setCouponDialogOpen(true)
   }
 
+  const isBasicForm = couponForm.mode === "basic"
+  const couponDatesOk = couponForm.expiresAt.length > 0
+    && new Date(couponForm.expiresAt).getTime() > Date.now()
+    && (isBasicForm ? couponForm.startsAt.length > 0 : true)
+    && (!couponForm.startsAt || new Date(couponForm.expiresAt).getTime() > new Date(couponForm.startsAt).getTime())
   const couponValid = /^[A-Za-z0-9]{1,15}$/.test(couponForm.code.trim())
     && Number(couponForm.discount) > 0
     && Number(couponForm.discount) <= 100
-    && Number(couponForm.quantity) >= 1
-    && couponForm.expiresAt.length > 0
-    && new Date(couponForm.expiresAt).getTime() > Date.now()
+    && (isBasicForm || Number(couponForm.quantity) >= 1)
+    && couponDatesOk
 
   const saveCoupon = async () => {
     if (!couponValid) return
@@ -203,13 +212,26 @@ export default function ServiciosPage() {
       serviceCuponCode: couponForm.code.trim().toUpperCase(),
       discount: Number(couponForm.discount),
       quantity: Math.floor(Number(couponForm.quantity)),
-      cuponDateLimit: couponForm.expiresAt,
+      cuponDateLimit: toLocalDateTime(couponForm.expiresAt),
+      startDate: couponForm.startsAt ? toLocalDateTime(couponForm.startsAt) : null,
     }
     try {
-      if (editingCoupon) {
+      if (isBasicForm) {
+        const basic = {
+          cuponCode: payload.serviceCuponCode,
+          startDate: toLocalDateTime(couponForm.startsAt),
+          endDate: payload.cuponDateLimit,
+          discount: payload.discount,
+        }
+        const saved = editingCoupon
+          ? await updateBasicCoupon<ServiceCoupon>("service", editingCoupon.id, basic)
+          : await createBasicCoupon<ServiceCoupon>("service", basic)
+        setCoupons((list) => (editingCoupon ? list.map((c) => (c.id === saved.id ? saved : c)) : [saved, ...list]))
+        toast.success(editingCoupon ? "Cupón actualizado" : "Cupón básico creado: aplica a todos tus servicios")
+      } else if (editingCoupon) {
         const updated = await updateServiceCoupon(editingCoupon.id, payload)
         setCoupons((list) => list.map((c) => (c.id === updated.id ? updated : c)))
-        toast.success("Cupón actualizado")
+        toast.success(couponForm.converting ? "Cupón convertido en avanzado: ya puedes enviarlo" : "Cupón actualizado")
       } else {
         const created = await createServiceCoupon(payload)
         setCoupons((list) => [created, ...list])
@@ -402,14 +424,23 @@ export default function ServiciosPage() {
                       <div className="flex flex-wrap items-center gap-2">
                         <span className="font-mono font-semibold">{coupon.serviceCuponCode}</span>
                         <Badge variant="secondary">−{coupon.discount}%</Badge>
-                        {coupon.active ? <Badge className="bg-primary/15 text-primary hover:bg-primary/15">Activo</Badge> : <Badge variant="outline">Vencido o agotado</Badge>}
+                        <Badge variant="outline" className="font-normal">{coupon.appliesToAll ? "Básico" : "Avanzado"}</Badge>
+                        {isScheduled(coupon.startDate) ? (
+                          <Badge variant="outline" className="border-amber-500/40 text-amber-600 dark:text-amber-400">Programado (desde {new Date(coupon.startDate as string).toLocaleDateString("es-CO", { day: "2-digit", month: "2-digit" })})</Badge>
+                        ) : coupon.active ? <Badge className="bg-primary/15 text-primary hover:bg-primary/15">Activo</Badge> : <Badge variant="outline">Vencido o agotado</Badge>}
                       </div>
                       <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground">
                         <span className="inline-flex items-center gap-1"><CalendarClock className="size-3.5" aria-hidden="true" />Vence {formatDate(coupon.cuponDateLimit)}</span>
-                        <span>Usos restantes: {coupon.quantity}</span>
+                        <span>{coupon.appliesToAll ? "Sin límite · 1 por cliente" : `Usos restantes: ${coupon.quantity ?? "ilimitados"}`}</span>
                       </p>
                     </div>
                     <div className="flex flex-wrap gap-2">
+                      {coupon.appliesToAll ? (
+                        // Un básico no se asigna ni se envía (409): primero se convierte en avanzado.
+                        <Button size="sm" variant="outline" className="gap-1.5" onClick={() => { openEditCoupon(coupon); setCouponForm((f) => ({ ...f, mode: "advanced", converting: true, quantity: "1" })) }}>
+                          Convertir en avanzado
+                        </Button>
+                      ) : (<>
                       <Button size="sm" variant="outline" className="gap-1.5" onClick={() => openSend(coupon)}>
                         <Send className="size-3.5" aria-hidden="true" />
                         Enviar
@@ -418,6 +449,7 @@ export default function ServiciosPage() {
                         <Users className="size-3.5" aria-hidden="true" />
                         Clientes
                       </Button>
+                      </>)}
                       <Button size="icon" variant="ghost" className="size-8" aria-label={`Editar ${coupon.serviceCuponCode}`} onClick={() => openEditCoupon(coupon)}>
                         <Pencil className="size-4" />
                       </Button>
@@ -473,24 +505,67 @@ export default function ServiciosPage() {
           </DialogHeader>
           <div className="space-y-4">
             <div className="space-y-2">
+              <div role="radiogroup" aria-label="Tipo de cupón" className="grid grid-cols-2 gap-1 rounded-xl border border-border bg-muted/40 p-1">
+                {(["basic", "advanced"] as const).map((option) => {
+                  const isActive = couponForm.mode === option
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      role="radio"
+                      aria-checked={isActive}
+                      disabled={!!editingCoupon && !isActive}
+                      onClick={() => setCouponForm((f) => ({ ...f, mode: option, startsAt: option === "basic" && !f.startsAt ? nowLocalInput() : f.startsAt }))}
+                      className={`rounded-lg px-3 py-1.5 text-sm transition-all disabled:cursor-not-allowed disabled:opacity-40 ${isActive ? "bg-background font-medium text-foreground shadow-sm ring-1 ring-border" : "text-muted-foreground hover:text-foreground"}`}
+                    >
+                      {option === "basic" ? "Básico" : "Avanzado"}
+                    </button>
+                  )
+                })}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {isBasicForm
+                  ? "Sin límite de usos; cada cliente lo usa 1 vez. No se envía: cualquiera con el código lo puede usar."
+                  : couponForm.converting
+                    ? "Define los usos totales. Al guardar queda avanzado y ya se puede enviar."
+                    : "Con usos totales y lo envías a los clientes que elijas."}
+              </p>
+              {isBasicForm && editingCoupon && (
+                <Button type="button" variant="outline" size="sm" className="w-full" onClick={() => setCouponForm((f) => ({ ...f, mode: "advanced", converting: true, quantity: "1" }))}>
+                  Convertir en avanzado
+                </Button>
+              )}
+            </div>
+            <div className="space-y-2">
               <Label htmlFor="service-coupon-code">Código</Label>
               <Input id="service-coupon-code" maxLength={15} className="font-mono uppercase" value={couponForm.code} onChange={(e) => setCouponForm((f) => ({ ...f, code: e.target.value.replace(/[^a-zA-Z0-9]/g, "").toUpperCase() }))} placeholder="SERVICIO10" />
               <p className="text-xs text-muted-foreground">Solo letras y números, máximo 15.</p>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className={`grid gap-3 ${isBasicForm ? "" : "grid-cols-2"}`}>
               <div className="space-y-2">
                 <Label htmlFor="service-coupon-discount">Descuento (%)</Label>
                 <Input id="service-coupon-discount" type="number" min="1" max="100" value={couponForm.discount} onChange={(e) => setCouponForm((f) => ({ ...f, discount: e.target.value }))} placeholder="10" />
               </div>
+              {!isBasicForm && (
+                <div className="space-y-2">
+                  <Label htmlFor="service-coupon-quantity">Usos totales</Label>
+                  <Input id="service-coupon-quantity" type="number" min="1" value={couponForm.quantity} onChange={(e) => setCouponForm((f) => ({ ...f, quantity: e.target.value }))} />
+                </div>
+              )}
+            </div>
+            <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label htmlFor="service-coupon-quantity">Usos totales</Label>
-                <Input id="service-coupon-quantity" type="number" min="1" value={couponForm.quantity} onChange={(e) => setCouponForm((f) => ({ ...f, quantity: e.target.value }))} />
+                <Label htmlFor="service-coupon-starts">Empieza{!isBasicForm && <span className="font-normal text-muted-foreground"> (opcional)</span>}</Label>
+                <Input id="service-coupon-starts" type="datetime-local" value={couponForm.startsAt} onChange={(e) => setCouponForm((f) => ({ ...f, startsAt: e.target.value }))} />
+              </div>
+              <div className="space-y-2">
+                <Label htmlFor="service-coupon-expires">Vence</Label>
+                <Input id="service-coupon-expires" type="datetime-local" value={couponForm.expiresAt} onChange={(e) => setCouponForm((f) => ({ ...f, expiresAt: e.target.value }))} />
               </div>
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="service-coupon-expires">Vence</Label>
-              <Input id="service-coupon-expires" type="datetime-local" value={couponForm.expiresAt} onChange={(e) => setCouponForm((f) => ({ ...f, expiresAt: e.target.value }))} />
-            </div>
+            {couponForm.startsAt && couponForm.expiresAt && new Date(couponForm.expiresAt).getTime() <= new Date(couponForm.startsAt).getTime() && (
+              <p className="text-xs text-destructive">La fecha de fin debe ser posterior a la de inicio.</p>
+            )}
           </div>
           <DialogFooter>
             <Button variant="outline" onClick={() => setCouponDialogOpen(false)}>Cancelar</Button>

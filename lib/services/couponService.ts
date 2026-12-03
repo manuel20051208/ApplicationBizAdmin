@@ -40,6 +40,8 @@ export interface ProductCouponRequest {
   discount: number
   quantity: number
   productIds: number[]
+  /** Opcional: null = vale desde ya; si viene, anterior a cuponDateLimit. */
+  startDate?: string | null
 }
 
 /** Cupón de producto tal como lo devuelve el backend (CuponResponseDTO). */
@@ -53,6 +55,9 @@ export interface ProductCoupon {
   active: boolean
   ownerId: number
   productIds: number[]
+  startDate?: string | null
+  /** true = cupón básico (toda la tienda, sin límite de usos, público). */
+  appliesToAll?: boolean
 }
 
 export interface ShProductCouponRequest {
@@ -61,6 +66,7 @@ export interface ShProductCouponRequest {
   discount: number
   quantity: number | null
   shProductIds: number[]
+  startDate?: string | null
 }
 
 export interface ShProductCoupon {
@@ -72,6 +78,8 @@ export interface ShProductCoupon {
   active: boolean
   ownerId: number
   shProductIds: number[]
+  startDate?: string | null
+  appliesToAll?: boolean
 }
 
 export interface ShCouponAssignment extends CouponAssignment {
@@ -105,6 +113,61 @@ export interface CouponAssignment {
   usedQuantity?: number
   /** Usos restantes según el backend: null = ilimitado, 0 = agotado (se clampa a 0). */
   remainingUsage?: number | null
+}
+
+// ==================== CUPONES BÁSICOS (backend df7cef1) ====================
+// Mismo body en los 3 tipos. Un básico aplica a toda la tienda (también a productos nuevos),
+// sin límite de usos y público (1 uso por cliente): no lleva productos, cantidad ni clientes.
+// 409 si el código ya existe, si se edita como básico un cupón avanzado o si se asigna/envía.
+
+export type CouponKind = "product" | "secondhand" | "service"
+
+export interface BasicCouponRequest {
+  cuponCode: string
+  /** LocalDateTime sin zona: "2026-12-05T00:00:00". */
+  startDate: string
+  endDate: string
+  /** (0, 100] */
+  discount: number
+}
+
+const BASIC_BASES: Record<CouponKind, string> = {
+  product: COUPONS_API,
+  secondhand: SH_COUPONS_API,
+  service: "api/services-cupons",
+}
+
+/** POST {base}/basic. Devuelve el DTO del tipo con appliesToAll: true. */
+export async function createBasicCoupon<T = unknown>(kind: CouponKind, payload: BasicCouponRequest): Promise<T> {
+  const res = await fetchClient(`${BASIC_BASES[kind]}/basic`, { method: "POST", body: JSON.stringify(payload) })
+  if (!res.ok) throw await couponError("No se pudo crear el cupón", res)
+  return res.json()
+}
+
+/** PUT {base}/basic/{id}: edita sin volverlo avanzado (409 si el cupón ya es avanzado). */
+export async function updateBasicCoupon<T = unknown>(kind: CouponKind, id: number, payload: BasicCouponRequest): Promise<T> {
+  const res = await fetchClient(`${BASIC_BASES[kind]}/basic/${id}`, { method: "PUT", body: JSON.stringify(payload) })
+  if (!res.ok) throw await couponError("No se pudo actualizar el cupón", res)
+  return res.json()
+}
+
+/** "2026-12-05T10:30" (datetime-local) → "2026-12-05T10:30:00" (LocalDateTime de Spring). */
+export function toLocalDateTime(value: string): string {
+  return value.length === 16 ? `${value}:00` : value
+}
+
+/** Fecha local actual en formato datetime-local ("YYYY-MM-DDTHH:mm"). */
+export function nowLocalInput(): string {
+  const now = new Date()
+  now.setMinutes(now.getMinutes() - now.getTimezoneOffset())
+  return now.toISOString().slice(0, 16)
+}
+
+/** Programado = startDate en el futuro (el backend lo devuelve con active: false). */
+export function isScheduled(startDate?: string | null): boolean {
+  if (!startDate) return false
+  const date = new Date(startDate)
+  return !Number.isNaN(date.getTime()) && date.getTime() > Date.now()
 }
 
 export async function fetchMyCoupons(): Promise<ProductCoupon[]> {

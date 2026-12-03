@@ -17,6 +17,30 @@ No hay un campo en `CuponResponseDTO` para esto. El front lo deduce de
 `quantity` es el total de usos del cupón (lo descuenta el backend al comprar);
 `usageLimit` es el tope por cliente en una asignación.
 
+## Básico y avanzado (backend df7cef1)
+
+Los tres tipos (`/api/cupons`, `/api/sh-cupons`, `/api/services-cupons`) tienen dos modos.
+El formulario de `app/cupones/page.tsx` (nuevos y segunda mano) y el diálogo de
+`app/servicios/page.tsx` empiezan en **Básico**.
+
+| | Básico | Avanzado |
+| --- | --- | --- |
+| Crear / editar | `POST {base}/basic`, `PUT {base}/basic/{id}` | `POST {base}`, `PUT {base}/{id}` |
+| Body | `{ cuponCode, startDate, endDate, discount }` | el de siempre + `startDate` opcional (null = desde ya) |
+| Aplica a | toda la tienda (también a productos nuevos) | los productos elegidos |
+| Usos | sin límite, 1 por cliente, público | `quantity` y asignaciones |
+| Asignar / enviar | no (409): se oculta y se ofrece "Convertir en avanzado" | sí |
+
+- La respuesta trae `appliesToAll` (true = básico) y `startDate`. La lista muestra la
+  etiqueta "Básico"/"Avanzado" y "Programado (desde dd/mm)" si `startDate` es futura
+  (el backend devuelve `active: false` hasta entonces).
+- Al editar, el modo queda fijo según `appliesToAll`. "Convertir en avanzado" pasa el
+  formulario a avanzado y guarda con el PUT avanzado (con `productIds`).
+- Código: máx. 15 caracteres; en cupones de productos nuevos y de servicios solo letras y números.
+- Servicios: `ServiceCuponRequestDTO` ya no tiene `serviceIds`.
+- Funciones: `createBasicCoupon(kind, body)`, `updateBasicCoupon(kind, id, body)`,
+  `toLocalDateTime`, `isScheduled` en `lib/services/couponService.ts`.
+
 ## Admin (`app/cupones/page.tsx`)
 
 1. **Crear:** código, descuento (%), nº de usos, vencimiento y productos.

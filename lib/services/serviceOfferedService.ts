@@ -92,17 +92,23 @@ export interface ServiceCoupon {
   cuponDateLimit: string
   /** Porcentaje 0..100. */
   discount: number
-  quantity: number
+  /** null en cupones básicos (sin límite de usos). */
+  quantity: number | null
   active: boolean
   ownerId: number
+  startDate?: string | null
+  /** true = cupón básico (toda la tienda, sin límite, público). */
+  appliesToAll?: boolean
 }
 
-/** ServiceCuponRequestDTO. */
+/** ServiceCuponRequestDTO (avanzado). Sin serviceIds: el backend lo quitó (no se guardaba). */
 export interface ServiceCouponRequest {
   serviceCuponCode: string
   cuponDateLimit: string
   discount: number
   quantity: number
+  /** Opcional: null = vale desde ya. */
+  startDate?: string | null
 }
 
 /** ServiceCuponToClientResponseDTO: una fila por cliente y servicio. */
