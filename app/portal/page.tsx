@@ -5,15 +5,11 @@ import { NearbyStores } from "@/components/portal/nearby-stores"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
 import {
-  ShoppingCart, Heart, SlidersHorizontal,
-  Package, Truck, ImageIcon, Loader2,
-  MapPin, Navigation, ChevronDown,
-  Minus, Plus
+  SlidersHorizontal, Package, MapPin, Navigation, ChevronDown, ArrowRight,
 } from "lucide-react"
 import { toast } from "sonner"
 
 import { Button } from "@/components/ui/button"
-import { Card, CardContent } from "@/components/ui/card"
 import { Switch } from "@/components/ui/switch"
 import { Label } from "@/components/ui/label"
 import {
@@ -31,6 +27,7 @@ import { useCart } from "@/lib/cart-store"
 import { StoreCheckoutBar } from "@/components/portal/store-checkout-bar"
 import { formatCurrency } from "@/lib/format"
 import { StoreServices } from "@/components/portal/store-services"
+import { ProductCard } from "@/components/portal/product-card"
 
 type PublicationType = "all" | "new" | "used" | "service"
 
@@ -356,7 +353,7 @@ function TiendaPageContent() {
   }
 
   const featuredProducts = React.useMemo(
-    () => products.filter((product) => product.loadedImages.length > 0).slice(0, 8),
+    () => products.filter((product) => product.loadedImages.length > 0 && product.stock > 0).slice(0, 8),
     [products]
   )
 
@@ -365,25 +362,26 @@ function TiendaPageContent() {
     return (
       <>
         {/* Hero skeleton */}
-        <div className="mb-8 rounded-2xl p-8 bg-card border border-border">
-          <div className="flex items-center justify-center gap-3 py-12">
-            <Loader2 className="size-6 animate-spin text-primary" />
-            <span className="text-muted-foreground font-medium">Cargando productos...</span>
-          </div>
+        <div className="mb-6 h-56 animate-pulse rounded-3xl bg-muted/60 sm:h-64" />
+        <div className="mb-6 flex gap-2">
+          {[80, 96, 72, 88].map((w) => (
+            <div key={w} className="h-9 animate-pulse rounded-full bg-muted/60" style={{ width: w }} />
+          ))}
         </div>
         {/* Grid skeleton */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
           {Array.from({ length: 8 }).map((_, i) => (
-            <Card key={i} className="overflow-hidden border border-border bg-card">
-              <CardContent className="p-4">
-                <div className="mb-4 h-48 rounded-xl bg-muted animate-pulse" />
-                <div className="h-3 w-16 rounded bg-muted animate-pulse mb-2" />
-                <div className="h-4 w-3/4 rounded bg-muted animate-pulse mb-1" />
-                <div className="h-3 w-1/2 rounded bg-muted animate-pulse mb-4" />
-                <div className="h-6 w-24 rounded bg-muted animate-pulse mb-3" />
-                <div className="h-10 w-full rounded-lg bg-muted animate-pulse" />
-              </CardContent>
-            </Card>
+            <div key={i} className="overflow-hidden rounded-2xl border border-border/70 bg-card">
+              <div className="aspect-square animate-pulse bg-muted/60" />
+              <div className="space-y-2 p-3 sm:p-4">
+                <div className="h-3 w-16 animate-pulse rounded bg-muted" />
+                <div className="h-4 w-3/4 animate-pulse rounded bg-muted" />
+                <div className="flex items-end justify-between pt-2">
+                  <div className="h-6 w-24 animate-pulse rounded bg-muted" />
+                  <div className="size-10 animate-pulse rounded-full bg-muted" />
+                </div>
+              </div>
+            </div>
           ))}
         </div>
       </>
@@ -394,72 +392,85 @@ function TiendaPageContent() {
 
   return (
     <>
-      {/* Productos destacados y ubicación */}
-      <section className="mb-6 rounded-2xl border border-border bg-card p-4 sm:p-5">
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Destacados</p>
-            <h1 className="mt-1 text-xl font-bold text-foreground">Productos para ti</h1>
-          </div>
-        </div>
+      {/* Destacados: una vitrina con foto grande, nombre, precio y botón (antes era solo la foto). */}
+      {featuredProducts.length > 0 && (
+        <section aria-roledescription="carrusel" aria-label="Productos destacados" className="mb-6">
+          <Carousel setApi={setFeaturedCarouselApi} opts={{ align: "start", loop: featuredProducts.length > 1 }}>
+            <CarouselContent className="!ml-0">
+              {featuredProducts.map((product, index) => {
+                const image = [...product.loadedImages].sort((a, b) => a.displayOrder - b.displayOrder)[0]
+                return (
+                  <CarouselItem key={product.id} className="basis-full pl-0" aria-roledescription="diapositiva" aria-label={`${index + 1} de ${featuredProducts.length}`}>
+                    <div className="relative grid min-h-56 grid-cols-[1fr_auto] items-center gap-4 overflow-hidden rounded-3xl border border-border/70 bg-card p-5 sm:min-h-64 sm:p-8">
+                      {/* Halo suave del color de la tienda detrás de la foto. */}
+                      <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 right-0 w-2/3 bg-[radial-gradient(closest-side_at_70%_50%,color-mix(in_oklch,var(--primary)_22%,transparent),transparent)]" />
+                      <div className="relative z-10 min-w-0">
+                        <p className="text-xs font-medium text-muted-foreground">
+                          Destacado{product.category ? ` · ${product.category}` : ""}
+                        </p>
+                        <h2 className="mt-2 line-clamp-2 text-xl font-semibold leading-tight tracking-tight text-foreground text-balance sm:text-3xl">
+                          {product.name}
+                        </h2>
+                        {product.description && (
+                          <p className="mt-2 hidden max-w-md text-sm text-muted-foreground line-clamp-2 sm:block">{product.description}</p>
+                        )}
+                        <p className="mt-2 text-lg font-semibold tabular-nums text-foreground sm:text-2xl">{formatCurrency(product.price)}</p>
+                        <Button className="mt-4 gap-2 rounded-full" size="sm" onClick={() => router.push(`/portal/producto/${product.id}`)}>
+                          Ver producto
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </Button>
+                      </div>
+                      <div className="relative z-10 size-32 justify-self-end sm:size-52 lg:size-60">
+                        <Image
+                          src={getImageUrl(image, 640)}
+                          alt=""
+                          fill
+                          priority={index === 0}
+                          className="object-contain drop-shadow-xl"
+                          sizes="(max-width: 640px) 128px, 240px"
+                        />
+                      </div>
+                    </div>
+                  </CarouselItem>
+                )
+              })}
+            </CarouselContent>
+            {featuredProducts.length > 1 && <>
+              <CarouselPrevious className="!left-3 top-auto !bottom-4 size-8 translate-y-0 border-border bg-card/90 text-foreground hover:bg-card max-sm:hidden" />
+              <CarouselNext className="!left-14 !right-auto top-auto !bottom-4 size-8 translate-y-0 border-border bg-card/90 text-foreground hover:bg-card max-sm:hidden" />
+            </>}
+          </Carousel>
+          {featuredProducts.length > 1 && (
+            <div className="mt-3 flex items-center justify-center gap-1.5" aria-label="Elegir producto destacado">
+              {featuredProducts.map((product, index) => (
+                <button
+                  key={product.id}
+                  type="button"
+                  aria-label={`Mostrar destacado ${index + 1}: ${product.name}`}
+                  aria-current={index === featuredIndex ? "true" : undefined}
+                  onClick={() => featuredCarouselApi?.scrollTo(index)}
+                  className={`h-1.5 rounded-full transition-all ${index === featuredIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"}`}
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
-        <Carousel className="px-1 sm:px-8" setApi={setFeaturedCarouselApi} opts={{ align: "start", loop: featuredProducts.length > 1 }}>
-          <CarouselContent className="!ml-0">
-            {featuredProducts.map((product, index) => {
-              const image = [...product.loadedImages].sort((a, b) => a.displayOrder - b.displayOrder)[0]
-              return (
-                <CarouselItem key={product.id} className="basis-full pl-0">
-                  <button
-                    type="button"
-                    aria-label={`Ver ${product.name}`}
-                    className="group relative block h-32 w-full overflow-hidden rounded-xl border border-border bg-muted hover:border-primary/50 sm:h-44 lg:h-52"
-                    onClick={() => router.push(`/portal/producto/${product.id}`)}
-                  >
-                    <Image
-                      src={getImageUrl(image, 640)}
-                      alt={product.name}
-                      fill
-                      priority={index === 0}
-                      className="object-contain p-2"
-                      sizes="(max-width: 640px) 82vw, (max-width: 1024px) 50vw, 33vw"
-                    />
-                  </button>
-                </CarouselItem>
-              )
-            })}
-          </CarouselContent>
-          {featuredProducts.length > 1 && <>
-            <CarouselPrevious className="!left-2 size-8 border-border bg-card/90 text-foreground shadow-md hover:bg-card sm:!left-10" />
-            <CarouselNext className="!right-2 size-8 border-border bg-card/90 text-foreground shadow-md hover:bg-card sm:!right-10" />
-          </>}
-        </Carousel>
-        {featuredProducts.length > 1 && (
-          <div className="mt-3 flex items-center justify-center gap-1.5" aria-label="Selector de productos destacados">
-            {featuredProducts.map((product, index) => (
-              <button
-                key={product.id}
-                type="button"
-                aria-label={`Mostrar producto destacado ${index + 1}`}
-                onClick={() => featuredCarouselApi?.scrollTo(index)}
-                className={`h-1.5 rounded-full transition-all ${index === featuredIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"}`}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-
-
-      {/* Categories - Dinámicas de los productos */}
-      <div className="mb-6 flex gap-2 overflow-x-auto pb-2 scrollbar-none">
+      {/* Barra: categorías a la izquierda (se desplazan) y Filtros a la derecha, en una sola fila. */}
+      <div className="relative mb-5 flex items-center gap-3">
+      <div className="flex min-w-0 flex-1 gap-2 overflow-x-auto py-1 scrollbar-none">
         {allCategories.map((cat) => {
           const isActive = selectedCategory === cat.id
           return (
             <button
               key={cat.id}
+              type="button"
+              aria-pressed={isActive}
               onClick={() => setSelectedCategory(cat.id)}
-              className={`flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap transition-all border ${isActive
-                ? "bg-primary/10 text-primary border-primary/30"
-                : "bg-card text-muted-foreground border-transparent hover:text-foreground hover:bg-muted"
+              className={`shrink-0 rounded-full border px-4 py-2 text-sm whitespace-nowrap transition-colors ${isActive
+                ? "border-foreground bg-foreground font-medium text-background"
+                : "border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground"
                 }`}
             >
               {cat.label}
@@ -468,13 +479,12 @@ function TiendaPageContent() {
         })}
       </div>
 
-      {/* Filtros en un único botón */}
-      <div className="relative mb-6 flex justify-end">
+      <div className="shrink-0">
         <button
           type="button"
           aria-expanded={filtersOpen}
           onClick={() => setFiltersOpen((open) => !open)}
-          className={`inline-flex items-center gap-2 rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors ${filtersOpen || nearbySearch
+          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-sm font-medium transition-colors ${filtersOpen || nearbySearch
             ? "border-primary/40 bg-primary/10 text-primary"
             : "border-border bg-card text-foreground hover:border-primary/30 hover:bg-muted/50"
             }`}
@@ -487,7 +497,7 @@ function TiendaPageContent() {
           <ChevronDown className={`size-4 text-muted-foreground transition-transform ${filtersOpen ? "rotate-180" : ""}`} />
         </button>
 
-        {filtersOpen && <div className="absolute left-0 top-12 z-40 max-h-[calc(100dvh-9rem)] w-full overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-2xl sm:left-auto sm:w-[42rem]">
+        {filtersOpen && <div className="absolute left-0 right-0 top-12 z-40 max-h-[calc(100dvh-9rem)] w-full overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-2xl sm:left-auto sm:w-[42rem]">
         <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-4">
           {publicationTypes.map((type) => {
             const isActive = selectedPublicationType === type.id
@@ -557,6 +567,7 @@ function TiendaPageContent() {
         </div>
         </div>}
       </div>
+      </div>
 
       {nearbySearch && (
         <NearbyStores
@@ -573,7 +584,7 @@ function TiendaPageContent() {
       {/* Results count */}
       <div ref={resultsRef} className="mb-4 flex scroll-mt-24 flex-wrap items-center justify-between gap-2">
         <p className="text-sm text-muted-foreground">
-          <span className="font-semibold text-foreground">{filteredProducts.length}</span> productos encontrados
+          <span className="font-semibold text-foreground">{filteredProducts.length}</span> {filteredProducts.length === 1 ? "producto" : "productos"}
         </p>
         {sellerFilter && (
           <button
@@ -591,218 +602,28 @@ function TiendaPageContent() {
       {sellerFilter && <StoreServices adminId={sellerFilter.adminId} storeName={sellerFilter.name} />}
 
       {/* Product Grid */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {filteredProducts.map((product) => {
-          const isFav = favorites.includes(product.id)
-          const cartQty = getCartQuantity(product.id)
-          const inCart = cartQty > 0
-          const inStock = product.stock > 0
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-5 lg:grid-cols-4">
+        {filteredProducts.map((product, index) => {
           const publicationType = getPublicationType(product)
-          const publicationLabel = publicationType === "service"
-            ? "Servicio"
-            : publicationType === "used"
-              ? "Segunda mano"
-              : "Producto nuevo"
-          const sortedImages = product.loadedImages.length > 0
-            ? [...product.loadedImages].sort((a, b) => a.displayOrder - b.displayOrder)
-            : []
-
           return (
-            <Card
+            <ProductCard
               key={product.id}
-              onClick={() => router.push(`/portal/producto/${product.id}`)}
-              className="group relative overflow-hidden border border-border bg-card hover:border-primary/30 cursor-pointer"
-            >
-              {/* Low stock badge */}
-              {inStock && product.stock < 10 && (
-                <div className="absolute top-3 left-3 z-10 rounded-lg bg-amber-500/90 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                  ¡Últimas {product.stock}!
-                </div>
-              )}
-
-              {/* Out of stock badge */}
-              {!inStock && (
-                <div className="absolute top-3 left-3 z-10 rounded-lg bg-destructive px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-destructive-foreground">
-                  Agotado
-                </div>
-              )}
-
-              {/* Favorite button */}
-              <button
-                onClick={(e) => {
-                  e.stopPropagation()
-                  toggleFavorite(product.id)
-                }}
-                className={`absolute top-3 right-3 z-10 flex size-8 items-center justify-center rounded-full transition-all ${isFav ? "bg-destructive/20" : "bg-muted/80 backdrop-blur-sm"
-                  }`}
-              >
-                <Heart
-                  className={`size-4 transition-colors ${isFav ? "" : "text-muted-foreground"}`}
-                  style={{
-                    color: isFav ? "hsl(0, 70%, 55%)" : undefined,
-                    fill: isFav ? "hsl(0, 70%, 55%)" : "none"
-                  }}
-                />
-              </button>
-
-              <CardContent className="p-4">
-                {/* Product Images Carousel */}
-                <div className="mb-4 flex h-56 items-center justify-center rounded-xl bg-muted overflow-hidden relative">
-                  {product.imageLoading ? (
-                    <Loader2 className="size-6 animate-spin text-muted-foreground" />
-                  ) : sortedImages.length > 0 ? (
-                    <Carousel
-                      className="w-full h-full group/carousel"
-                      opts={{ loop: sortedImages.length > 1 }}
-                    >
-                      <CarouselContent className="h-full">
-                        {sortedImages.map((img) => (
-                          <CarouselItem key={img.id} className="relative h-56 w-full">
-                            {img?.url || img?.filePath ? (
-                              <Image
-                                src={getImageUrl(img, 640)}
-                                alt={`${product.name} - ${img.displayOrder}`}
-                                fill
-                                className="object-contain p-2"
-                                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                              />
-                            ) : null}
-                          </CarouselItem>
-                        ))}
-                      </CarouselContent>
-                      {sortedImages.length > 1 && (
-                        <div onClick={(e) => e.stopPropagation()}>
-                          <CarouselPrevious className="absolute left-1 top-1/2 z-10 h-8 w-8 opacity-0 transition-opacity group-hover/carousel:opacity-100 shadow-md bg-background/90 hover:bg-background border-border" />
-                          <CarouselNext className="absolute right-1 top-1/2 z-10 h-8 w-8 opacity-0 transition-opacity group-hover/carousel:opacity-100 shadow-md bg-background/90 hover:bg-background border-border" />
-                        </div>
-                      )}
-                    </Carousel>
-                  ) : (
-                    <div className="flex flex-col items-center gap-2 text-muted-foreground">
-                      <ImageIcon className="size-10" />
-                      <span className="text-xs">Sin imagen</span>
-                    </div>
-                  )}
-                </div>
-
-                {/* Category */}
-                <div className="mb-1 flex items-center gap-2">
-                  <p className="text-[11px] font-medium text-primary">{product.category}</p>
-                  <span className="rounded-full bg-muted px-2 py-0.5 text-[9px] font-semibold text-muted-foreground">
-                    {publicationLabel}
-                  </span>
-                </div>
-
-                {/* Product name */}
-                <h3 className="text-sm font-semibold text-foreground leading-tight mb-1 line-clamp-2">
-                  {product.name}
-                </h3>
-
-                {/* Stock info */}
-                <div className="flex items-center gap-1.5 mb-3">
-                  {inStock ? (
-                    <span className={`text-[11px] font-medium text-primary ${stockPulseIds.has(product.id) ? "animate-stock-update" : ""}`}>
-                      En stock ({product.stock} disponibles)
-                    </span>
-                  ) : (
-                    <span className={`text-[11px] font-medium text-destructive ${stockPulseIds.has(product.id) ? "animate-stock-update" : ""}`}>
-                      Sin stock
-                    </span>
-                  )}
-                </div>
-
-                {/* Image thumbnails (if more than 1) */}
-                {product.loadedImages.length > 1 && (
-                  <div className="flex gap-1.5 mb-3 overflow-x-auto">
-                    {sortedImages
-                      .slice(0, 4)
-                      .map((img, idx) => (
-                        <div
-                          key={img.id}
-                          className={`relative h-10 w-10 shrink-0 rounded-lg overflow-hidden border-2 transition-colors ${idx === 0 ? "border-primary" : "border-border hover:border-primary/50"
-                            }`}
-                        >
-                          {img?.url || img?.filePath ? (
-                            <Image
-                              src={getImageUrl(img, 96)}
-                              alt={`${product.name} ${idx + 1}`}
-                              fill
-                              className="object-cover"
-                              sizes="40px"
-                            />
-                          ) : null}
-                        </div>
-                      ))}
-                    {product.loadedImages.length > 4 && (
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border-2 border-border bg-muted">
-                        <span className="text-[10px] font-semibold text-muted-foreground">
-                          +{product.loadedImages.length - 4}
-                        </span>
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Price */}
-                <div className="flex items-end gap-2 mb-3">
-                  <span className="text-xl font-bold text-foreground">
-                    {formatCurrency(product.price)}
-                  </span>
-                </div>
-
-                {/* Free shipping badge */}
-                <div className="flex items-center gap-1 mb-3">
-                  <Truck className="size-3 text-primary" />
-                  <span className="text-[11px] font-medium text-primary">Envío disponible</span>
-                </div>
-
-                {/* Add to cart + contador */}
-                <div className="flex items-stretch gap-2">
-                  <Button
-                    className={`flex-1 gap-2 font-semibold text-sm ${!inStock
-                      ? "!bg-[#e5e7eb] !text-[#374151] hover:!bg-[#d1d5db] disabled:!opacity-100 [&_svg]:!text-[#374151]"
-                      : "bg-primary text-primary-foreground hover:bg-primary/90"
-                      }`}
-                    disabled={!inStock}
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      addToCart(product.id)
-                    }}
-                  >
-                    <ShoppingCart className="size-4" />
-                    {!inStock ? "Agotado" : "Agregar al carrito"}
-                  </Button>
-
-                  {inStock && inCart && (
-                    <div
-                      className="flex shrink-0 items-center overflow-hidden rounded-lg border border-border bg-background"
-                      onClick={(e) => e.stopPropagation()}
-                    >
-                      <button
-                        type="button"
-                        aria-label={`Quitar una unidad de ${product.name}`}
-                        className="flex h-full w-8 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                        onClick={() => changeCartQuantity(product.id, -1)}
-                      >
-                        <Minus className="size-3.5" />
-                      </button>
-                      <span className="min-w-6 text-center text-sm font-bold text-foreground">
-                        {cartQty}
-                      </span>
-                      <button
-                        type="button"
-                        aria-label={`Agregar una unidad de ${product.name}`}
-                        className="flex h-full w-8 items-center justify-center text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
-                        disabled={cartQty >= product.stock}
-                        onClick={() => changeCartQuantity(product.id, 1)}
-                      >
-                        <Plus className="size-3.5" />
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </CardContent>
-            </Card>
+              id={product.id}
+              name={product.name}
+              price={product.price}
+              stock={product.stock}
+              category={product.category}
+              typeLabel={publicationType === "service" ? "Servicio" : publicationType === "used" ? "Segunda mano" : null}
+              images={product.loadedImages}
+              imageLoading={product.imageLoading}
+              isFavorite={favorites.includes(product.id)}
+              cartQuantity={getCartQuantity(product.id)}
+              stockPulse={stockPulseIds.has(product.id)}
+              priority={index < 4}
+              onToggleFavorite={() => toggleFavorite(product.id)}
+              onAdd={() => addToCart(product.id)}
+              onChangeQuantity={(delta) => changeCartQuantity(product.id, delta)}
+            />
           )
         })}
       </div>
