@@ -136,11 +136,12 @@ export function ProductCard({
           </Link>
         </h3>
 
-        <div className="mt-auto flex items-end justify-between gap-2 pt-2">
+        {/* flex-wrap: en tarjetas angostas (2 columnas en el celular) el contador baja bajo el precio en vez de salirse */}
+        <div className="mt-auto flex flex-wrap items-end justify-between gap-2 pt-2">
           <p className="text-lg font-semibold tracking-tight tabular-nums text-foreground sm:text-xl">{formatCurrency(price)}</p>
 
           {inStock && inCart ? (
-            <div className="relative z-10 flex h-9 items-center rounded-full border border-border bg-background">
+            <div className="relative z-10 ml-auto flex h-9 items-center rounded-full border border-border bg-background">
               <button
                 type="button"
                 aria-label={`Quitar una unidad de ${name}`}

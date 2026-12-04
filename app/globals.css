@@ -122,6 +122,14 @@
   body {
     @apply bg-background text-foreground;
   }
+  /* Portal en el celular: el foco y los saltos de ancla no quedan tapados por el
+     encabezado fijo ni por las barras de abajo (carrito + navegación). */
+  @media (width < 48rem) {
+    html:has(.portal-shell) {
+      scroll-padding-top: calc(4rem + env(safe-area-inset-top, 0px));
+      scroll-padding-bottom: calc(9rem + env(safe-area-inset-bottom, 0px));
+    }
+  }
   .maplibregl-popup-content {
     @apply bg-transparent! shadow-none! p-0! rounded-none!;
   }

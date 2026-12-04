@@ -16,7 +16,9 @@ export function useFlyToCart() {
   const [flight, setFlight] = useState<Flight | null>(null)
 
   const fly = useCallback((fromEl: HTMLElement, imageUrl: string) => {
-    if (!document.getElementById("store-cart-button")) return
+    // Sin destino visible (p. ej. la barra del carrito aún oculta en el celular) no hay vuelo.
+    const target = document.getElementById("store-cart-button")
+    if (!target || target.getClientRects().length === 0) return
     setFlight({
       id: Date.now() + Math.random(),
       from: fromEl.getBoundingClientRect(),

@@ -23,3 +23,12 @@ node_modules
 .DS_Store
 .vercel
 .env*
+
+# Archivos generados localmente
+tsconfig.tsbuildinfo
+graphify-out/cache/
+
+# Skills de agentes instaladas en local
+.agents/
+.claude/
+skills-lock.json

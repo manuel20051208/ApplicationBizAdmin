@@ -257,7 +257,9 @@ const request: PurchaseRequestDTO = {
   return (
     <>
       {portalMounted && createPortal(
-        <div className="pointer-events-none fixed inset-x-0 bottom-[calc(4rem+env(safe-area-inset-bottom))] z-[120] flex justify-center px-2 pb-2 pt-2 sm:px-3 md:bottom-0 md:pb-[max(1rem,env(safe-area-inset-bottom))]">
+        // En el celular la barra solo aparece con productos en el carrito: así no se apilan
+        // dos barras fijas (esta + la navegación) cuando no hay nada que comprar.
+        <div className={`pointer-events-none fixed inset-x-0 bottom-[calc(4rem+1px+env(safe-area-inset-bottom))] z-[120] flex justify-center px-2 pb-2 pt-2 sm:px-3 md:bottom-0 md:pb-[max(1rem,env(safe-area-inset-bottom))] ${totalItems === 0 ? "max-md:hidden" : "max-md:animate-in max-md:fade-in max-md:slide-in-from-bottom-4 motion-reduce:animate-none"}`}>
         {barCollapsed ? (
           <Button
             type="button"
@@ -273,11 +275,17 @@ const request: PurchaseRequestDTO = {
             id="store-cart-button"
             size="lg"
             variant="secondary"
-            className="relative h-12 min-w-0 flex-1 gap-2 rounded-xl px-3 font-semibold shadow-sm sm:min-w-[10rem] sm:flex-none sm:px-5"
+            aria-label={totalItems > 0 ? `Ver carrito: ${totalItems} productos, ${formatCurrency(displayTotal)}` : "Ver carrito"}
+            className="relative h-12 min-w-0 flex-1 justify-start gap-2.5 rounded-xl px-3 font-semibold shadow-sm sm:min-w-[10rem] sm:flex-none sm:justify-center sm:px-5"
             onClick={() => setCartOpen(true)}
           >
-            <ShoppingCart className="size-5" />
-            Carrito
+            <ShoppingCart className="size-5 shrink-0" aria-hidden="true" />
+            <span className="hidden sm:inline">Carrito</span>
+            {/* Celular: el total va dentro del botón (no hay espacio para el bloque "Subtotal") */}
+            <span className="flex min-w-0 flex-col items-start leading-tight sm:hidden">
+              <span className="text-[11px] font-medium text-muted-foreground">Ver carrito</span>
+              <span className="truncate text-sm font-bold tabular-nums">{formatCurrency(displayTotal)}</span>
+            </span>
             {totalItems > 0 && (
               <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground">
                 {totalItems > 99 ? "99+" : totalItems}

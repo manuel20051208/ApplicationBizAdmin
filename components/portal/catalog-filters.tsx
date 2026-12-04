@@ -87,7 +87,8 @@ export function CatalogFilters(props: CatalogFiltersProps) {
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        {/* En el celular: una sola fila deslizable en vez de 2–3 renglones de chips */}
+        <div className="flex items-center gap-2 *:shrink-0 max-sm:-mx-3 max-sm:w-[calc(100%+1.5rem)] max-sm:overflow-x-auto max-sm:px-3 max-sm:py-0.5 max-sm:[scrollbar-width:none] sm:flex-wrap [&::-webkit-scrollbar]:hidden">
           <Select value={sortBy} onValueChange={onSortChange}>
             <SelectTrigger aria-label="Ordenar por" className="h-9 gap-2 rounded-full border-border bg-card px-3.5 text-sm">
               <ArrowUpDown className="size-3.5 text-muted-foreground" aria-hidden="true" />
