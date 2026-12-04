@@ -21,6 +21,7 @@ import {
   type TravelMode,
 } from "@/lib/services/storeService"
 import { cn } from "@/lib/utils"
+import { NearbyProductSearch } from "@/components/portal/nearby-product-search"
 
 const RADIUS_OPTIONS = [5, 10, 25, 50] as const
 
@@ -577,6 +578,8 @@ export function NearbyStores({
         </ol>
         </div>
       </div>
+
+      <NearbyProductSearch latitude={location.latitude} longitude={location.longitude} radiusKm={radiusKm} />
     </section>
   )
 }
