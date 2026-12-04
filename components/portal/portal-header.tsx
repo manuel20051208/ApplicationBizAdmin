@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness } from "lucide-react"
+import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness, Wrench, BadgeCheck } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -135,6 +135,8 @@ export function PortalHeader() {
   const navItems = [
     { label: "Tienda", short: "Tienda", href: "/portal", icon: Store },
     { label: "Segunda mano", short: "2ª mano", href: "/portal/segunda-mano", icon: Recycle },
+    // Solo escritorio: la barra inferior del celular ya tiene 5; en el celular vive en el menú del avatar.
+    { label: "Profesionales", short: "Profes", href: "/portal/profesionales", icon: Wrench, mobile: false },
     { label: "Mis Compras", short: "Compras", href: "/portal/compras", icon: Receipt },
     { label: "En proceso", short: "En camino", href: "/portal/ventas-proceso", icon: Truck },
     { label: "Configuración", short: "Cuenta", href: "/portal/configuracion", icon: Settings },
@@ -220,6 +222,18 @@ export function PortalHeader() {
             <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuLabel className="truncate font-semibold">{clientName}</DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild className="min-h-11 gap-3 md:hidden">
+                <Link href="/portal/profesionales">
+                  <Wrench className="size-4" aria-hidden="true" />
+                  Profesionales cerca
+                </Link>
+              </DropdownMenuItem>
+              <DropdownMenuItem asChild className="min-h-11 gap-3">
+                <Link href="/portal/profesional">
+                  <BadgeCheck className="size-4" aria-hidden="true" />
+                  Ser profesional
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className="min-h-11 gap-3">
                 <Link href="/portal/contrataciones">
                   <BriefcaseBusiness className="size-4" aria-hidden="true" />
@@ -264,7 +278,7 @@ export function PortalHeader() {
         className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto flex max-w-md items-stretch justify-around px-1">
-          {navItems.map((item) => {
+          {navItems.filter((item) => item.mobile !== false).map((item) => {
             const isActive = pathname === item.href
             return (
               <li key={item.href} className="min-w-0 flex-1">
