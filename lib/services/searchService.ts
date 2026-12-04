@@ -44,7 +44,14 @@ export interface NearbySearchStore {
   relevance: number;
   rankScore: number;
   matchedProducts: ProductSearchResult[];
+  /** Cuántos productos de la tienda coinciden (no solo los `productsPerStore` mostrados). Backend 2026-12-04. */
+  totalMatches?: number;
+  /** Categorías que coinciden, la más frecuente primero. Backend 2026-12-04. */
+  matchedCategories?: string[];
 }
+
+/** Filtro de tipo en /search/nearby y /search/products (default ALL). */
+export type SearchProductTypeFilter = SearchProductType | "ALL";
 
 export const SEARCH_MIN_QUERY = 2;
 export const SEARCH_MAX_QUERY = 200;
@@ -67,8 +74,13 @@ async function readOrThrow<T>(res: Response, fallback: string): Promise<T> {
 }
 
 /** GET /api/search/products?q=&limit= — q 2..200 caracteres, limit 1..50 (default 20). */
-export async function searchProducts(q: string, { limit, signal }: { limit?: number; signal?: AbortSignal } = {}): Promise<ProductSearchResponse> {
+export async function searchProducts(
+  q: string,
+  { limit, productType, category, signal }: { limit?: number; productType?: SearchProductTypeFilter; category?: string; signal?: AbortSignal } = {}
+): Promise<ProductSearchResponse> {
   const params = new URLSearchParams({ q: q.trim() });
+  if (productType && productType !== "ALL") params.set("productType", productType);
+  if (category?.trim()) params.set("category", category.trim());
   if (limit != null) params.set("limit", String(limit));
   const res = await fetchClient(`api/search/products?${params.toString()}`, { requireAuth: false, signal });
   const data = await readOrThrow<ProductSearchResponse>(res, "No se pudo buscar");
@@ -85,12 +97,18 @@ export interface NearbySearchQuery {
   limit?: number;
   /** 1..10, default 3. */
   productsPerStore?: number;
+  /** NEW | SECOND_HAND | ALL (default ALL). Valor inválido = 400. */
+  productType?: SearchProductTypeFilter;
+  /** Filtro exacto de categoría, sin distinguir mayúsculas. */
+  category?: string;
   signal?: AbortSignal;
 }
 
 /** GET /api/search/nearby — "lo que busco, cerca de mí". Para "ir" usar fetchStoreRoute(adminId). */
-export async function searchNearby({ q, lat, lng, radiusKm, limit, productsPerStore, signal }: NearbySearchQuery): Promise<NearbySearchStore[]> {
+export async function searchNearby({ q, lat, lng, radiusKm, limit, productsPerStore, productType, category, signal }: NearbySearchQuery): Promise<NearbySearchStore[]> {
   const params = new URLSearchParams({ q: q.trim(), lat: String(lat), lng: String(lng) });
+  if (productType && productType !== "ALL") params.set("productType", productType);
+  if (category?.trim()) params.set("category", category.trim());
   if (radiusKm != null) params.set("radiusKm", String(radiusKm));
   if (limit != null) params.set("limit", String(limit));
   if (productsPerStore != null) params.set("productsPerStore", String(productsPerStore));
