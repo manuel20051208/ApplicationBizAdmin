@@ -1,9 +1,11 @@
 "use client"
 
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 import { Bell } from "lucide-react"
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { useNotifications, type NotificationAudience } from "@/hooks/use-notifications"
-import { notificationType } from "@/lib/notification-types"
+import { notificationHref, notificationType } from "@/lib/notification-types"
 import { cn } from "@/lib/utils"
 
 function timeAgo(iso: string) {
@@ -20,10 +22,12 @@ function timeAgo(iso: string) {
 /** Campanita con contador y lista (admin o cliente). */
 export function NotificationBell({ audience, className }: { audience: NotificationAudience; className?: string }) {
   const { notifications, unreadCount, markAsRead, markAllAsRead } = useNotifications(audience)
+  const router = useRouter()
+  const [open, setOpen] = useState(false)
   const label = unreadCount > 0 ? `Notificaciones, ${unreadCount} sin leer` : "Notificaciones"
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger asChild>
         <button
           type="button"
@@ -65,7 +69,14 @@ export function NotificationBell({ audience, className }: { audience: Notificati
                 <li key={n.id}>
                   <button
                     type="button"
-                    onClick={() => markAsRead(n.id)}
+                    onClick={() => {
+                      markAsRead(n.id)
+                      const href = audience === "client" ? notificationHref(n.tipo) : null
+                      if (href) {
+                        setOpen(false)
+                        router.push(href)
+                      }
+                    }}
                     className={cn(
                       "flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors hover:bg-muted",
                       !n.leida && "bg-primary/5"

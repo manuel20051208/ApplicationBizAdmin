@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck } from "lucide-react"
+import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -220,6 +220,12 @@ export function PortalHeader() {
             <DropdownMenuContent align="end" className="w-60">
               <DropdownMenuLabel className="truncate font-semibold">{clientName}</DropdownMenuLabel>
               <DropdownMenuSeparator />
+              <DropdownMenuItem asChild className="min-h-11 gap-3">
+                <Link href="/portal/contrataciones">
+                  <BriefcaseBusiness className="size-4" aria-hidden="true" />
+                  Contrataciones
+                </Link>
+              </DropdownMenuItem>
               <DropdownMenuItem asChild className="min-h-11 gap-3">
                 <Link href="/portal/configuracion">
                   <Settings className="size-4" aria-hidden="true" />

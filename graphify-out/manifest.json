@@ -120,8 +120,8 @@
     "semantic_hash": "039e751ad9fd2686c5f7f9eb9e4a742c"
   },
   "components/portal/portal-header.tsx": {
-    "mtime": 1796356935.215573,
-    "ast_hash": "768f18463c36e6145b129edb4ddcf33d",
+    "mtime": 1796417585.8984804,
+    "ast_hash": "c97f0ce4c8bd8ca52be2b430311ca992",
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
@@ -740,8 +740,8 @@
     "semantic_hash": ""
   },
   "components/notifications/notification-bell.tsx": {
-    "mtime": 1796170553.1604388,
-    "ast_hash": "12d79c8b0bde3417b6c6a93229cf3ce4",
+    "mtime": 1796417585.8994834,
+    "ast_hash": "c1baba4f8e91d0703f0c7e116900697d",
     "semantic_hash": ""
   },
   "lib/auth/oauth.ts": {
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "lib/notification-types.ts": {
-    "mtime": 1796170538.238493,
-    "ast_hash": "7d6954153aada267367b0953947b3b1e",
+    "mtime": 1796417585.8984804,
+    "ast_hash": "11b2b1f08e69fe6915c73c14f5c419ae",
     "semantic_hash": ""
   },
   "components/auth/logout-all-card.tsx": {
@@ -857,6 +857,21 @@
   "lib/services/searchService.ts": {
     "mtime": 1796266551.005913,
     "ast_hash": "9321f7fafa3ed193d6d33c1e74d1e06d",
+    "semantic_hash": ""
+  },
+  "app/portal/contrataciones/page.tsx": {
+    "mtime": 1796417573.7077045,
+    "ast_hash": "46b8c205e45c575ee9b6ae49698dd4a1",
+    "semantic_hash": ""
+  },
+  "components/portal/my-hires.tsx": {
+    "mtime": 1796417567.725909,
+    "ast_hash": "4b02b37a639b6cf0420562c1d12838ca",
+    "semantic_hash": ""
+  },
+  "lib/services/hireService.ts": {
+    "mtime": 1796417510.8328192,
+    "ast_hash": "f67e1ddb24545dcf1c8187d0256f838e",
     "semantic_hash": ""
   }
 }

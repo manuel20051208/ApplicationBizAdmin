@@ -569,6 +569,22 @@
       "_origin": "ast"
     },
     {
+      "id": "app_portal_contrataciones_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_contrataciones_page_contratacionespage",
+      "label": "ContratacionesPage()",
+      "file_type": "code",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
       "id": "app_portal_layout",
       "label": "layout.tsx",
       "file_type": "code",
@@ -2245,7 +2261,7 @@
       "label": "timeAgo()",
       "file_type": "code",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "_origin": "ast"
     },
     {
@@ -2253,7 +2269,7 @@
       "label": "NotificationBell()",
       "file_type": "code",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L21",
+      "source_location": "L23",
       "_origin": "ast"
     },
     {
@@ -2566,6 +2582,70 @@
       "file_type": "code",
       "source_file": "components/portal/my-favorites.tsx",
       "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires",
+      "label": "my-hires.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_hirestab",
+      "label": "HiresTab",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_status",
+      "label": "STATUS",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_filters",
+      "label": "FILTERS",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L47",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_actionkind",
+      "label": "ActionKind",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_formatdatetime",
+      "label": "formatDateTime()",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L58",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_cancelledbylabel",
+      "label": "cancelledByLabel()",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_hires_myhires",
+      "label": "MyHires()",
+      "file_type": "code",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L77",
       "_origin": "ast"
     },
     {
@@ -6181,7 +6261,7 @@
       "label": "NOTIFICATION_TYPES",
       "file_type": "code",
       "source_file": "lib/notification-types.ts",
-      "source_location": "L20",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -6189,7 +6269,15 @@
       "label": "notificationType()",
       "file_type": "code",
       "source_file": "lib/notification-types.ts",
-      "source_location": "L31",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_notification_types_notificationhref",
+      "label": "notificationHref()",
+      "file_type": "code",
+      "source_file": "lib/notification-types.ts",
+      "source_location": "L54",
       "_origin": "ast"
     },
     {
@@ -7494,6 +7582,150 @@
       "file_type": "code",
       "source_file": "lib/services/favoriteService.ts",
       "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice",
+      "label": "hireService.ts",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_hirestatus",
+      "label": "HireStatus",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_hire",
+      "label": "Hire",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_hirepage",
+      "label": "HirePage",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_createhirerequest",
+      "label": "CreateHireRequest",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_readerrordetail",
+      "label": "readErrorDetail()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L56",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_hireerror",
+      "label": "hireError()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L80",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_listparams",
+      "label": "listParams()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L85",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_fetchmyhires",
+      "label": "fetchMyHires()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L92",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_fetchincominghires",
+      "label": "fetchIncomingHires()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L99",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_fetchhire",
+      "label": "fetchHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L105",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_createhire",
+      "label": "createHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_postaction",
+      "label": "postAction()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L121",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_accepthire",
+      "label": "acceptHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L131",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_rejecthire",
+      "label": "rejectHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L136",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_completehire",
+      "label": "completeHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L141",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_cancelhire",
+      "label": "cancelHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L146",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_reviewhire",
+      "label": "reviewHire()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L151",
       "_origin": "ast"
     },
     {
@@ -16070,6 +16302,49 @@
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
       "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_contrataciones_page",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_contrataciones_page",
+      "target": "components_portal_my_hires",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_contrataciones_page",
+      "target": "components_portal_my_hires_myhires",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_contrataciones_page",
+      "target": "app_portal_contrataciones_page_contratacionespage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/contrataciones/page.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26248,7 +26523,7 @@
     },
     {
       "source": "components_notifications_notification_bell",
-      "target": "ref_lucide_react",
+      "target": "ref_react",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -26259,12 +26534,34 @@
     },
     {
       "source": "components_notifications_notification_bell",
-      "target": "components_ui_popover",
+      "target": "ref_next_navigation",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
       "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_notification_bell",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/notification-bell.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_notification_bell",
+      "target": "components_ui_popover",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/notification-bell.tsx",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26275,7 +26572,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26286,7 +26583,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26297,7 +26594,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L4",
+      "source_location": "L6",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26308,7 +26605,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26319,7 +26616,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26330,7 +26627,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L5",
+      "source_location": "L7",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26341,7 +26638,18 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_notification_bell",
+      "target": "lib_notification_types_notificationhref",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/notification-bell.tsx",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26352,7 +26660,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L6",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26363,7 +26671,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26374,7 +26682,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L7",
+      "source_location": "L9",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26384,7 +26692,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L9",
+      "source_location": "L11",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26394,7 +26702,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L21",
+      "source_location": "L23",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -26405,7 +26713,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L80",
+      "source_location": "L91",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -28269,6 +28577,516 @@
       "confidence": "EXTRACTED",
       "source_file": "components/portal/my-favorites.tsx",
       "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "ref_next_navigation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_textarea",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_textarea_textarea",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_avatar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_avatar_avatar",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_avatar_avatarfallback",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_avatar_avatarimage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialogcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialogdescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialogfooter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialogheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_ui_dialog_dialogtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_format_todate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_utils_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_accepthire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_cancelhire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_completehire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_fetchincominghires",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_fetchmyhires",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_rejecthire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_reviewhire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_hire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "lib_services_hireservice_hirestatus",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_hirestab",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_status",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_filters",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L47",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_actionkind",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_formatdatetime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L58",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_cancelledbylabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires",
+      "target": "components_portal_my_hires_myhires",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "components_portal_my_hires_formatdatetime",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L292",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "components_portal_my_hires_cancelledbylabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L309",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37934,7 +38752,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/notification-types.ts",
-      "source_location": "L20",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37944,7 +38762,17 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/notification-types.ts",
-      "source_location": "L31",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_notification_types",
+      "target": "lib_notification_types_notificationhref",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/notification-types.ts",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40711,6 +41539,341 @@
       "confidence": "EXTRACTED",
       "source_file": "lib/services/favoriteService.ts",
       "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_api_httpclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_hirestatus",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_hire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_hirepage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_createhirerequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_readerrordetail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_listparams",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L85",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_fetchmyhires",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L92",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_fetchincominghires",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_fetchhire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_createhire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_postaction",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_accepthire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L131",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_rejecthire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_completehire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L141",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_cancelhire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L146",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_reviewhire",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_hireerror",
+      "target": "lib_services_hireservice_readerrordetail",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L81",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchmyhires",
+      "target": "lib_services_hireservice_listparams",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchmyhires",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L94",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchincominghires",
+      "target": "lib_services_hireservice_listparams",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchincominghires",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchhire",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_createhire",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_postaction",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L126",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_accepthire",
+      "target": "lib_services_hireservice_postaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_rejecthire",
+      "target": "lib_services_hireservice_postaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_completehire",
+      "target": "lib_services_hireservice_postaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_cancelhire",
+      "target": "lib_services_hireservice_postaction",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L147",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_reviewhire",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45012,6 +46175,17 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_my_hires_formatdatetime",
+      "target": "lib_format_todate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_nearby_stores_storeavatar",
       "target": "lib_services_adminservice_getprofilephotourl",
       "relation": "calls",
@@ -46405,6 +47579,17 @@
       "confidence": "EXTRACTED",
       "source_file": "lib/portal-store.ts",
       "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_postaction",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49279,7 +50464,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49291,7 +50476,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L31",
+      "source_location": "L35",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49303,7 +50488,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/notifications/notification-bell.tsx",
-      "source_location": "L62",
+      "source_location": "L66",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_notification_bell_notificationbell",
+      "target": "lib_notification_types_notificationhref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/notifications/notification-bell.tsx",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49508,6 +50705,114 @@
       "confidence_score": 1.0,
       "source_file": "components/portal/my-favorites.tsx",
       "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_fetchincominghires",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_fetchmyhires",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_accepthire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L159",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_rejecthire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L162",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_completehire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L165",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_cancelhire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L168",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_services_hireservice_reviewhire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L171",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L231",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_hires_myhires",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-hires.tsx",
+      "source_location": "L333",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -51164,6 +52469,66 @@
       "confidence_score": 1.0,
       "source_file": "lib/services/favoriteService.ts",
       "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchmyhires",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchincominghires",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_fetchhire",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L106",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_createhire",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L113",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_reviewhire",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
