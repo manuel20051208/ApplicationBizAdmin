@@ -71,12 +71,21 @@ export function ProfessionalSearch() {
     return () => window.clearTimeout(id)
   }, [query])
 
+  // El backend exige q (2..200): sin texto se busca por la categoría elegida; sin ninguna, no se busca.
+  const effectiveQuery = debounced.length >= 2 ? debounced : category
+
   useEffect(() => {
+    if (!effectiveQuery) {
+      setResults([])
+      setError(null)
+      setLoading(false)
+      return
+    }
     const controller = new AbortController()
     setLoading(true)
     setError(null)
     searchNearbyProfessionals({
-      q: debounced.length >= 2 ? debounced : undefined,
+      q: effectiveQuery,
       lat: origin.latitude,
       lng: origin.longitude,
       radiusKm,
@@ -98,7 +107,7 @@ export function ProfessionalSearch() {
         if (!controller.signal.aborted) setLoading(false)
       })
     return () => controller.abort()
-  }, [debounced, origin.latitude, origin.longitude, radiusKm, category, availableOnly, minRating, reloadKey])
+  }, [effectiveQuery, origin.latitude, origin.longitude, radiusKm, category, availableOnly, minRating, reloadKey])
 
   const requestLocation = () => {
     if (!("geolocation" in navigator)) {
@@ -230,7 +239,11 @@ export function ProfessionalSearch() {
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,420px)]">
         <div className="order-2 lg:order-1">
-          {loading && results.length === 0 ? (
+          {!effectiveQuery ? (
+            <p className="text-sm text-muted-foreground">
+              Escribe qué necesitas o toca una categoría para ver profesionales cerca.
+            </p>
+          ) : loading && results.length === 0 ? (
             <div className="space-y-3">
               {[0, 1, 2].map((item) => (
                 <div key={item} className="h-28 animate-pulse rounded-xl bg-muted" />
