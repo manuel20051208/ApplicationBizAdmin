@@ -23,7 +23,7 @@ export type AdminNavEntry =
 const CLOSE_DELAY_MS = 180
 
 /** Anillo de foco visible (teclado) para los controles del menú. */
-const FOCUS_RING =
+export const FOCUS_RING =
   "outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
 
 /**
@@ -34,7 +34,7 @@ const FOCUS_RING =
  * - Teclado: el foco NO lo abre; Enter/Espacio en el botón lo abre o cierra. Se cierra al salir
  *   el foco del grupo, con Esc o al hacer clic fuera.
  */
-function HoverMenu({
+export function HoverMenu({
   id,
   openId,
   setOpenId,
@@ -133,7 +133,7 @@ function HoverMenu({
   )
 }
 
-function MenuLink({
+export function MenuLink({
   item,
   active,
   onHover,

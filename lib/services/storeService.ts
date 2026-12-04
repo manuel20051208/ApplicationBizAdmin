@@ -13,6 +13,17 @@ export interface NearbyStore {
   distanceKm: number;
   /** Catálogo activo (nuevos + segunda mano); 0 = tienda vacía. */
   activeProducts: number;
+  /** "Cómo llegar" en Google Maps (backend f865861): sin origen, en carro. */
+  googleMapsUrl?: string | null;
+}
+
+/**
+ * Enlace "Cómo llegar" de Google Maps: usa el del backend y, si no viene, lo arma con lat/lng
+ * (mismo formato, sin API key; sin origen para que Google use la ubicación del dispositivo).
+ */
+export function googleMapsDirectionsUrl(place: { googleMapsUrl?: string | null; latitude: number; longitude: number }): string {
+  if (place.googleMapsUrl) return place.googleMapsUrl;
+  return `https://www.google.com/maps/dir/?api=1&destination=${place.latitude},${place.longitude}&travelmode=driving`;
 }
 
 export interface NearbyStoresQuery {
@@ -59,6 +70,8 @@ export interface StoreRouteOption {
   straightLineKm: number;
   /** false = no hay camino por calles (van al final). */
   reachable: boolean;
+  /** Si el backend lo manda; si no, se arma con lat/lng (googleMapsDirectionsUrl). */
+  googleMapsUrl?: string | null;
   /** null si no hay camino o el servicio de rutas está caído. */
   distanceKm: number | null;
   durationMin: number | null;
@@ -84,6 +97,8 @@ export interface StoreRoute {
   durationMin: number;
   straightLineKm: number;
   geometry: { type: "LineString"; coordinates: [number, number][] };
+  /** Google Maps con el travelmode del modo elegido (cycling → bicycling). */
+  googleMapsUrl?: string | null;
 }
 
 /** Error de ruta con el status para dar un mensaje claro (404 sin ubicación, 422 sin camino, 503 servicio caído). */

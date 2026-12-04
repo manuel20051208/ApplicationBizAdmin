@@ -51,6 +51,7 @@ import {
 } from "lucide-react"
 import { PhoneInput } from "@/components/ui/phone-input"
 import { StoreLocationCard } from "@/components/dashboard/store-location-card"
+import { BusinessModulesCard } from "@/components/dashboard/business-modules-card"
 import { LogoutAllButton } from "@/components/auth/logout-all-card"
 import { ChangePasswordDialog } from "@/components/dashboard/change-password-dialog"
 import { SettingsList, SettingRow } from "@/components/dashboard/settings-list"
@@ -451,6 +452,9 @@ export default function ConfiguracionPage() {
           </Card>
 
           <div className="grid gap-6 lg:grid-cols-2">
+            {/* Módulos del negocio: tienda, servicios o ambos */}
+            <BusinessModulesCard />
+
             {/* Foto de Perfil */}
             <Card>
               <CardHeader>

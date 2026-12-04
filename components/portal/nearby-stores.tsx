@@ -13,6 +13,7 @@ import {
   compareStoreRoutes,
   fetchStoreRoute,
   fetchStoreTrip,
+  googleMapsDirectionsUrl,
   type NearbyStore,
   type StoreRoute,
   type StoreTrip,
@@ -380,6 +381,14 @@ export function NearbyStores({
                         Productos
                       </Button>
                     </div>
+                    <a
+                      href={store.adminId === selectedId && route ? googleMapsDirectionsUrl({ ...store, googleMapsUrl: route.googleMapsUrl ?? store.googleMapsUrl }) : googleMapsDirectionsUrl(store)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                    >
+                      Cómo llegar con Google Maps
+                    </a>
                   </div>
                 </MarkerPopup>
               </MapMarker>
@@ -572,6 +581,16 @@ export function NearbyStores({
                     Ver productos
                   </Button>
                 </div>
+                {/* En el celular abre la app de Google Maps; con la ruta elegida usa su mismo modo (a pie, bici…). */}
+                <a
+                  href={isSelected && route ? googleMapsDirectionsUrl({ ...store, googleMapsUrl: route.googleMapsUrl ?? store.googleMapsUrl }) : googleMapsDirectionsUrl(store)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-flex items-center gap-1 text-xs font-medium text-primary hover:underline"
+                >
+                  <MapPin aria-hidden className="size-3.5" />
+                  Cómo llegar con Google Maps
+                </a>
               </li>
             )
           })}

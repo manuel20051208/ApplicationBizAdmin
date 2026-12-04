@@ -31,6 +31,9 @@ export interface UserData {
   photo?: string;
   colorTypes?: string;      // enum ColorTypes del backend (VERDE/AZUL/VIOLETA/AMBAR/ROSA)
   address?: string;
+  /** Módulos del negocio del admin (tienda / servicios), cacheados para pintar el menú sin esperar la API. */
+  storeEnabled?: boolean;
+  servicesEnabled?: boolean;
 }
 
 /** Sub-objeto que devuelve el backend en respuestas de registro */

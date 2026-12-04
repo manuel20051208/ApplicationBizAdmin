@@ -40,6 +40,8 @@ export interface ServiceOffered {
   valueOfService: number
   descriptionOfService: string | null
   userAdminId: number | null
+  /** V29: misma tabla que las ofertas del profesional. HOUR | JOB | VISIT (default JOB). */
+  priceUnit?: "HOUR" | "JOB" | "VISIT" | null
 }
 
 /** ServiceRequestDTO. */
@@ -47,6 +49,8 @@ export interface ServiceRequest {
   nameOfService: string
   valueOfService: number
   descriptionOfService: string
+  /** V29, opcional (default JOB). */
+  priceUnit?: "HOUR" | "JOB" | "VISIT"
 }
 
 /** Servicios del admin autenticado. GET /api/services/my. */

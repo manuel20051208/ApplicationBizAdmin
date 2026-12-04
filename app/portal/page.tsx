@@ -58,6 +58,9 @@ async function mapWithConcurrency<T, R>(
   return results
 }
 
+/** Cada cuánto cambia el banner de destacados (igual a la duración de `.featured-progress` en globals.css). */
+const FEATURED_INTERVAL_MS = 6000
+
 export default function TiendaPage() {
   return <TiendaPageContent />
 }
@@ -348,6 +351,26 @@ function TiendaPageContent() {
     setFeaturedIndex(((index % total) + total) % total)
   }
 
+  // Avance automático con un temporizador (antes dependía del fin de la animación CSS de la barra:
+  // con "reducir movimiento" activo en Windows/macOS la animación no corre y el banner quedaba quieto).
+  // Al pausar (mouse encima o foco con teclado) se guarda el tiempo que faltaba y se retoma desde ahí.
+  const featuredRemaining = useRef(FEATURED_INTERVAL_MS)
+  useEffect(() => {
+    featuredRemaining.current = FEATURED_INTERVAL_MS
+  }, [featuredIndex])
+  useEffect(() => {
+    const total = featuredProducts.length
+    if (total < 2 || featuredPaused) return
+    const startedAt = Date.now()
+    const timer = window.setTimeout(() => {
+      setFeaturedIndex((current) => (current + 1) % total)
+    }, featuredRemaining.current)
+    return () => {
+      window.clearTimeout(timer)
+      featuredRemaining.current = Math.max(0, featuredRemaining.current - (Date.now() - startedAt))
+    }
+  }, [featuredIndex, featuredPaused, featuredProducts.length])
+
   // Loading skeleton
   if (isLoading) {
     return (
@@ -391,8 +414,13 @@ function TiendaPageContent() {
           className="mb-6"
           onMouseEnter={() => setFeaturedPaused(true)}
           onMouseLeave={() => setFeaturedPaused(false)}
-          onFocus={() => setFeaturedPaused(true)}
-          onBlur={() => setFeaturedPaused(false)}
+          // Solo el foco de teclado pausa: un clic en las flechas o los puntos no debe dejarlo quieto.
+          onFocus={(event) => {
+            if (event.target instanceof HTMLElement && event.target.matches(":focus-visible")) setFeaturedPaused(true)
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setFeaturedPaused(false)
+          }}
         >
           {/* Marco fijo (borde, fondo, contador y flechas): solo el contenido de adentro cambia,
               con un fundido y un desplazamiento corto. En celular se pasa deslizando con el dedo. */}
@@ -536,7 +564,6 @@ function TiendaPageContent() {
                       key={featuredIndex}
                       className="featured-progress absolute inset-y-0 left-0 rounded-full bg-primary"
                       style={{ animationPlayState: featuredPaused ? "paused" : "running" }}
-                      onAnimationEnd={() => showFeatured(featuredIndex + 1)}
                     />
                   )}
                 </button>

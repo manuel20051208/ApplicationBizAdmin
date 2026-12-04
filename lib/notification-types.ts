@@ -22,7 +22,7 @@ import {
  * Admin (/api/notification): VENTA_NUEVA, CLIENTE_NUEVO, STOCK_BAJO y, desde V22,
  * RESENA_NUEVA, VENTA_CANCELADA, CUPON_POR_VENCER.
  * Cliente (/api/client-notification, V22): COMPRA_CONFIRMADA, CUPON_ASIGNADO, VENTA_CANCELADA.
- * Contrataciones de profesionales (mismo canal del cliente, V28): CONTRATACION_NUEVA,
+ * Contrataciones de profesionales (V28; desde 2026-12-04 el profesional es ADMIN): CONTRATACION_NUEVA,
  * CONTRATACION_ACEPTADA, CONTRATACION_RECHAZADA, CONTRATACION_COMPLETADA,
  * CONTRATACION_CANCELADA, RESENA_RECIBIDA. Tipos desconocidos caen en "Aviso".
  */
@@ -48,20 +48,27 @@ export function notificationType(tipo: string) {
 }
 
 /**
- * A dónde lleva una notificación de contrataciones al tocarla (el mensaje no trae el id):
- * al profesional a "Las que recibí" y al cliente a "Las que hice". Null = solo marcar leída.
+ * A dónde lleva una notificación de contrataciones al tocarla (el mensaje no trae el id).
+ * Desde 2026-12-04 el profesional es un ADMIN: lo que le llega al profesional (nueva, cancelada
+ * por el cliente, reseña) va a /contrataciones-recibidas; lo del cliente, a /portal/contrataciones.
+ * Null = solo marcar leída.
  */
-export function notificationHref(tipo: string): string | null {
+export function notificationHref(tipo: string, audience: "admin" | "client" = "client"): string | null {
+  if (audience === "admin") {
+    switch (tipo) {
+      case "CONTRATACION_NUEVA":
+      case "CONTRATACION_CANCELADA":
+      case "RESENA_RECIBIDA":
+        return "/contrataciones-recibidas"
+      default:
+        return null
+    }
+  }
   switch (tipo) {
-    case "CONTRATACION_NUEVA":
-    case "RESENA_RECIBIDA":
-      return "/portal/contrataciones?tab=recibidas"
     case "CONTRATACION_ACEPTADA":
     case "CONTRATACION_RECHAZADA":
     case "CONTRATACION_COMPLETADA":
-      return "/portal/contrataciones"
     case "CONTRATACION_CANCELADA":
-      // Puede venir de cualquiera de las dos partes: abrir la lista general.
       return "/portal/contrataciones"
     default:
       return null

@@ -95,7 +95,7 @@ export async function fetchMyHires(status?: HireStatus, page = 0, size = 20): Pr
   return res.json()
 }
 
-/** Contrataciones que me llegaron como profesional. */
+/** Contrataciones que me llegaron como profesional (desde 2026-12-04: rol ADMIN con módulo SERVICIOS). */
 export async function fetchIncomingHires(status?: HireStatus, page = 0, size = 20): Promise<HirePage> {
   const res = await fetchClient(`api/hires/incoming?${listParams(status, page, size)}`)
   if (!res.ok) throw await hireError("No se pudieron cargar las solicitudes recibidas", res)
@@ -154,4 +154,16 @@ export async function reviewHire(id: number, body: { rating: number; comment?: s
     body: JSON.stringify(body),
   })
   if (!res.ok) throw await hireError("No se pudo publicar la reseña", res)
+}
+
+/** Todas las recibidas (recorre las páginas, máx. `maxPages` de 100). Para el dashboard calculado en el front. */
+export async function fetchAllIncomingHires(maxPages = 10): Promise<Hire[]> {
+  const all: Hire[] = []
+  for (let page = 0; page < maxPages; page++) {
+    const data = await fetchIncomingHires(undefined, page, 100)
+    const content = Array.isArray(data.content) ? data.content : []
+    all.push(...content)
+    if (page + 1 >= (data.totalPages || 1) || content.length === 0) break
+  }
+  return all
 }

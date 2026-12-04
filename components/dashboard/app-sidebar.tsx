@@ -15,6 +15,9 @@ import {
   Sun,
   TicketPercent,
   Wrench,
+  BriefcaseBusiness,
+  BadgeCheck,
+  ChartLine,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
@@ -22,7 +25,13 @@ import { AdminTopMenu, type AdminNavEntry } from "./admin-top-menu"
 import { NotificationBell } from "@/components/notifications/notification-bell"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
 import { isProfileStorageChange } from "@/lib/auth/session"
-import { fetchAdminProfile, getProfilePhotoUrl } from "@/lib/services/adminService"
+import {
+  BUSINESS_MODULES_EVENT,
+  businessModulesOf,
+  fetchAdminProfile,
+  getProfilePhotoUrl,
+  type BusinessModules,
+} from "@/lib/services/adminService"
 
 import { warmCache, CACHE_KEYS, CACHE_TTL } from "@/lib/api/apiCache"
 import { fetchSalesItems } from "@/lib/services/saleService"
@@ -31,66 +40,83 @@ import { fetchAllProducts } from "@/lib/services/productService"
 import { fetchDashboardData } from "@/lib/services/adminService"
 import { accentIdFromColorType, useAccentColor } from "@/components/accent-color-provider"
 
-const navItems = [
-  {
-    title: "Dashboard",
-    icon: LayoutDashboard,
-    href: "/",
-  },
-  {
-    title: "Inventario",
-    icon: Package,
-    href: "/inventario",
-  },
-  {
-    title: "Segunda mano",
-    icon: PackageOpen,
-    href: "/segunda-mano",
-  },
-  {
-    title: "Servicios",
-    icon: Wrench,
-    href: "/servicios",
-  },
-  {
-    title: "Ventas",
-    icon: ShoppingCart,
-    href: "/ventas",
-  },
-  {
-    title: "Clientes",
-    icon: Users,
-    href: "/clientes",
-  },
-  {
-    title: "Cupones",
-    icon: TicketPercent,
-    href: "/cupones",
-  },
+type NavItem = { title: string; icon: typeof LayoutDashboard; href: string }
+
+/** Secciones de la TIENDA (módulo tienda). */
+const STORE_NAV: NavItem[] = [
+  { title: "Dashboard", icon: LayoutDashboard, href: "/" },
+  { title: "Inventario", icon: Package, href: "/inventario" },
+  { title: "Segunda mano", icon: PackageOpen, href: "/segunda-mano" },
+  { title: "Ventas", icon: ShoppingCart, href: "/ventas" },
+  { title: "Clientes", icon: Users, href: "/clientes" },
+  { title: "Cupones", icon: TicketPercent, href: "/cupones" },
 ]
 
-/** Menú de PC agrupado por tipo (el móvil sigue usando la lista plana `navItems`). */
-const topMenuEntries: AdminNavEntry[] = [
-  { kind: "link", title: "Dashboard", icon: LayoutDashboard, href: "/" },
-  {
-    kind: "group",
-    title: "Catálogo",
-    items: [
-      { title: "Inventario", description: "Productos nuevos, stock e imágenes", icon: Package, href: "/inventario" },
-      { title: "Segunda mano", description: "Publicaciones de productos usados", icon: PackageOpen, href: "/segunda-mano" },
-      { title: "Servicios", description: "Servicios que ofreces y sus cupones", icon: Wrench, href: "/servicios" },
-    ],
-  },
-  {
-    kind: "group",
-    title: "Negocio",
-    items: [
-      { title: "Ventas", description: "Historial de ventas nuevas y de segunda mano", icon: ShoppingCart, href: "/ventas" },
-      { title: "Clientes", description: "Resumen de compras por cliente", icon: Users, href: "/clientes" },
-      { title: "Cupones", description: "Descuentos públicos o exclusivos", icon: TicketPercent, href: "/cupones" },
-    ],
-  },
+/** Secciones de SERVICIOS como profesional (módulo servicios, decisión 2026-12-04). */
+const SERVICES_NAV: NavItem[] = [
+  { title: "Dashboard servicios", icon: ChartLine, href: "/dashboard-servicios" },
+  { title: "Contrataciones", icon: BriefcaseBusiness, href: "/contrataciones-recibidas" },
+  { title: "Perfil de servicios", icon: BadgeCheck, href: "/perfil-profesional" },
 ]
+
+/**
+ * "Servicios y cupones" (/servicios, tabla services_offered): desde V29 es la MISMA tabla que las
+ * ofertas del profesional, así que sirve a los dos módulos. Va una sola vez en el menú.
+ */
+const OFFERED_SERVICES: NavItem = { title: "Servicios y cupones", icon: Wrench, href: "/servicios" }
+
+/** Lista plana para la barra móvil, según los módulos activos. */
+function mobileNavFor(modules: BusinessModules): NavItem[] {
+  return [
+    ...(modules.storeEnabled ? STORE_NAV : []),
+    ...(modules.servicesEnabled ? SERVICES_NAV : []),
+    OFFERED_SERVICES,
+  ]
+}
+
+/** Menú de PC agrupado por tipo, según los módulos activos (tienda, servicios o ambos). */
+function topMenuFor(modules: BusinessModules): AdminNavEntry[] {
+  const entries: AdminNavEntry[] = []
+  if (modules.storeEnabled) {
+    entries.push(
+      { kind: "link", title: "Dashboard", icon: LayoutDashboard, href: "/" },
+      {
+        kind: "group",
+        title: "Catálogo",
+        items: [
+          { title: "Inventario", description: "Productos nuevos, stock e imágenes", icon: Package, href: "/inventario" },
+          { title: "Segunda mano", description: "Publicaciones de productos usados", icon: PackageOpen, href: "/segunda-mano" },
+          // Si también maneja servicios, este enlace va en el grupo Servicios (no se repite).
+          ...(modules.servicesEnabled
+            ? []
+            : [{ title: "Servicios y cupones", description: "Servicios que ofreces, precios y cupones", icon: Wrench, href: "/servicios" }]),
+        ],
+      },
+      {
+        kind: "group",
+        title: "Negocio",
+        items: [
+          { title: "Ventas", description: "Historial de ventas nuevas y de segunda mano", icon: ShoppingCart, href: "/ventas" },
+          { title: "Clientes", description: "Resumen de compras por cliente", icon: Users, href: "/clientes" },
+          { title: "Cupones", description: "Descuentos públicos o exclusivos", icon: TicketPercent, href: "/cupones" },
+        ],
+      }
+    )
+  }
+  if (modules.servicesEnabled) {
+    entries.push({
+      kind: "group",
+      title: "Servicios",
+      items: [
+        { title: "Dashboard de servicios", description: "Ingresos, solicitudes y confianza", icon: ChartLine, href: "/dashboard-servicios" },
+        { title: "Contrataciones recibidas", description: "Acepta, rechaza o completa trabajos", icon: BriefcaseBusiness, href: "/contrataciones-recibidas" },
+        { title: "Perfil de servicios", description: "Tu ficha, zona y disponibilidad", icon: BadgeCheck, href: "/perfil-profesional" },
+        { title: "Servicios y cupones", description: "Servicios que ofreces, precios y cupones", icon: Wrench, href: "/servicios" },
+      ],
+    })
+  }
+  return entries
+}
 
 export function AppSidebar() {
   const pathname = usePathname()
@@ -128,6 +154,37 @@ export function AppSidebar() {
       warmCache(CACHE_KEYS.CLIENTES(adminId), () => fetchClientsSummary(), CACHE_TTL.CLIENTES)
     }
   }, [router])
+  // Módulos del negocio: primero lo cacheado (sin parpadeo), luego lo que diga la API.
+  const [modules, setModules] = useState<BusinessModules>({ storeEnabled: true, servicesEnabled: false })
+  const [modulesKnown, setModulesKnown] = useState(false)
+  useEffect(() => {
+    const stored = getStoredUser("admin")
+    // Lo cacheado solo pinta el menú; para redirigir se espera lo que diga la API (puede haber cambiado).
+    if (stored && (stored.storeEnabled != null || stored.servicesEnabled != null)) {
+      setModules(businessModulesOf(stored))
+    }
+    const onModules = (event: Event) => {
+      const next = (event as CustomEvent<BusinessModules>).detail
+      if (!next) return
+      setModules(next)
+      setModulesKnown(true)
+      updateStoredUser("admin", next)
+    }
+    window.addEventListener(BUSINESS_MODULES_EVENT, onModules)
+    return () => window.removeEventListener(BUSINESS_MODULES_EVENT, onModules)
+  }, [])
+  const topMenuEntries = topMenuFor(modules)
+  const navItems = mobileNavFor(modules)
+
+  // Si el admin entra a una sección de un módulo apagado, llevarlo al inicio del módulo que sí tiene.
+  useEffect(() => {
+    if (!modulesKnown) return
+    const inStore = STORE_NAV.some((item) => item.href === pathname)
+    const inServices = SERVICES_NAV.some((item) => item.href === pathname)
+    if (inStore && !modules.storeEnabled) router.replace("/dashboard-servicios")
+    else if (inServices && !modules.servicesEnabled) router.replace("/")
+  }, [modulesKnown, modules, pathname, router])
+
   // Leer datos del usuario desde localStorage
   const [businessName, setBusinessName] = useState("Mi Negocio")
   const [fullName, setFullName] = useState("Administrador")
@@ -161,6 +218,9 @@ export function AppSidebar() {
         if (freshBusiness) setBusinessName(freshBusiness)
         if (freshPhoto) setAvatarUrl(getProfilePhotoUrl(freshPhoto))
         if (profile.colorTypes) setAccent(accentIdFromColorType(profile.colorTypes))
+        const freshModules = businessModulesOf(profile)
+        setModules(freshModules)
+        setModulesKnown(true)
 
         updateStoredUser("admin", {
           fullName: freshName,
@@ -171,6 +231,7 @@ export function AppSidebar() {
           profilePhotoUrl: freshPhoto || undefined,
           profilePhoto: freshPhoto || undefined,
           colorTypes: profile.colorTypes || userData?.colorTypes,
+          ...freshModules,
         })
       }
     } catch (err) {

@@ -1,7 +1,6 @@
 "use client"
 
 import { useCallback, useEffect, useState } from "react"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { CalendarClock, Loader2, MapPin, MessageSquareText, Star } from "lucide-react"
 import { toast } from "sonner"
 
@@ -74,11 +73,13 @@ function cancelledByLabel(hire: Hire, tab: HiresTab): string {
   return byMe ? "La cancelaste tú" : tab === "enviadas" ? "La canceló el profesional" : "La canceló el cliente"
 }
 
-export function MyHires() {
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
-  const tab: HiresTab = searchParams.get("tab") === "recibidas" ? "recibidas" : "enviadas"
+/**
+ * Contrataciones. Desde 2026-12-04 la tienda es solo para consumidores:
+ * - `mode="client"` (portal): las que hice como cliente.
+ * - `mode="professional"` (admin con módulo SERVICIOS): las que me llegaron.
+ */
+export function MyHires({ mode = "client" }: { mode?: "client" | "professional" }) {
+  const tab: HiresTab = mode === "professional" ? "recibidas" : "enviadas"
 
   const [status, setStatus] = useState<HireStatus | "ALL">("ALL")
   const [hires, setHires] = useState<Hire[]>([])
@@ -118,12 +119,6 @@ export function MyHires() {
   useEffect(() => {
     void load(0)
   }, [load])
-
-  const changeTab = (next: HiresTab) => {
-    if (next === tab) return
-    setStatus("ALL")
-    router.replace(next === "recibidas" ? `${pathname}?tab=recibidas` : pathname, { scroll: false })
-  }
 
   const openAction = (kind: ActionKind, hire: Hire) => {
     setAction({ kind, hire })
@@ -213,32 +208,14 @@ export function MyHires() {
 
   return (
     <div className="max-w-3xl">
-      <h1 className="text-xl font-bold text-foreground">Contrataciones</h1>
+      <h1 className="text-xl font-bold text-foreground">{tab === "enviadas" ? "Mis contrataciones" : "Contrataciones recibidas"}</h1>
       <p className="mt-1 text-sm text-muted-foreground">
         {tab === "enviadas"
           ? "Los profesionales que contrataste y en qué va cada trabajo."
-          : "Las solicitudes que te llegaron como profesional."}
+          : "Las solicitudes que te llegaron de clientes que quieren contratar tus servicios."}
       </p>
 
-      <div role="tablist" aria-label="Tipo de contratación" className="mt-5 inline-flex rounded-lg bg-muted p-1">
-        {(["enviadas", "recibidas"] as const).map((value) => (
-          <button
-            key={value}
-            type="button"
-            role="tab"
-            aria-selected={tab === value}
-            onClick={() => changeTab(value)}
-            className={cn(
-              "min-h-9 rounded-md px-4 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              tab === value ? "bg-card text-foreground shadow-sm" : "text-muted-foreground hover:text-foreground"
-            )}
-          >
-            {value === "enviadas" ? "Las que hice" : "Las que recibí"}
-          </button>
-        ))}
-      </div>
-
-      <div className="mt-4 flex flex-wrap gap-2" aria-label="Filtrar por estado">
+      <div className="mt-5 flex flex-wrap gap-2" aria-label="Filtrar por estado">
         {FILTERS.map((filter) => (
           <button
             key={filter.value}

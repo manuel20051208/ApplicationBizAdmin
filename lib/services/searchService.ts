@@ -48,6 +48,8 @@ export interface NearbySearchStore {
   totalMatches?: number;
   /** Categorías que coinciden, la más frecuente primero. Backend 2026-12-04. */
   matchedCategories?: string[];
+  /** "Cómo llegar" en Google Maps (backend f865861). */
+  googleMapsUrl?: string | null;
 }
 
 /** Filtro de tipo en /search/nearby y /search/products (default ALL). */

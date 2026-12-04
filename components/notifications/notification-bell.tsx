@@ -71,7 +71,7 @@ export function NotificationBell({ audience, className }: { audience: Notificati
                     type="button"
                     onClick={() => {
                       markAsRead(n.id)
-                      const href = audience === "client" ? notificationHref(n.tipo) : null
+                      const href = notificationHref(n.tipo, audience)
                       if (href) {
                         setOpen(false)
                         router.push(href)

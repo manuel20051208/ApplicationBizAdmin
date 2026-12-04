@@ -16,6 +16,7 @@ import {
   SelectValue,
 } from "@/components/ui/select"
 import { formatCurrency } from "@/lib/format"
+import { googleMapsDirectionsUrl } from "@/lib/services/storeService"
 import { cn } from "@/lib/utils"
 import {
   SEARCH_MAX_QUERY,
@@ -272,9 +273,19 @@ export function NearbyProductSearch({
                           {store.address ? ` · ${store.address}` : ""}
                         </p>
                       </div>
-                      <Badge variant="secondary" className="font-normal">
-                        {matchesLabel(count)}
-                      </Badge>
+                      <div className="flex items-center gap-2">
+                        <Badge variant="secondary" className="font-normal">
+                          {matchesLabel(count)}
+                        </Badge>
+                        <a
+                          href={googleMapsDirectionsUrl(store)}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-[11px] font-medium text-primary hover:underline"
+                        >
+                          Cómo llegar
+                        </a>
+                      </div>
                     </div>
 
                     {matchedCategories.length > 0 && (

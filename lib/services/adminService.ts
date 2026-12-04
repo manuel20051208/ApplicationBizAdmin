@@ -21,6 +21,25 @@ export interface AdminProfile {
   latitude?: number | null;
   longitude?: number | null;
   address?: string | null;
+  /**
+   * Módulos del negocio (backend V29): qué maneja el admin. Al menos uno en true.
+   * Si no llegan (backend viejo), se asume solo tienda.
+   */
+  storeEnabled?: boolean | null;
+  servicesEnabled?: boolean | null;
+}
+
+export interface BusinessModules {
+  storeEnabled: boolean;
+  servicesEnabled: boolean;
+}
+
+/** Lee los módulos del perfil con valores por defecto (tienda sí, servicios no) mientras el backend no los mande. */
+export function businessModulesOf(profile: Pick<AdminProfile, "storeEnabled" | "servicesEnabled"> | null | undefined): BusinessModules {
+  const storeEnabled = profile?.storeEnabled ?? true;
+  const servicesEnabled = profile?.servicesEnabled ?? false;
+  // Nunca los dos apagados: si llegara así, se muestra la tienda.
+  return storeEnabled || servicesEnabled ? { storeEnabled, servicesEnabled } : { storeEnabled: true, servicesEnabled: false };
 }
 
 export interface DashboardMonthlyData {
@@ -398,4 +417,46 @@ export async function fetchDashboardLatestSales(pageSize: number = 5): Promise<S
       productName: `${item.totalQuantity || 1} producto(s)`
     };
   });
+}
+
+
+// ==================== MÓDULOS DEL NEGOCIO (propuesta 2026-12-04) ====================
+
+/** Evento que se dispara al cambiar los módulos, para que el menú se actualice sin recargar. */
+export const BUSINESS_MODULES_EVENT = "biz:business-modules"
+
+/** Vuelve a leer los módulos del perfil y avisa al menú (p. ej. PUT /professionals/me activa SERVICIOS solo). */
+export async function refreshBusinessModules(): Promise<BusinessModules | null> {
+  try {
+    const modules = businessModulesOf(await fetchAdminProfile());
+    if (typeof window !== "undefined") {
+      window.dispatchEvent(new CustomEvent(BUSINESS_MODULES_EVENT, { detail: modules }));
+    }
+    return modules;
+  } catch {
+    return null;
+  }
+}
+
+/** PATCH /api/user/business-modules {storeEnabled, servicesEnabled} (backend V29, ambos obligatorios) → perfil. 400 si los dos van en false. */
+export async function updateBusinessModules(modules: BusinessModules): Promise<AdminProfile> {
+  if (!modules.storeEnabled && !modules.servicesEnabled) {
+    throw new Error("Elige al menos uno: tienda o servicios.");
+  }
+  const res = await fetchClient("api/user/business-modules", {
+    method: "PATCH",
+    body: JSON.stringify(modules),
+  });
+  if (!res.ok) {
+    const detail = await readBackendMessage(res);
+    if (res.status === 404 || res.status === 405) {
+      throw new Error("El backend todavía no tiene esta opción. Pronto estará disponible.");
+    }
+    throw new Error(detail || `No se pudieron guardar los módulos (${res.status})`);
+  }
+  const profile = (await res.json()) as AdminProfile;
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(BUSINESS_MODULES_EVENT, { detail: businessModulesOf(profile) }));
+  }
+  return profile;
 }

@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness, Wrench, BadgeCheck } from "lucide-react"
+import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness, Wrench, Star } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,7 @@ import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ProductSearch } from "@/components/portal/product-search"
 import { NotificationBell } from "@/components/notifications/notification-bell"
+import { HoverMenu, MenuLink, type AdminNavLink } from "@/components/dashboard/admin-top-menu"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -131,16 +132,59 @@ export function PortalHeader() {
     window.location.replace("/login")
   }
 
-  // `short` es la etiqueta de la barra inferior del celular (cabe sin cortarse).
+  // Barra inferior del celular (`short` cabe sin cortarse). En escritorio se usa navGroups.
   const navItems = [
     { label: "Tienda", short: "Tienda", href: "/portal", icon: Store },
     { label: "Segunda mano", short: "2ª mano", href: "/portal/segunda-mano", icon: Recycle },
-    // Solo escritorio: la barra inferior del celular ya tiene 5; en el celular vive en el menú del avatar.
-    { label: "Profesionales", short: "Profes", href: "/portal/profesionales", icon: Wrench, mobile: false },
     { label: "Mis Compras", short: "Compras", href: "/portal/compras", icon: Receipt },
     { label: "En proceso", short: "En camino", href: "/portal/ventas-proceso", icon: Truck },
     { label: "Configuración", short: "Cuenta", href: "/portal/configuracion", icon: Settings },
   ]
+  // Menú de escritorio agrupado por categorías, con el mismo desplegable del admin (admin-top-menu).
+  const navGroups: { title: string; items: AdminNavLink[] }[] = [
+    {
+      title: "Tienda",
+      items: [
+        { title: "Productos", description: "El catálogo de las tiendas", icon: Store, href: "/portal" },
+        { title: "Segunda mano", description: "Artículos usados", icon: Recycle, href: "/portal/segunda-mano" },
+      ],
+    },
+    {
+      title: "Mis pedidos",
+      items: [
+        { title: "Mis compras", description: "Historial y facturas", icon: Receipt, href: "/portal/compras" },
+        { title: "En proceso", description: "Pedidos en camino", icon: Truck, href: "/portal/ventas-proceso" },
+        { title: "Mis reseñas", description: "Lo que opinaste de tus compras", icon: Star, href: "/portal/resenas" },
+      ],
+    },
+    {
+      title: "Profesionales",
+      items: [
+        { title: "Buscar profesionales", description: "Quién te ayuda cerca", icon: Wrench, href: "/portal/profesionales" },
+        { title: "Mis contrataciones", description: "Los profesionales que contrataste", icon: BriefcaseBusiness, href: "/portal/contrataciones" },
+      ],
+    },
+  ]
+  const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const desktopNavRef = useRef<HTMLElement | null>(null)
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpenGroup(null)
+    }
+    const onPointerDown = (e: PointerEvent) => {
+      if (desktopNavRef.current && !desktopNavRef.current.contains(e.target as Node)) setOpenGroup(null)
+    }
+    window.addEventListener("keydown", onKey)
+    document.addEventListener("pointerdown", onPointerDown)
+    return () => {
+      window.removeEventListener("keydown", onKey)
+      document.removeEventListener("pointerdown", onPointerDown)
+    }
+  }, [])
+  /** Grupo activo: la ficha /portal/profesionales/[id] cuenta como "Buscar profesionales". */
+  const isActiveHref = (href: string) =>
+    pathname === href || (href === "/portal/profesionales" && pathname.startsWith("/portal/profesionales/"))
+
   const isDark = resolvedTheme === "dark"
   const toggleTheme = () => setTheme(isDark ? "light" : "dark")
 
@@ -154,33 +198,45 @@ export function PortalHeader() {
             <div className="flex size-9 items-center justify-center rounded-lg bg-primary">
               <ShoppingBag className="size-5 text-primary-foreground" />
             </div>
-            <span className={`${pathname === "/portal" ? "hidden sm:inline" : ""} text-lg font-bold tracking-tight text-foreground`}>BizShop</span>
+            {/* En tablet (md) se esconde el nombre para que quepan los grupos del menú. */}
+            <span className={`${pathname === "/portal" ? "hidden sm:inline" : ""} text-lg font-bold tracking-tight text-foreground md:hidden lg:inline`}>BizShop</span>
           </Link>
           {pathname === "/portal" && (
-            <ProductSearch className="min-w-0 flex-1 sm:w-64 sm:flex-none md:w-40 xl:w-52 2xl:w-64" />
+            <ProductSearch className="min-w-0 flex-1 sm:w-64 sm:flex-none md:w-36 lg:w-40 xl:w-52 2xl:w-64" />
           )}
         </div>
 
-        {/* Navigation */}
-        <nav className="hidden md:flex items-center gap-1">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href
+        {/* Navegación de escritorio: grupos que se despliegan al pasar el mouse (como en el admin) */}
+        <nav ref={desktopNavRef} aria-label="Navegación principal" className="hidden h-full items-center md:flex">
+          {navGroups.map((group) => {
+            const current = group.items.find((item) => isActiveHref(item.href))
             return (
-              <Link
-                key={item.href}
-                href={item.href}
-                title={item.label}
-                aria-label={item.label}
-                aria-current={isActive ? "page" : undefined}
-                data-speculation={item.href === "/portal" ? "prerender" : "prefetch"}
-                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-sm font-medium transition-colors xl:px-3 ${isActive
-                    ? "bg-primary/10 text-primary"
-                    : "text-muted-foreground hover:text-foreground hover:bg-muted"
-                  }`}
+              <HoverMenu
+                key={group.title}
+                id={group.title}
+                openId={openGroup}
+                setOpenId={setOpenGroup}
+                active={Boolean(current)}
+                trigger={
+                  <span className="whitespace-nowrap">
+                    {group.title}
+                    {current && <span className="hidden font-normal text-muted-foreground xl:inline"> · {current.title}</span>}
+                  </span>
+                }
               >
-                <item.icon className="size-4" />
-                <span className="hidden xl:inline">{item.label}</span>
-              </Link>
+                <p className="px-2.5 pb-1 pt-1.5 text-[11px] font-medium uppercase tracking-wide text-muted-foreground">
+                  {group.title}
+                </p>
+                {group.items.map((item) => (
+                  <MenuLink
+                    key={item.href}
+                    item={item}
+                    active={isActiveHref(item.href)}
+                    onHover={(href) => router.prefetch(href)}
+                    onNavigate={() => setOpenGroup(null)}
+                  />
+                ))}
+              </HoverMenu>
             )
           })}
         </nav>
@@ -228,16 +284,10 @@ export function PortalHeader() {
                   Profesionales cerca
                 </Link>
               </DropdownMenuItem>
-              <DropdownMenuItem asChild className="min-h-11 gap-3">
-                <Link href="/portal/profesional">
-                  <BadgeCheck className="size-4" aria-hidden="true" />
-                  Ser profesional
-                </Link>
-              </DropdownMenuItem>
-              <DropdownMenuItem asChild className="min-h-11 gap-3">
+              <DropdownMenuItem asChild className="min-h-11 gap-3 md:hidden">
                 <Link href="/portal/contrataciones">
                   <BriefcaseBusiness className="size-4" aria-hidden="true" />
-                  Contrataciones
+                  Mis contrataciones
                 </Link>
               </DropdownMenuItem>
               <DropdownMenuItem asChild className="min-h-11 gap-3">
@@ -278,7 +328,7 @@ export function PortalHeader() {
         className="fixed inset-x-0 bottom-0 z-[60] border-t border-border bg-card/90 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl md:hidden"
       >
         <ul className="mx-auto flex max-w-md items-stretch justify-around px-1">
-          {navItems.filter((item) => item.mobile !== false).map((item) => {
+          {navItems.map((item) => {
             const isActive = pathname === item.href
             return (
               <li key={item.href} className="min-w-0 flex-1">

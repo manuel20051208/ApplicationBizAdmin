@@ -3,9 +3,10 @@ import { readBackendMessage } from "../api-errors"
 
 /**
  * Profesionales (backend V27). Contrato: `C:\ApiProject\docs\Endpoints API.md`,
- * sección "Profesionales y contrataciones". Un profesional es una cuenta CLIENT que activa
- * su perfil y otros clientes lo contratan (ver hireService.ts para las contrataciones).
- * Lectura pública (nearby, ficha, trust, reviews, stats) sin token; `/me` requiere CLIENT.
+ * sección "Profesionales y contrataciones". Decisión 2026-12-04: el profesional es una cuenta
+ * ADMIN con el módulo SERVICIOS activo (la tienda /portal es solo para consumidores), y los
+ * clientes lo contratan (ver hireService.ts). Lectura pública (nearby, ficha, trust, reviews,
+ * stats) sin token; `/me`, `/me/services` y `/me/dashboard` requieren ADMIN.
  */
 
 export type PriceUnit = "HOUR" | "JOB" | "VISIT"
@@ -45,7 +46,8 @@ export interface Offering {
 export interface OfferingRequest {
   title: string
   description?: string | null
-  priceFrom?: number | null
+  /** Obligatorio y > 0 (V29). */
+  priceFrom: number
   priceUnit?: PriceUnit | null
 }
 
@@ -76,7 +78,10 @@ export interface Trust {
 /** Ficha completa (GET /professionals/{id} y /professionals/me). */
 export interface ProfessionalProfile {
   id: number
-  clientId: number
+  /** Antes del cambio a admin; se conserva mientras el backend migra. */
+  clientId?: number | null
+  /** Admin dueño del perfil (nuevo modelo). */
+  adminId?: number | null
   displayName: string
   headline: string
   bio: string | null
@@ -97,20 +102,23 @@ export interface ProfessionalProfile {
   trust?: Trust | null
 }
 
-/** PUT /professionals/me: crea (201) o actualiza (200). `photo: null` conserva la foto, `""` la quita. */
+/**
+ * PUT /professionals/me (V29, ADMIN): crea (201) o actualiza (200) y activa SERVICIOS.
+ * Foto y teléfono NO van aquí: salen de la cuenta del admin (/user/upload-profile, /user/modify).
+ * displayName vacío = se muestra el nombre del negocio. latitude/longitude juntos y opcionales:
+ * si van, actualizan la ubicación del negocio; si no van y el negocio no tiene ubicación → 400.
+ */
 export interface ProfessionalProfileRequest {
-  displayName: string
+  displayName?: string | null
   headline: string
   bio?: string | null
   category: string
   skills?: string[]
   yearsExperience?: number | null
   hourlyRate?: number | null
-  photo?: string | null
-  phone?: string | null
   address?: string | null
-  latitude: number
-  longitude: number
+  latitude?: number
+  longitude?: number
   /** Default 10, máx 100. */
   serviceRadiusKm?: number | null
   /** Default true. */
@@ -277,13 +285,13 @@ export async function saveMyProfessionalProfile(request: ProfessionalProfileRequ
   return readOrThrow(res, "No se pudo guardar tu perfil profesional")
 }
 
-/** Desactiva el perfil (204). */
+/** Apaga el módulo SERVICIOS (204). 409 si la tienda también está apagada. */
 export async function deactivateMyProfessionalProfile(): Promise<void> {
   const res = await fetchClient("api/professionals/me", { method: "DELETE" })
   await readOrThrow<void>(res, "No se pudo desactivar tu perfil")
 }
 
-/** PATCH multipart con el campo "photo" (solo imágenes). 400 vacío/no imagen, 404 sin perfil, 413 muy grande. */
+/** PATCH multipart "photo" (solo imágenes): desde V29 cambia la foto de la cuenta del admin. 400/404/413. */
 export async function uploadMyProfessionalPhoto(file: File): Promise<ProfessionalProfile> {
   const formData = new FormData()
   formData.append("photo", file)
@@ -292,7 +300,7 @@ export async function uploadMyProfessionalPhoto(file: File): Promise<Professiona
   return readOrThrow(res, "No se pudo subir la foto")
 }
 
-/** Máximo 20 servicios activos (409). */
+/** Máximo 20 activos (409). priceFrom obligatorio y > 0. Misma tabla que /api/services (servicios ofrecidos). */
 export async function createMyService(request: OfferingRequest): Promise<Offering> {
   const res = await fetchClient("api/professionals/me/services", { method: "POST", body: JSON.stringify(request) })
   return readOrThrow(res, "No se pudo crear el servicio")
@@ -306,6 +314,54 @@ export async function updateMyService(id: number, request: OfferingRequest): Pro
 export async function deleteMyService(id: number): Promise<void> {
   const res = await fetchClient(`api/professionals/me/services/${id}`, { method: "DELETE" })
   await readOrThrow<void>(res, "No se pudo eliminar el servicio")
+}
+
+// ==================== Dashboard de servicios (ADMIN) ====================
+
+export interface ServicesDashboardPoint {
+  /** yyyy-MM-dd */
+  date: string
+  hires: number
+  completed: number
+  revenue: number
+}
+
+export interface ServicesDashboardTopService {
+  serviceId: number | null
+  title: string
+  hires: number
+  completed: number
+  revenue: number
+}
+
+/** GET /api/professionals/me/dashboard?from=&to= (propuesta 2026-12-04). */
+export interface ServicesDashboard {
+  hiresByStatus: Partial<Record<"PENDING" | "ACCEPTED" | "COMPLETED" | "REJECTED" | "CANCELLED", number>>
+  totalHires: number
+  completedJobs: number
+  /** Suma de agreedPrice de las COMPLETED del rango. */
+  revenue: number
+  averageTicket: number | null
+  ratingAverage: number | null
+  ratingCount: number
+  trustScore: number | null
+  acceptanceRate: number | null
+  completionRate: number | null
+  medianResponseMinutes: number | null
+  series: ServicesDashboardPoint[]
+  topServices: ServicesDashboardTopService[]
+}
+
+/**
+ * Dashboard del backend, o null si el endpoint aún no existe (404/405/501): en ese caso la
+ * pantalla lo calcula con /hires/incoming y /trust.
+ */
+export async function fetchMyServicesDashboard(from: string, to: string): Promise<ServicesDashboard | null> {
+  const params = new URLSearchParams({ from, to })
+  const res = await fetchClient(`api/professionals/me/dashboard?${params.toString()}`, { handleForbidden: true })
+  // 403 también: mientras el backend no pase /me a ADMIN responde "sin permisos" y se intenta el cálculo local.
+  if (res.status === 403 || res.status === 404 || res.status === 405 || res.status === 501) return null
+  return readOrThrow(res, "No se pudo cargar el dashboard de servicios")
 }
 
 /** Enlace a la ficha pública del profesional. */

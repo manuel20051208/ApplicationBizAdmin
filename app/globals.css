@@ -585,5 +585,6 @@ input.auto-width {
   animation: featured-progress 6s linear forwards;
 }
 @media (prefers-reduced-motion: reduce) {
+  /* Sin animación: la barra se ve llena; el cambio de destacado lo hace un temporizador en JS. */
   .featured-progress { animation: none; }
 }

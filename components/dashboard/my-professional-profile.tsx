@@ -33,13 +33,13 @@ import {
 } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { formatCurrency } from "@/lib/format"
+import { fetchAdminProfile, refreshBusinessModules } from "@/lib/services/adminService"
 import {
   PRICE_UNIT_LABEL,
   createMyService,
   deactivateMyProfessionalProfile,
   deleteMyService,
   fetchMyProfessionalProfile,
-  professionalHref,
   saveMyProfessionalProfile,
   updateMyService,
   uploadMyProfessionalPhoto,
@@ -59,7 +59,6 @@ interface FormState {
   skills: string
   yearsExperience: string
   hourlyRate: string
-  phone: string
   address: string
   serviceRadiusKm: string
   available: boolean
@@ -75,7 +74,6 @@ const EMPTY_FORM: FormState = {
   skills: "",
   yearsExperience: "",
   hourlyRate: "",
-  phone: "",
   address: "",
   serviceRadiusKm: "10",
   available: true,
@@ -92,7 +90,6 @@ function formFromProfile(profile: ProfessionalProfile): FormState {
     skills: (profile.skills ?? []).join(", "),
     yearsExperience: profile.yearsExperience != null ? String(profile.yearsExperience) : "",
     hourlyRate: profile.hourlyRate != null ? String(profile.hourlyRate) : "",
-    phone: profile.phone ?? "",
     address: profile.address ?? "",
     serviceRadiusKm: profile.serviceRadiusKm != null ? String(profile.serviceRadiusKm) : "10",
     available: profile.available ?? true,
@@ -103,9 +100,14 @@ function formFromProfile(profile: ProfessionalProfile): FormState {
 
 const onlyDigits = (value: string) => value.replace(/[^\d]/g, "")
 
-/** "Ser profesional": crear/editar mi perfil, foto, servicios y desactivarlo. */
+/**
+ * Perfil de servicios del ADMIN (módulo SERVICIOS, decisión 2026-12-04: la tienda /portal es solo
+ * para consumidores). Crear/editar el perfil, foto, servicios ofrecidos y desactivarlo.
+ * Al crearlo se precargan nombre del negocio, teléfono y ubicación de la tienda del admin.
+ */
 export function MyProfessionalProfile() {
   const [profile, setProfile] = useState<ProfessionalProfile | null>(null)
+  const [adminDefaults, setAdminDefaults] = useState<FormState>(EMPTY_FORM)
   const [loading, setLoading] = useState(true)
   const [loadError, setLoadError] = useState<string | null>(null)
   const [editing, setEditing] = useState(false)
@@ -128,6 +130,23 @@ export function MyProfessionalProfile() {
     void load()
   }, [load])
 
+  // Precarga desde la cuenta del admin (así no se escriben dos veces los mismos datos).
+  useEffect(() => {
+    fetchAdminProfile()
+      .then((admin) =>
+        setAdminDefaults({
+          ...EMPTY_FORM,
+          displayName: admin.businessName || admin.fullName || "",
+          address: admin.address ?? "",
+          latitude: admin.latitude ?? null,
+          longitude: admin.longitude ?? null,
+        })
+      )
+      .catch(() => {
+        // Sin precarga: el formulario sigue funcionando vacío.
+      })
+  }, [])
+
   if (loading) {
     return (
       <div className="max-w-3xl space-y-4">
@@ -140,8 +159,8 @@ export function MyProfessionalProfile() {
   if (loadError) {
     return (
       <div className="max-w-3xl">
-        <h1 className="text-xl font-bold text-foreground">Ser profesional</h1>
-        <p className="mt-4 text-sm text-foreground">No se pudo cargar tu perfil profesional.</p>
+        <h1 className="text-xl font-bold text-foreground">Perfil de servicios</h1>
+        <p className="mt-4 text-sm text-foreground">No se pudo cargar tu perfil de servicios.</p>
         <p className="mt-1 break-words text-xs text-muted-foreground">{loadError}</p>
         <Button variant="outline" size="sm" className="mt-3" onClick={() => void load()}>
           Reintentar
@@ -155,21 +174,23 @@ export function MyProfessionalProfile() {
   if (!profile || editing || !active) {
     return (
       <div className="max-w-3xl">
-        <h1 className="text-xl font-bold text-foreground">{profile && active ? "Editar perfil profesional" : "Ser profesional"}</h1>
+        <h1 className="text-xl font-bold text-foreground">{profile && active ? "Editar perfil de servicios" : "Perfil de servicios"}</h1>
         <p className="mt-1 text-sm text-muted-foreground">
           {profile && !active
             ? "Tu perfil está desactivado y no aparece en las búsquedas. Revisa tus datos y guárdalo para activarlo de nuevo."
             : profile
               ? "Los cambios se ven de inmediato en tu ficha pública."
-              : "Ofrece tus servicios (plomería, clases, reparaciones…) y deja que clientes cercanos te contraten desde la app."}
+              : "Ofrece tus servicios (plomería, clases, reparaciones…) y deja que clientes cercanos te contraten desde la tienda. Usamos los datos de tu negocio para llenarlo más rápido."}
         </p>
         {!profile && !editing ? (
           <Button className="mt-5 gap-2" onClick={() => setEditing(true)}>
-            <BriefcaseBusiness className="size-4" aria-hidden /> Crear mi perfil profesional
+            <BriefcaseBusiness className="size-4" aria-hidden /> Crear mi perfil de servicios
           </Button>
         ) : (
           <ProfileForm
-            initial={profile ? formFromProfile(profile) : EMPTY_FORM}
+            // Se vuelve a montar cuando llega la precarga del admin (solo al crear).
+            key={profile ? `perfil-${profile.id}` : `nuevo-${adminDefaults.displayName}-${adminDefaults.latitude ?? ""}`}
+            initial={profile ? formFromProfile(profile) : adminDefaults}
             isNew={!profile}
             onCancel={profile && active ? () => setEditing(false) : !profile ? () => setEditing(false) : undefined}
             onSaved={(saved) => {
@@ -186,13 +207,13 @@ export function MyProfessionalProfile() {
     <div className="max-w-3xl space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-xl font-bold text-foreground">Mi perfil profesional</h1>
-          <p className="mt-1 text-sm text-muted-foreground">Así te ven los clientes que buscan servicios cerca.</p>
+          <h1 className="text-xl font-bold text-foreground">Perfil de servicios</h1>
+          <p className="mt-1 text-sm text-muted-foreground">Así te ven los clientes que buscan servicios cerca en la tienda.</p>
         </div>
         <div className="flex flex-wrap gap-2">
           <Button asChild variant="outline" size="sm" className="gap-1.5">
-            <Link href={professionalHref(profile.id)}>
-              <ExternalLink className="size-4" aria-hidden /> Ver mi ficha
+            <Link href="/dashboard-servicios">
+              <ExternalLink className="size-4" aria-hidden /> Ver mi dashboard
             </Link>
           </Button>
           <Button size="sm" className="gap-1.5" onClick={() => setEditing(true)}>
@@ -342,10 +363,11 @@ function ProfileForm({
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
     if (saving) return
-    if (!form.displayName.trim() || !form.headline.trim() || !form.category.trim()) {
-      toast.error("Completa nombre, título y categoría")
+    if (!form.headline.trim() || !form.category.trim()) {
+      toast.error("Completa el título y la categoría")
       return
     }
+    // El backend exige ubicación si el negocio aún no tiene una (400); la del negocio se precarga.
     if (!hasCoords) {
       toast.error("Marca en el mapa desde dónde atiendes")
       return
@@ -372,24 +394,24 @@ function ProfileForm({
     setSaving(true)
     try {
       const saved = await saveMyProfessionalProfile({
-        displayName: form.displayName.trim(),
+        // Vacío = se muestra el nombre del negocio.
+        displayName: form.displayName.trim() || null,
         headline: form.headline.trim(),
         category: form.category.trim(),
         bio: form.bio.trim() || null,
         skills,
         yearsExperience: years,
         hourlyRate: form.hourlyRate ? Number(form.hourlyRate) : null,
-        // null conserva la foto actual (se cambia aparte con PATCH /me/photo).
-        photo: null,
-        phone: form.phone.trim() || null,
         address: form.address.trim() || null,
         latitude: round6(form.latitude as number),
         longitude: round6(form.longitude as number),
         serviceRadiusKm: radius,
         available: form.available,
       })
-      toast.success(isNew ? "¡Listo! Ya eres profesional en BizShop" : "Perfil guardado")
+      toast.success(isNew ? "¡Listo! Ya apareces en la búsqueda de servicios" : "Perfil guardado")
       onSaved(saved)
+      // PUT /me activa SERVICIOS solo (V29): actualizar el menú.
+      void refreshBusinessModules()
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "No se pudo guardar tu perfil")
     } finally {
@@ -401,8 +423,8 @@ function ProfileForm({
     <form onSubmit={handleSubmit} className="mt-6 space-y-5">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <Label htmlFor="pro-name">Nombre que verán los clientes *</Label>
-          <Input id="pro-name" value={form.displayName} maxLength={80} onChange={(e) => set("displayName", e.target.value)} disabled={saving} />
+          <Label htmlFor="pro-name">Nombre que verán los clientes</Label>
+          <Input id="pro-name" value={form.displayName} maxLength={80} placeholder="Vacío = el nombre de tu negocio" onChange={(e) => set("displayName", e.target.value)} disabled={saving} />
         </div>
         <div className="space-y-1.5">
           <Label htmlFor="pro-category">Categoría *</Label>
@@ -451,11 +473,14 @@ function ProfileForm({
           <Label htmlFor="pro-rate">Tarifa por hora (COP)</Label>
           <Input id="pro-rate" inputMode="numeric" value={form.hourlyRate} onChange={(e) => set("hourlyRate", onlyDigits(e.target.value))} disabled={saving} />
         </div>
-        <div className="space-y-1.5">
-          <Label htmlFor="pro-phone">Teléfono</Label>
-          <Input id="pro-phone" type="tel" maxLength={20} value={form.phone} onChange={(e) => set("phone", e.target.value)} disabled={saving} />
-        </div>
       </div>
+      <p className="text-xs text-muted-foreground">
+        La foto y el teléfono son los de tu cuenta: los cambias en{" "}
+        <Link href="/configuracion" className="font-medium text-primary hover:underline">
+          Configuración
+        </Link>
+        .
+      </p>
 
       <div className="space-y-2">
         <Label>Desde dónde atiendes *</Label>
@@ -561,10 +586,14 @@ function ServicesCard({ services, onChange }: { services: Offering[]; onChange: 
       toast.error("Ponle un nombre al servicio")
       return
     }
+    if (!priceFrom || Number(priceFrom) <= 0) {
+      toast.error("Escribe un precio de referencia mayor a 0")
+      return
+    }
     const body = {
       title: title.trim(),
       description: description.trim() || null,
-      priceFrom: priceFrom ? Number(priceFrom) : null,
+      priceFrom: Number(priceFrom),
       priceUnit,
     }
     setSaving(true)
@@ -661,7 +690,7 @@ function ServicesCard({ services, onChange }: { services: Offering[]; onChange: 
             </div>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="svc-price">Desde (COP)</Label>
+                <Label htmlFor="svc-price">Desde (COP) *</Label>
                 <Input id="svc-price" inputMode="numeric" value={priceFrom} onChange={(e) => setPriceFrom(onlyDigits(e.target.value))} disabled={saving} />
               </div>
               <div className="space-y-1.5">
@@ -726,9 +755,11 @@ function DeactivateCard({ onDeactivated }: { onDeactivated: () => void }) {
     setSaving(true)
     try {
       await deactivateMyProfessionalProfile()
-      toast.success("Perfil desactivado. Ya no apareces en las búsquedas.")
+      toast.success("Servicios apagados. Ya no apareces en las búsquedas.")
       setOpen(false)
       onDeactivated()
+      // DELETE /me apaga el módulo SERVICIOS: el menú lo oculta y te lleva a la tienda.
+      void refreshBusinessModules()
     } catch (err) {
       toast.error(err instanceof Error ? err.message : "No se pudo desactivar tu perfil")
     } finally {
@@ -738,19 +769,19 @@ function DeactivateCard({ onDeactivated }: { onDeactivated: () => void }) {
 
   return (
     <section className="rounded-xl border border-border p-4">
-      <h2 className="text-sm font-semibold text-foreground">Dejar de ofrecer servicios</h2>
+      <h2 className="text-sm font-semibold text-foreground">Apagar servicios</h2>
       <p className="mt-1 text-xs text-muted-foreground">
-        Tu perfil deja de aparecer en las búsquedas. Tus reseñas se conservan y puedes activarlo de nuevo cuando quieras.
+        Dejas de aparecer en las búsquedas y se oculta el menú de Servicios. Tus reseñas se conservan y puedes volver a activarlo en Configuración. Solo se puede si tu tienda está activa.
       </p>
       <Button variant="ghost" size="sm" className="mt-2 text-destructive hover:bg-destructive/10 hover:text-destructive" onClick={() => setOpen(true)}>
-        Desactivar perfil
+        Apagar servicios
       </Button>
       <AlertDialog open={open} onOpenChange={(value) => { if (!value && !saving) setOpen(false) }}>
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>¿Desactivar tu perfil profesional?</AlertDialogTitle>
+            <AlertDialogTitle>¿Apagar tus servicios?</AlertDialogTitle>
             <AlertDialogDescription>
-              Dejarás de aparecer en las búsquedas. Las contrataciones que ya tienes siguen en &quot;Contrataciones&quot;.
+              Dejarás de aparecer en las búsquedas. Las contrataciones que ya tienes siguen en &quot;Contrataciones recibidas&quot;.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -763,7 +794,7 @@ function DeactivateCard({ onDeactivated }: { onDeactivated: () => void }) {
                 void confirm()
               }}
             >
-              {saving ? "Desactivando..." : "Desactivar"}
+              {saving ? "Apagando..." : "Apagar"}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

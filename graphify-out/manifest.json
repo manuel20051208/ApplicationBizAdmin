@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "app/configuracion/page.tsx": {
-    "mtime": 1796241565.4426906,
-    "ast_hash": "cffc0bce68192171731894b5f948d62e",
+    "mtime": 1796421966.1981049,
+    "ast_hash": "e79eee9fdbcb3225c347141cb9a8dd82",
     "semantic_hash": ""
   },
   "app/inventario/page.tsx": {
@@ -55,8 +55,8 @@
     "semantic_hash": ""
   },
   "app/portal/page.tsx": {
-    "mtime": 1796269957.4921806,
-    "ast_hash": "4ae94eca920e42a234e3ec9bba0d4039",
+    "mtime": 1796421089.6491933,
+    "ast_hash": "944eb5c7b94c8d9d501164ac02a57840",
     "semantic_hash": ""
   },
   "app/ventas/page.tsx": {
@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "components/dashboard/app-sidebar.tsx": {
-    "mtime": 1796241565.443205,
-    "ast_hash": "40a52487a9b685a9164f5e90e423131b",
+    "mtime": 1796423780.8959904,
+    "ast_hash": "0165e068d653f76eb1d2fe21e3964c54",
     "semantic_hash": ""
   },
   "components/dashboard/dashboard-content.tsx": {
@@ -120,8 +120,8 @@
     "semantic_hash": "039e751ad9fd2686c5f7f9eb9e4a742c"
   },
   "components/portal/portal-header.tsx": {
-    "mtime": 1796420064.876414,
-    "ast_hash": "e47cb5d81b864237c476d09d5231c3c0",
+    "mtime": 1796421834.9978147,
+    "ast_hash": "49945efb814d85e958f90c94f98a8336",
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
@@ -300,8 +300,8 @@
     "semantic_hash": "5422232e6e3ac09abf9be25a653793fe"
   },
   "lib/auth/session.ts": {
-    "mtime": 1796241565.4304538,
-    "ast_hash": "09ef3d26ec68230eec32785157237e93",
+    "mtime": 1796421913.8218713,
+    "ast_hash": "c75b48322073813375067f5bd50db5d5",
     "semantic_hash": ""
   },
   "lib/portal-store.ts": {
@@ -310,8 +310,8 @@
     "semantic_hash": "87a8220589e8b6956c8e08b82ba4299e"
   },
   "lib/services/adminService.ts": {
-    "mtime": 1796270808.970556,
-    "ast_hash": "3c2d02e5c581e8aa467e91c420d82ced",
+    "mtime": 1796423745.0791917,
+    "ast_hash": "0809a9b37f7792cee84d216ab443d4f1",
     "semantic_hash": ""
   },
   "lib/services/authService.ts": {
@@ -685,8 +685,8 @@
     "semantic_hash": ""
   },
   "lib/services/storeService.ts": {
-    "mtime": 1796242898.5277383,
-    "ast_hash": "da221793522bcbd21d053222d54e0344",
+    "mtime": 1796422046.2631814,
+    "ast_hash": "d264c969039f6d44ee6faacbc115395f",
     "semantic_hash": ""
   },
   "app/forgot-password/page.tsx": {
@@ -705,8 +705,8 @@
     "semantic_hash": ""
   },
   "components/dashboard/admin-top-menu.tsx": {
-    "mtime": 1796170580.0545135,
-    "ast_hash": "3e29721297ec00401a7d8b85b35cecba",
+    "mtime": 1796420744.333505,
+    "ast_hash": "265b1d87d202e7df81ad9feb61f40612",
     "semantic_hash": ""
   },
   "components/dashboard/date-range-picker.tsx": {
@@ -725,8 +725,8 @@
     "semantic_hash": ""
   },
   "components/portal/nearby-stores.tsx": {
-    "mtime": 1796420064.874412,
-    "ast_hash": "104f20d5b2d8ebb661880d1b861e0e74",
+    "mtime": 1796422012.848252,
+    "ast_hash": "d52d208532380acda670f332c3373b2c",
     "semantic_hash": ""
   },
   "components/ui/map.tsx": {
@@ -740,8 +740,8 @@
     "semantic_hash": ""
   },
   "components/notifications/notification-bell.tsx": {
-    "mtime": 1796417585.8994834,
-    "ast_hash": "c1baba4f8e91d0703f0c7e116900697d",
+    "mtime": 1796421823.9070752,
+    "ast_hash": "f55183d767862e7540cf049b2b70630c",
     "semantic_hash": ""
   },
   "lib/auth/oauth.ts": {
@@ -750,8 +750,8 @@
     "semantic_hash": ""
   },
   "lib/notification-types.ts": {
-    "mtime": 1796417585.8984804,
-    "ast_hash": "11b2b1f08e69fe6915c73c14f5c419ae",
+    "mtime": 1796421823.906076,
+    "ast_hash": "5104546340677c9fcf7583a9358b6448",
     "semantic_hash": ""
   },
   "components/auth/logout-all-card.tsx": {
@@ -795,8 +795,8 @@
     "semantic_hash": ""
   },
   "lib/services/serviceOfferedService.ts": {
-    "mtime": 1796273813.9303665,
-    "ast_hash": "33de04a727b8a42714d17e63d9760711",
+    "mtime": 1796423780.8949718,
+    "ast_hash": "1e4740668a9ff0f9ad4a5df6226e9899",
     "semantic_hash": ""
   },
   "components/dashboard/mcp-keys-card.tsx": {
@@ -855,28 +855,23 @@
     "semantic_hash": ""
   },
   "lib/services/searchService.ts": {
-    "mtime": 1796420064.8844166,
-    "ast_hash": "6e4753cfc34af17bb4c544facccd4bd7",
+    "mtime": 1796422012.8467386,
+    "ast_hash": "8186b2f11b9fd218fa081d6087ef8b68",
     "semantic_hash": ""
   },
   "app/portal/contrataciones/page.tsx": {
-    "mtime": 1796417573.7077045,
-    "ast_hash": "46b8c205e45c575ee9b6ae49698dd4a1",
+    "mtime": 1796421823.9050908,
+    "ast_hash": "3a3ecd6f1894e460d2821a85b9802897",
     "semantic_hash": ""
   },
   "components/portal/my-hires.tsx": {
-    "mtime": 1796417567.725909,
-    "ast_hash": "4b02b37a639b6cf0420562c1d12838ca",
+    "mtime": 1796421823.9040885,
+    "ast_hash": "9b71eb645cc8baf01d32d1e71a66b692",
     "semantic_hash": ""
   },
   "lib/services/hireService.ts": {
-    "mtime": 1796417510.8328192,
-    "ast_hash": "f67e1ddb24545dcf1c8187d0256f838e",
-    "semantic_hash": ""
-  },
-  "app/portal/profesional/page.tsx": {
-    "mtime": 1796420064.8472726,
-    "ast_hash": "f93bb02f9fa92f778c3887388b811acb",
+    "mtime": 1796421745.8827448,
+    "ast_hash": "0b2dbbee612c6fb522683596d2d5d15b",
     "semantic_hash": ""
   },
   "app/portal/profesionales/[id]/page.tsx": {
@@ -894,14 +889,9 @@
     "ast_hash": "e62c539d08547c3908bc9ade8fa451be",
     "semantic_hash": ""
   },
-  "components/portal/my-professional-profile.tsx": {
-    "mtime": 1796420064.8633134,
-    "ast_hash": "65a5abe71fafc0300143db37b61b6731",
-    "semantic_hash": ""
-  },
   "components/portal/nearby-product-search.tsx": {
-    "mtime": 1796420064.8658605,
-    "ast_hash": "8a3fae567a018ea5f5cc8ddf294fc73b",
+    "mtime": 1796422012.8492703,
+    "ast_hash": "1d5e4a375283c678c6e75c205ecedb5e",
     "semantic_hash": ""
   },
   "components/portal/professional-profile.tsx": {
@@ -915,8 +905,43 @@
     "semantic_hash": ""
   },
   "lib/services/professionalService.ts": {
-    "mtime": 1796420064.8824182,
-    "ast_hash": "cb582ae77309ebc388246220b3bdfc8c",
+    "mtime": 1796423745.0809908,
+    "ast_hash": "19c945e6699314a15c91b4307da6d0f2",
+    "semantic_hash": ""
+  },
+  "app/contrataciones-recibidas/page.tsx": {
+    "mtime": 1796421876.5341628,
+    "ast_hash": "ad90a4017f08001c496375e8a87f7b67",
+    "semantic_hash": ""
+  },
+  "app/dashboard-servicios/page.tsx": {
+    "mtime": 1796421970.3833468,
+    "ast_hash": "a463a34a3e2245190299aee6c53397f0",
+    "semantic_hash": ""
+  },
+  "app/perfil-profesional/page.tsx": {
+    "mtime": 1796421876.4552007,
+    "ast_hash": "4cfc8635575d27f34881df66bbd35d0d",
+    "semantic_hash": ""
+  },
+  "components/dashboard/business-modules-card.tsx": {
+    "mtime": 1796421965.7639046,
+    "ast_hash": "74756ea45372d110ef808f3b8193c8ac",
+    "semantic_hash": ""
+  },
+  "components/dashboard/my-professional-profile.tsx": {
+    "mtime": 1796423780.893992,
+    "ast_hash": "aad0576f64e6ec32d29bfccf13e949b4",
+    "semantic_hash": ""
+  },
+  "components/dashboard/services-dashboard.tsx": {
+    "mtime": 1796422043.915916,
+    "ast_hash": "62c8863ddb6bd873573ec9aa75342015",
+    "semantic_hash": ""
+  },
+  "docs/servicios-y-modulos.md": {
+    "mtime": 1796423971.7541642,
+    "ast_hash": "386dc49f8a07d254953ade39fb4353bd",
     "semantic_hash": ""
   }
 }
