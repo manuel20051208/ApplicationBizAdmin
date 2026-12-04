@@ -120,8 +120,8 @@
     "semantic_hash": "039e751ad9fd2686c5f7f9eb9e4a742c"
   },
   "components/portal/portal-header.tsx": {
-    "mtime": 1796417585.8984804,
-    "ast_hash": "c97f0ce4c8bd8ca52be2b430311ca992",
+    "mtime": 1796420064.876414,
+    "ast_hash": "e47cb5d81b864237c476d09d5231c3c0",
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
@@ -350,8 +350,8 @@
     "semantic_hash": "d5fc3afa79f0c3df711898805e5da7b2"
   },
   "next-env.d.ts": {
-    "mtime": 1796261490.7047796,
-    "ast_hash": "29f60a376e12bf72b67d4994fcc84214",
+    "mtime": 1796419511.8747177,
+    "ast_hash": "b698cdd97fe8e3bd16dcd74899ad7cef",
     "semantic_hash": ""
   },
   "next.config.mjs": {
@@ -725,8 +725,8 @@
     "semantic_hash": ""
   },
   "components/portal/nearby-stores.tsx": {
-    "mtime": 1796243036.2570367,
-    "ast_hash": "c314e122723902b58b03349ce6f80d25",
+    "mtime": 1796420064.874412,
+    "ast_hash": "104f20d5b2d8ebb661880d1b861e0e74",
     "semantic_hash": ""
   },
   "components/ui/map.tsx": {
@@ -855,8 +855,8 @@
     "semantic_hash": ""
   },
   "lib/services/searchService.ts": {
-    "mtime": 1796266551.005913,
-    "ast_hash": "9321f7fafa3ed193d6d33c1e74d1e06d",
+    "mtime": 1796420064.8844166,
+    "ast_hash": "6e4753cfc34af17bb4c544facccd4bd7",
     "semantic_hash": ""
   },
   "app/portal/contrataciones/page.tsx": {
@@ -872,6 +872,51 @@
   "lib/services/hireService.ts": {
     "mtime": 1796417510.8328192,
     "ast_hash": "f67e1ddb24545dcf1c8187d0256f838e",
+    "semantic_hash": ""
+  },
+  "app/portal/profesional/page.tsx": {
+    "mtime": 1796420064.8472726,
+    "ast_hash": "f93bb02f9fa92f778c3887388b811acb",
+    "semantic_hash": ""
+  },
+  "app/portal/profesionales/[id]/page.tsx": {
+    "mtime": 1796420064.8513148,
+    "ast_hash": "6c3ac5693fba9ef3ce9b02bab8a8feb3",
+    "semantic_hash": ""
+  },
+  "app/portal/profesionales/page.tsx": {
+    "mtime": 1796420064.859333,
+    "ast_hash": "a3e7ec605d77982ccd75ba31eac35ab2",
+    "semantic_hash": ""
+  },
+  "components/portal/hire-dialog.tsx": {
+    "mtime": 1796420064.8613136,
+    "ast_hash": "e62c539d08547c3908bc9ade8fa451be",
+    "semantic_hash": ""
+  },
+  "components/portal/my-professional-profile.tsx": {
+    "mtime": 1796420064.8633134,
+    "ast_hash": "65a5abe71fafc0300143db37b61b6731",
+    "semantic_hash": ""
+  },
+  "components/portal/nearby-product-search.tsx": {
+    "mtime": 1796420064.8658605,
+    "ast_hash": "8a3fae567a018ea5f5cc8ddf294fc73b",
+    "semantic_hash": ""
+  },
+  "components/portal/professional-profile.tsx": {
+    "mtime": 1796420064.8784235,
+    "ast_hash": "f4beab1430374afc17b7811dfe972abb",
+    "semantic_hash": ""
+  },
+  "components/portal/professional-search.tsx": {
+    "mtime": 1796420064.8804243,
+    "ast_hash": "bdcb1d86875881c7adc33935893cfa29",
+    "semantic_hash": ""
+  },
+  "lib/services/professionalService.ts": {
+    "mtime": 1796420064.8824182,
+    "ast_hash": "cb582ae77309ebc388246220b3bdfc8c",
     "semantic_hash": ""
   }
 }

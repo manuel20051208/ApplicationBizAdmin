@@ -737,6 +737,54 @@
       "_origin": "ast"
     },
     {
+      "id": "app_portal_profesional_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/portal/profesional/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_profesional_page_miperfilprofesionalpage",
+      "label": "MiPerfilProfesionalPage()",
+      "file_type": "code",
+      "source_file": "app/portal/profesional/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_profesionales_id_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_profesionales_id_page_professionalpage",
+      "label": "ProfessionalPage()",
+      "file_type": "code",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_profesionales_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/portal/profesionales/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_profesionales_page_profesionalespage",
+      "label": "ProfesionalesPage()",
+      "file_type": "code",
+      "source_file": "app/portal/profesionales/page.tsx",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
       "id": "app_portal_resenas_page",
       "label": "page.tsx",
       "file_type": "code",
@@ -2521,6 +2569,30 @@
       "_origin": "ast"
     },
     {
+      "id": "components_portal_hire_dialog",
+      "label": "hire-dialog.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_hire_dialog_tolocalinputvalue",
+      "label": "toLocalInputValue()",
+      "file_type": "code",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L36",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_hire_dialog_hiredialog",
+      "label": "HireDialog()",
+      "file_type": "code",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
       "id": "components_portal_image_zoom",
       "label": "image-zoom.tsx",
       "file_type": "code",
@@ -2649,6 +2721,86 @@
       "_origin": "ast"
     },
     {
+      "id": "components_portal_my_professional_profile",
+      "label": "my-professional-profile.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_formstate",
+      "label": "FormState",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L54",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_empty_form",
+      "label": "EMPTY_FORM",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L70",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_formfromprofile",
+      "label": "formFromProfile()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L86",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_onlydigits",
+      "label": "onlyDigits()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L104",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_myprofessionalprofile",
+      "label": "MyProfessionalProfile()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L107",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_profilesummary",
+      "label": "ProfileSummary()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L214",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_profileform",
+      "label": "ProfileForm()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L302",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_servicescard",
+      "label": "ServicesCard()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L534",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_my_professional_profile_deactivatecard",
+      "label": "DeactivateCard()",
+      "file_type": "code",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L721",
+      "_origin": "ast"
+    },
+    {
       "id": "components_portal_my_reviews",
       "label": "my-reviews.tsx",
       "file_type": "code",
@@ -2681,6 +2833,54 @@
       "_origin": "ast"
     },
     {
+      "id": "components_portal_nearby_product_search",
+      "label": "nearby-product-search.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_product_search_type_options",
+      "label": "TYPE_OPTIONS",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L31",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_product_search_kmformat",
+      "label": "kmFormat",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_product_search_fmtkm",
+      "label": "fmtKm()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_product_search_matcheslabel",
+      "label": "matchesLabel()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L43",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_nearby_product_search_nearbyproductsearch",
+      "label": "NearbyProductSearch()",
+      "file_type": "code",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
       "id": "components_portal_nearby_stores",
       "label": "nearby-stores.tsx",
       "file_type": "code",
@@ -2693,7 +2893,7 @@
       "label": "RADIUS_OPTIONS",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "_origin": "ast"
     },
     {
@@ -2701,7 +2901,7 @@
       "label": "MODE_OPTIONS",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -2709,7 +2909,7 @@
       "label": "kmFormat",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "_origin": "ast"
     },
     {
@@ -2717,7 +2917,7 @@
       "label": "fmtKm()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "_origin": "ast"
     },
     {
@@ -2725,7 +2925,7 @@
       "label": "fmtMin()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "_origin": "ast"
     },
     {
@@ -2733,7 +2933,7 @@
       "label": "SeeStore",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "_origin": "ast"
     },
     {
@@ -2741,7 +2941,7 @@
       "label": "StoreAvatar()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "_origin": "ast"
     },
     {
@@ -2749,7 +2949,7 @@
       "label": "Segmented()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L65",
+      "source_location": "L66",
       "_origin": "ast"
     },
     {
@@ -2757,7 +2957,7 @@
       "label": "FitRoute()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L98",
+      "source_location": "L99",
       "_origin": "ast"
     },
     {
@@ -2765,7 +2965,7 @@
       "label": "StopPin()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L122",
+      "source_location": "L123",
       "_origin": "ast"
     },
     {
@@ -2773,7 +2973,7 @@
       "label": "routeSummary()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L131",
+      "source_location": "L132",
       "_origin": "ast"
     },
     {
@@ -2781,7 +2981,7 @@
       "label": "NearbyStores()",
       "file_type": "code",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L144",
+      "source_location": "L145",
       "_origin": "ast"
     },
     {
@@ -2854,6 +3054,126 @@
       "file_type": "code",
       "source_file": "components/portal/product-search.tsx",
       "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile",
+      "label": "professional-profile.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_ratelabel",
+      "label": "rateLabel()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_responselabel",
+      "label": "responseLabel()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L44",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_formatreviewdate",
+      "label": "formatReviewDate()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_stars",
+      "label": "Stars()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_profileskeleton",
+      "label": "ProfileSkeleton()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L72",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_profile_professionalprofile",
+      "label": "ProfessionalProfile()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search",
+      "label": "professional-search.tsx",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_radius_options",
+      "label": "RADIUS_OPTIONS",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_rating_options",
+      "label": "RATING_OPTIONS",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_kmformat",
+      "label": "kmFormat",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L29",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_ratingformat",
+      "label": "ratingFormat",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L30",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_coords",
+      "label": "Coords",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_initials",
+      "label": "initials()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_portal_professional_search_professionalsearch",
+      "label": "ProfessionalSearch()",
+      "file_type": "code",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -7985,6 +8305,262 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_professionalservice",
+      "label": "professionalService.ts",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_priceunit",
+      "label": "PriceUnit",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_price_unit_label",
+      "label": "PRICE_UNIT_LABEL",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L13",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_trustbadge",
+      "label": "TrustBadge",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L19",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_trust_badge_label",
+      "label": "TRUST_BADGE_LABEL",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_offering",
+      "label": "Offering",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L37",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_offeringrequest",
+      "label": "OfferingRequest",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L45",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_trust",
+      "label": "Trust",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L53",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalprofile",
+      "label": "ProfessionalProfile",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L77",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalprofilerequest",
+      "label": "ProfessionalProfileRequest",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L101",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_nearbyprofessional",
+      "label": "NearbyProfessional",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L121",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_nearbyprofessionalsresponse",
+      "label": "NearbyProfessionalsResponse",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L145",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_nearbyprofessionalsquery",
+      "label": "NearbyProfessionalsQuery",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L151",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalreview",
+      "label": "ProfessionalReview",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L166",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalreviewpage",
+      "label": "ProfessionalReviewPage",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L179",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalstats",
+      "label": "ProfessionalStats",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L187",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalapierror",
+      "label": "ProfessionalApiError",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L201",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalapierror_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L202",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_readorthrow",
+      "label": "readOrThrow()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L207",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_searchnearbyprofessionals",
+      "label": "searchNearbyProfessionals()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L218",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_fetchprofessionalstats",
+      "label": "fetchProfessionalStats()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L245",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_fetchprofessional",
+      "label": "fetchProfessional()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L250",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_fetchprofessionaltrust",
+      "label": "fetchProfessionalTrust()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L255",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_fetchprofessionalreviews",
+      "label": "fetchProfessionalReviews()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L260",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "label": "fetchMyProfessionalProfile()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L269",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_savemyprofessionalprofile",
+      "label": "saveMyProfessionalProfile()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L275",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_deactivatemyprofessionalprofile",
+      "label": "deactivateMyProfessionalProfile()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L281",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "label": "uploadMyProfessionalPhoto()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L287",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_createmyservice",
+      "label": "createMyService()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L296",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_updatemyservice",
+      "label": "updateMyService()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L301",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_deletemyservice",
+      "label": "deleteMyService()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L306",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_professionalservice_professionalhref",
+      "label": "professionalHref()",
+      "file_type": "code",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L312",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_services_reviewservice",
       "label": "reviewService.ts",
       "file_type": "code",
@@ -8329,11 +8905,19 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_searchservice_searchproducttypefilter",
+      "label": "SearchProductTypeFilter",
+      "file_type": "code",
+      "source_file": "lib/services/searchService.ts",
+      "source_location": "L54",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_services_searchservice_search_min_query",
       "label": "SEARCH_MIN_QUERY",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L49",
+      "source_location": "L56",
       "_origin": "ast"
     },
     {
@@ -8341,7 +8925,7 @@
       "label": "SEARCH_MAX_QUERY",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L50",
+      "source_location": "L57",
       "_origin": "ast"
     },
     {
@@ -8349,7 +8933,7 @@
       "label": "productSearchHref()",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L57",
+      "source_location": "L64",
       "_origin": "ast"
     },
     {
@@ -8357,7 +8941,7 @@
       "label": "readOrThrow()",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L61",
+      "source_location": "L68",
       "_origin": "ast"
     },
     {
@@ -8365,7 +8949,7 @@
       "label": "searchProducts()",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L70",
+      "source_location": "L77",
       "_origin": "ast"
     },
     {
@@ -8373,7 +8957,7 @@
       "label": "NearbySearchQuery",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L78",
+      "source_location": "L90",
       "_origin": "ast"
     },
     {
@@ -8381,7 +8965,7 @@
       "label": "searchNearby()",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L92",
+      "source_location": "L108",
       "_origin": "ast"
     },
     {
@@ -8389,7 +8973,7 @@
       "label": "reindexProductSearch()",
       "file_type": "code",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L103",
+      "source_location": "L121",
       "_origin": "ast"
     },
     {
@@ -17717,6 +18301,113 @@
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
       "source_location": "L918",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesional_page",
+      "target": "components_portal_my_professional_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesional/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesional_page",
+      "target": "components_portal_my_professional_profile_myprofessionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesional/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesional_page",
+      "target": "app_portal_profesional_page_miperfilprofesionalpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesional/page.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_id_page",
+      "target": "ref_next_navigation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_id_page",
+      "target": "components_portal_professional_profile",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_id_page",
+      "target": "components_portal_professional_profile_professionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_id_page",
+      "target": "app_portal_profesionales_id_page_professionalpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/[id]/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_page",
+      "target": "components_portal_professional_search",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_page",
+      "target": "components_portal_professional_search_professionalsearch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_profesionales_page",
+      "target": "app_portal_profesionales_page_profesionalespage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/profesionales/page.tsx",
+      "source_location": "L5",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -27970,6 +28661,400 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_hire_dialog",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "ref_next_navigation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_textarea",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_textarea_textarea",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialogcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialogdescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialogfooter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialogheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_dialog_dialogtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select_select",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select_selectcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select_selectitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select_selecttrigger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_ui_select_selectvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_hireservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_hireservice_createhire",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_hireservice_createhirerequest",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_professionalservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_professionalservice_price_unit_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "lib_services_professionalservice_offering",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_portal_hire_dialog_tolocalinputvalue",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
+      "target": "components_portal_hire_dialog_hiredialog",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog_hiredialog",
+      "target": "components_portal_hire_dialog_tolocalinputvalue",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_image_zoom",
       "target": "ref_next_image",
       "relation": "imports_from",
@@ -29091,6 +30176,855 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_my_professional_profile",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "ref_next_link",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_avatar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_avatar_avatar",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_avatar_avatarfallback",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_avatar_avatarimage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_switch_switch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_textarea",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_textarea_textarea",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_map",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_map_map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_map_mapcontrols",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_map_mapmarker",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_map_markercontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers_default_center",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers_flyto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers_mapclickhandler",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers_pin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_maps_map_helpers_round6",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogaction",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogcancel",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogdescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogfooter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_alert_dialog_alertdialogtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialogcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialogdescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialogfooter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialogheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_dialog_dialogtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select_select",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select_selectcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select_selectitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select_selecttrigger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_ui_select_selectvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_price_unit_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_createmyservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_deactivatemyprofessionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_deletemyservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_professionalhref",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_savemyprofessionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_updatemyservice",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_offering",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_priceunit",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "lib_services_professionalservice_professionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L36",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_formstate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_empty_form",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_formfromprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_onlydigits",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L104",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_myprofessionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L107",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_profilesummary",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L214",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_profileform",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L302",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_servicescard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L534",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile",
+      "target": "components_portal_my_professional_profile_deactivatecard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L721",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_myprofessionalprofile",
+      "target": "components_portal_my_professional_profile_formfromprofile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L172",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_profileform",
+      "target": "components_portal_my_professional_profile_onlydigits",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L448",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_servicescard",
+      "target": "components_portal_my_professional_profile_onlydigits",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L665",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_my_reviews",
       "target": "ref_react",
       "relation": "imports_from",
@@ -29447,6 +31381,386 @@
       "confidence": "EXTRACTED",
       "source_file": "components/portal/my-reviews.tsx",
       "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "ref_next_link",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_badge",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_badge_badge",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select_select",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select_selectcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select_selectitem",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select_selecttrigger",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_ui_select_selectvalue",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_utils_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_search_max_query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_search_min_query",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_productsearchhref",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_searchnearby",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_nearbysearchstore",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "lib_services_searchservice_searchproducttypefilter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_portal_nearby_product_search_type_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L31",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_portal_nearby_product_search_kmformat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_portal_nearby_product_search_fmtkm",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_portal_nearby_product_search_matcheslabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search",
+      "target": "components_portal_nearby_product_search_nearbyproductsearch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "components_portal_nearby_product_search_fmtkm",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "components_portal_nearby_product_search_matcheslabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L276",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29837,11 +32151,33 @@
     },
     {
       "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_product_search",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
+      "target": "components_portal_nearby_product_search_nearbyproductsearch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/nearby-stores.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_stores",
       "target": "components_portal_nearby_stores_radius_options",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29851,7 +32187,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29861,7 +32197,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L36",
+      "source_location": "L37",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29871,7 +32207,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L37",
+      "source_location": "L38",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29881,7 +32217,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L40",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29891,7 +32227,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L49",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29901,7 +32237,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L51",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29911,7 +32247,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L65",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29921,7 +32257,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L98",
+      "source_location": "L99",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29931,7 +32267,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L122",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29941,7 +32277,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L131",
+      "source_location": "L132",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29951,7 +32287,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L144",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29962,7 +32298,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L133",
+      "source_location": "L134",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29973,7 +32309,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L135",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29984,7 +32320,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L289",
+      "source_location": "L290",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29995,7 +32331,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L370",
+      "source_location": "L371",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30006,7 +32342,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L406",
+      "source_location": "L407",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -30728,6 +33064,939 @@
       "confidence": "EXTRACTED",
       "source_file": "components/portal/product-search.tsx",
       "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "ref_next_navigation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_avatar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_avatar_avatar",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_avatar_avatarfallback",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_avatar_avatarimage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_badge",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_badge_badge",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_separator",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_ui_separator_separator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_format_todate",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_utils_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_adminservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_adminservice_getprofilephotourl",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_professionalapierror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_price_unit_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_trust_badge_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_fetchprofessional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_fetchprofessionalreviews",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_fetchprofessionaltrust",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_professionalprofile",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_professionalreview",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "lib_services_professionalservice_trust",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_hire_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_hire_dialog_hiredialog",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_ratelabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_responselabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L44",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_formatreviewdate",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_stars",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_profileskeleton",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile",
+      "target": "components_portal_professional_profile_professionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "components_portal_professional_profile_formatreviewdate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L417",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "components_portal_professional_profile_responselabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L545",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "components_portal_professional_profile_ratelabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L551",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "ref_next_link",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_avatar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_avatar_avatar",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_avatar_avatarfallback",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_avatar_avatarimage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_button",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_button_button",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_input",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_input_input",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_switch_switch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map_map",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map_mapcontrols",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map_mapmarker",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map_markercontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_ui_map_markerpopup",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_maps_map_helpers",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_maps_map_helpers_default_center",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_maps_map_helpers_fitradius",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_maps_map_helpers_pin",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L14",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_format",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_format_formatcurrency",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_utils_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_price_unit_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_fetchprofessionalstats",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_professionalhref",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_searchnearbyprofessionals",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_nearbyprofessional",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "lib_services_professionalservice_professionalstats",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_radius_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_rating_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_kmformat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_ratingformat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L30",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_coords",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_initials",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search",
+      "target": "components_portal_professional_search_professionalsearch",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L42",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "components_portal_professional_search_initials",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L281",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42399,6 +45668,459 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_professionalservice",
+      "target": "lib_api_httpclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_api_errors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_priceunit",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_price_unit_label",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L13",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_trustbadge",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_trust_badge_label",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_offering",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L37",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_offeringrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L45",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_trust",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L53",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L77",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalprofilerequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_nearbyprofessional",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_nearbyprofessionalsresponse",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L145",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_nearbyprofessionalsquery",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalreview",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L166",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalreviewpage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L179",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalstats",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L187",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalapierror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L201",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_professionalapierror",
+      "target": "lib_services_professionalservice_professionalapierror_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L202",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L207",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_searchnearbyprofessionals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L218",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_fetchprofessionalstats",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L245",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_fetchprofessional",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L250",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_fetchprofessionaltrust",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L255",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_fetchprofessionalreviews",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L260",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L269",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_savemyprofessionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L275",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_deactivatemyprofessionalprofile",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L281",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L287",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_createmyservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L296",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_updatemyservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L301",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_deletemyservice",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L306",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice",
+      "target": "lib_services_professionalservice_professionalhref",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L312",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionalstats",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L247",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessional",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L252",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionaltrust",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L257",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionalreviews",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L263",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L272",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_savemyprofessionalprofile",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L277",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L292",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_createmyservice",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L298",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_updatemyservice",
+      "target": "lib_services_professionalservice_readorthrow",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L303",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_reviewservice",
       "target": "lib_api_httpclient",
       "relation": "imports_from",
@@ -43086,11 +46808,21 @@
     },
     {
       "source": "lib_services_searchservice",
+      "target": "lib_services_searchservice_searchproducttypefilter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/searchService.ts",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_searchservice",
       "target": "lib_services_searchservice_search_min_query",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L49",
+      "source_location": "L56",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43100,7 +46832,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L50",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43110,7 +46842,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L57",
+      "source_location": "L64",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43120,7 +46852,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L61",
+      "source_location": "L68",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43130,7 +46862,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L70",
+      "source_location": "L77",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43140,7 +46872,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L78",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43150,7 +46882,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L92",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43160,7 +46892,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L103",
+      "source_location": "L121",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -43171,7 +46903,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L105",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -44301,7 +48033,7 @@
     },
     {
       "source": "next_env_d",
-      "target": "next_dev_types_routes_d",
+      "target": "next_types_routes_d",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
@@ -46186,13 +49918,112 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_my_professional_profile_profilesummary",
+      "target": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_profilesummary",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L280",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_profileform",
+      "target": "lib_services_professionalservice_savemyprofessionalprofile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L374",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_profileform",
+      "target": "components_maps_map_helpers_round6",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L386",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_servicescard",
+      "target": "lib_services_professionalservice_createmyservice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L573",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_servicescard",
+      "target": "lib_services_professionalservice_updatemyservice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L577",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_servicescard",
+      "target": "lib_services_professionalservice_deletemyservice",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L593",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_servicescard",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L627",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_deactivatecard",
+      "target": "lib_services_professionalservice_deactivatemyprofessionalprofile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L728",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_nearby_stores_storeavatar",
       "target": "lib_services_adminservice_getprofilephotourl",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L52",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46203,7 +50034,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L56",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46214,7 +50045,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46225,7 +50056,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L99",
+      "source_location": "L100",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_formatreviewdate",
+      "target": "lib_format_todate",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_stars",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47594,13 +51447,24 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_professionalservice_readorthrow",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_searchservice_readorthrow",
       "target": "lib_api_errors_readbackendmessage",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L63",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50577,6 +54441,30 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_hire_dialog_hiredialog",
+      "target": "lib_services_hireservice_createhire",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog_hiredialog",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L146",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_link_card_dialog_linkcarddialog",
       "target": "lib_auth_session_getstoreduser",
       "relation": "calls",
@@ -50817,6 +54705,30 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_my_professional_profile_myprofessionalprofile",
+      "target": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_my_professional_profile_myprofessionalprofile",
+      "target": "lib_services_professionalservice_professionalhref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/my-professional-profile.tsx",
+      "source_location": "L194",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_my_reviews_myreviews",
       "target": "lib_services_reviewservice_fetchmyreviews",
       "relation": "calls",
@@ -50853,6 +54765,54 @@
       "_origin": "ast"
     },
     {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "lib_services_searchservice_searchnearby",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L130",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "lib_services_searchservice_productsearchhref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L308",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_nearby_product_search_nearbyproductsearch",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/nearby-product-search.tsx",
+      "source_location": "L333",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_portal_nearby_stores_nearbystores",
       "target": "lib_services_storeservice_comparestoreroutes",
       "relation": "calls",
@@ -50860,7 +54820,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L180",
+      "source_location": "L181",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50872,7 +54832,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L205",
+      "source_location": "L206",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50884,7 +54844,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L225",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50896,7 +54856,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L327",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50908,7 +54868,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L510",
+      "source_location": "L511",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -51101,6 +55061,126 @@
       "confidence_score": 1.0,
       "source_file": "components/portal/product-search.tsx",
       "source_location": "L174",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "lib_services_professionalservice_fetchprofessional",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "lib_services_professionalservice_fetchprofessionaltrust",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "lib_services_professionalservice_fetchprofessionalreviews",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "lib_services_adminservice_getprofilephotourl",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L238",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_profile_professionalprofile",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-profile.tsx",
+      "source_location": "L276",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "lib_services_professionalservice_fetchprofessionalstats",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "lib_services_professionalservice_searchnearbyprofessionals",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L87",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L183",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "lib_services_professionalservice_professionalhref",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L287",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_professional_search_professionalsearch",
+      "target": "lib_format_formatcurrency",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/professional-search.tsx",
+      "source_location": "L328",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52869,6 +56949,150 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_professionalservice_searchnearbyprofessionals",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L236",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionalstats",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L246",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessional",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L251",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionaltrust",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L256",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchprofessionalreviews",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L262",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_fetchmyprofessionalprofile",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L270",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_savemyprofessionalprofile",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L276",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_deactivatemyprofessionalprofile",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L282",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_uploadmyprofessionalphoto",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L290",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_createmyservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L297",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_updatemyservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L302",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_professionalservice_deletemyservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/professionalService.ts",
+      "source_location": "L307",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_reviewservice_fetchproductreviews",
       "target": "lib_api_httpclient_fetchclient",
       "relation": "calls",
@@ -53056,7 +57280,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L73",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -53068,7 +57292,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L97",
+      "source_location": "L115",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -53080,7 +57304,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/searchService.ts",
-      "source_location": "L104",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -53632,7 +57856,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/nearby-stores.tsx",
-      "source_location": "L260",
+      "source_location": "L261",
       "weight": 1.0,
       "_origin": "ast"
     },
