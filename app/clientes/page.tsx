@@ -120,7 +120,7 @@ interface Customer {
 function ClientMetricSkeleton() {
   return (
     <Card>
-      <CardContent className="flex items-center gap-4 p-6">
+      <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
         <Skeleton className="h-12 w-12 rounded-xl bg-muted/70" />
         <div className="space-y-2">
           <Skeleton className="h-4 w-28 bg-muted/60" />
@@ -279,9 +279,9 @@ export default function ClientesPage() {
       <AppSidebar />
       <SidebarInset>
 
-        <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
+        <main className="flex-1 p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
           <h1 className="mb-6 text-3xl font-bold tracking-tight">Clientes</h1>
-          <div className="mb-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mb-6 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4">
             {isLoading && customers.length === 0 ? (
               <>
                 <ClientMetricSkeleton />
@@ -292,8 +292,8 @@ export default function ClientesPage() {
             ) : (
               <>
                 <Card>
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20">
+                  <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 bg-primary/20">
                       <Users className="h-6 w-6 text-primary" />
                     </div>
                     <div>
@@ -303,8 +303,8 @@ export default function ClientesPage() {
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20">
+                  <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 bg-primary/20">
                       <ShoppingBag className="h-6 w-6 text-primary" />
                     </div>
                     <div>
@@ -314,8 +314,8 @@ export default function ClientesPage() {
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20">
+                  <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 bg-primary/20">
                       <Repeat className="h-6 w-6 text-primary" aria-hidden="true" />
                     </div>
                     <div>
@@ -325,8 +325,8 @@ export default function ClientesPage() {
                   </CardContent>
                 </Card>
                 <Card>
-                  <CardContent className="flex items-center gap-4 p-6">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-primary/20">
+                  <CardContent className="flex items-center gap-3 p-4 sm:gap-4 sm:p-6">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl sm:size-12 bg-primary/20">
                       <Receipt className="h-6 w-6 text-primary" aria-hidden="true" />
                     </div>
                     <div>

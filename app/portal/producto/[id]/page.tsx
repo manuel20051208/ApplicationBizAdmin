@@ -6,7 +6,7 @@ import { useRouter, useParams } from "next/navigation"
 import {
   ArrowLeft, FileText, Heart, ImageIcon, Loader2, Minus, Plus,
   ShoppingCart, Sparkles, Star, Store, TrendingDown, Truck, Trash2,
-  CheckCircle2,
+  CheckCircle2, MessageCircle,
 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -566,6 +566,20 @@ export default function ProductoPage() {
                 Vendedor verificado
               </span>
             </div>
+            {/* Chat con la tienda (docs/mensajeria.md): abre o crea la conversación sobre este producto. */}
+            {product.userAdminId ? (
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                className="ml-auto shrink-0 gap-1.5"
+                onClick={() => router.push(`/portal/mensajes?tienda=${product.userAdminId}&producto=${product.id}`)}
+              >
+                <MessageCircle className="size-4" />
+                <span className="hidden sm:inline">Escribir a la tienda</span>
+                <span className="sm:hidden">Escribir</span>
+              </Button>
+            ) : null}
           </div>
 
           {/* Acciones */}

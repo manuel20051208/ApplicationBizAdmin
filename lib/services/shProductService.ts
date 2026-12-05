@@ -92,21 +92,34 @@ export async function fetchShProduct(id: number): Promise<ShProduct> {
   return normalizeShProduct(await response.json())
 }
 
+/** Body de save/update (ShProductRequestDTO): sin active/id/dueño (sale del token). */
+function toShProductRequest(payload: ShProductPayload) {
+  return {
+    name: payload.name,
+    price: payload.price,
+    stock: payload.stock,
+    category: payload.category,
+    description: payload.description,
+    timeOfUse: payload.timeOfUse,
+    levelOfSecondHandProduct: payload.levelOfSecondHandProduct,
+  }
+}
+
 export async function saveShProduct(payload: ShProductPayload): Promise<ShProduct> {
   const response = await fetchClient(`${API_BASE}/saveShProduct`, {
     method: "POST",
-    body: JSON.stringify(payload),
+    body: JSON.stringify(toShProductRequest(payload)),
   })
-  if (!response.ok) throw new Error("No se pudo guardar el producto")
+  if (!response.ok) throw new Error((await readBackendMessage(response)) || "No se pudo guardar el producto")
   return normalizeShProduct(await response.json())
 }
 
 export async function updateShProduct(id: number, payload: ShProductPayload): Promise<ShProduct> {
   const response = await fetchClient(`${API_BASE}/update/${id}`, {
     method: "PUT",
-    body: JSON.stringify(payload),
+    body: JSON.stringify(toShProductRequest(payload)),
   })
-  if (!response.ok) throw new Error("No se pudo actualizar el producto")
+  if (!response.ok) throw new Error((await readBackendMessage(response)) || "No se pudo actualizar el producto")
   return normalizeShProduct(await response.json())
 }
 

@@ -82,7 +82,7 @@ export default function SegundaManoPage() {
   const activeCount = useMemo(() => products.filter((product) => product.active !== false).length, [products])
 
   return <SidebarProvider><AppSidebar /><SidebarInset>
-    <main className="flex-1 space-y-5 p-4 sm:p-6">
+    <main className="flex-1 space-y-5 p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
       <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end"><div><p className="text-sm text-muted-foreground">Administra publicaciones usadas, su estado y sus imágenes.</p><h1 className="mt-1 text-3xl font-bold tracking-tight">Productos de segunda mano</h1></div><Button onClick={openCreate} className="gap-2"><Plus className="size-4" />Nuevo producto</Button></div>
       <div className="grid gap-3 sm:grid-cols-3"><Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Publicaciones visibles</p><p className="mt-1 text-2xl font-bold">{activeCount}</p></CardContent></Card><Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Resultados actuales</p><p className="mt-1 text-2xl font-bold">{products.length}</p></CardContent></Card><Card><CardContent className="p-4"><p className="text-xs text-muted-foreground">Inventario total</p><p className="mt-1 text-2xl font-bold">{products.reduce((sum, item) => sum + item.stock, 0)}</p></CardContent></Card></div>
       <div className="relative max-w-xl"><Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Buscar por nombre o categoría..." className="pl-9" /></div>

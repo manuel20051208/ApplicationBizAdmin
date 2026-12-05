@@ -438,7 +438,7 @@ export default function ConfiguracionPage() {
       <AppSidebar />
       <SidebarInset>
 
-        <main className="flex-1 p-3 pb-24 sm:p-6 sm:pb-6">
+        <main className="flex-1 p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
           <h1 className="mb-6 text-3xl font-bold tracking-tight">Configuración</h1>
           <Card className="mb-6 border-border bg-card/70">
             <CardHeader className="pb-3">

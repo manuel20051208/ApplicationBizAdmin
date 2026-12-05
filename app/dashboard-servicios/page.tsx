@@ -9,7 +9,7 @@ export default function DashboardServiciosPage() {
     <SidebarProvider>
       <AppSidebar />
       <SidebarInset>
-        <main className="flex-1 space-y-6 p-3 pb-24 sm:p-6 sm:pb-6">
+        <main className="flex-1 space-y-6 p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
           <ServicesDashboard />
         </main>
       </SidebarInset>

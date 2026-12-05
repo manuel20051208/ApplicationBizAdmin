@@ -2,12 +2,23 @@ import * as React from 'react'
 
 import { cn } from '@/lib/utils'
 
+/*
+ * Relleno más compacto en el celular (py-4/px-4) y el de siempre desde sm (py-6/px-6).
+ * Si quien usa la tarjeta ya pone su propio relleno o gap, se respeta tal cual en todos los
+ * tamaños (si no, el sm: de aquí le ganaría a su p-0 / gap-0).
+ */
+const hasY = (c?: string) => /(^|\s)(p|py|pt|pb)-/.test(c ?? '')
+const hasX = (c?: string) => /(^|\s)(p|px|pl|pr)-/.test(c ?? '')
+const hasGap = (c?: string) => /(^|\s)gap-/.test(c ?? '')
+
 function Card({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card"
       className={cn(
-        'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+        'bg-card text-card-foreground flex flex-col rounded-xl border shadow-sm',
+        !hasGap(className) && 'gap-4 sm:gap-6',
+        !hasY(className) && 'py-4 sm:py-6',
         className,
       )}
       {...props}
@@ -20,7 +31,8 @@ function CardHeader({ className, ...props }: React.ComponentProps<'div'>) {
     <div
       data-slot="card-header"
       className={cn(
-        '@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 px-6 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6',
+        '@container/card-header grid auto-rows-min grid-rows-[auto_auto] items-start gap-2 has-data-[slot=card-action]:grid-cols-[1fr_auto] [.border-b]:pb-6',
+        !hasX(className) && 'px-4 sm:px-6',
         className,
       )}
       {...props}
@@ -65,7 +77,7 @@ function CardContent({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-content"
-      className={cn('px-6', className)}
+      className={cn(!hasX(className) && 'px-4 sm:px-6', className)}
       {...props}
     />
   )
@@ -75,7 +87,7 @@ function CardFooter({ className, ...props }: React.ComponentProps<'div'>) {
   return (
     <div
       data-slot="card-footer"
-      className={cn('flex items-center px-6 [.border-t]:pt-6', className)}
+      className={cn('flex items-center [.border-t]:pt-6', !hasX(className) && 'px-4 sm:px-6', className)}
       {...props}
     />
   )

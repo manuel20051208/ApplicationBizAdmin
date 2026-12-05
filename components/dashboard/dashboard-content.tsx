@@ -364,15 +364,16 @@ export function DashboardContent() {
   }, [range?.from, range?.to, fileSuffix])
 
   return (
-    <div className="relative isolate flex flex-1 flex-col gap-5 overflow-hidden p-3 pb-24 sm:gap-6 sm:p-6 sm:pb-6">
+    <div className="relative isolate flex flex-1 flex-col gap-5 overflow-hidden p-3 pb-[calc(5.5rem+env(safe-area-inset-bottom))] sm:gap-6 sm:p-6 sm:pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:pb-6">
       <div className="relative z-10 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-2xl font-bold text-foreground">Dashboard</h1>
-          <p className="text-muted-foreground">
+          <p className="text-sm text-muted-foreground sm:text-base">
             Bienvenido de nuevo. Aquí está el resumen de tu negocio.
           </p>
         </div>
-        <div className="flex w-full flex-wrap items-center gap-2 sm:w-auto">
+        {/* En el celular: los tres controles en una sola fila (antes quedaban en dos). */}
+        <div className="grid w-full grid-cols-[1fr_auto_auto] items-center gap-2 sm:flex sm:w-auto sm:flex-wrap">
           <DateRangePicker value={selectedRange} onChange={setSelectedRange} />
           <Button
             onClick={handleExportPdf}
@@ -381,7 +382,7 @@ export function DashboardContent() {
             className="dashboard-export-button h-9 flex-1 gap-2 px-3 text-xs backdrop-blur-md sm:flex-none"
           >
             <FileText className="h-4 w-4" />
-            {exportingPdf ? "Exportando..." : "Exportar PDF"}
+            {exportingPdf ? "..." : <><span className="sm:hidden">PDF</span><span className="hidden sm:inline">Exportar PDF</span></>}
           </Button>
           <Button
             onClick={handleExportExcel}
@@ -390,12 +391,13 @@ export function DashboardContent() {
             className="dashboard-export-button h-9 flex-1 gap-2 px-3 text-xs backdrop-blur-md sm:flex-none"
           >
             <Download className="h-4 w-4" />
-            {exporting ? "Exportando..." : "Exportar Excel"}
+            {exporting ? "..." : <><span className="sm:hidden">Excel</span><span className="hidden sm:inline">Exportar Excel</span></>}
           </Button>
         </div>
       </div>
 
-      <div className="relative z-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+      {/* Celular: el primero a lo ancho y los otros dos lado a lado (antes, tres tarjetas enormes en columna). */}
+      <div className="relative z-10 grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-3 [&>*:first-child]:col-span-2 xl:[&>*:first-child]:col-span-1">
         <StatCard
           title={rangeLabel ? "Ingresos del periodo" : "Ingresos del año"}
           value={formatCurrency(totalRevenue ?? 0)}

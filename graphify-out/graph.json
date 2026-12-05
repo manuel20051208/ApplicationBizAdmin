@@ -417,6 +417,30 @@
       "_origin": "ast"
     },
     {
+      "id": "app_mensajes_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_mensajes_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L6",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_mensajes_page_adminmessagespage",
+      "label": "AdminMessagesPage()",
+      "file_type": "code",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L9",
+      "_origin": "ast"
+    },
+    {
       "id": "app_page",
       "label": "page.tsx",
       "file_type": "code",
@@ -665,6 +689,30 @@
       "_origin": "ast"
     },
     {
+      "id": "app_portal_mensajes_page",
+      "label": "page.tsx",
+      "file_type": "code",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_mensajes_page_metadata",
+      "label": "metadata",
+      "file_type": "code",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L4",
+      "_origin": "ast"
+    },
+    {
+      "id": "app_portal_mensajes_page_portalmessagespage",
+      "label": "PortalMessagesPage()",
+      "file_type": "code",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L7",
+      "_origin": "ast"
+    },
+    {
       "id": "app_portal_page",
       "label": "page.tsx",
       "file_type": "code",
@@ -749,7 +797,7 @@
       "label": "formatReviewDate()",
       "file_type": "code",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L687",
+      "source_location": "L701",
       "_origin": "ast"
     },
     {
@@ -757,7 +805,7 @@
       "label": "ReviewStars()",
       "file_type": "code",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L694",
+      "source_location": "L708",
       "_origin": "ast"
     },
     {
@@ -765,7 +813,7 @@
       "label": "ReviewsSection()",
       "file_type": "code",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L707",
+      "source_location": "L721",
       "_origin": "ast"
     },
     {
@@ -773,7 +821,7 @@
       "label": "PackageEmpty()",
       "file_type": "code",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L1014",
+      "source_location": "L1028",
       "_origin": "ast"
     },
     {
@@ -781,7 +829,7 @@
       "label": "DetailSkeleton()",
       "file_type": "code",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L1022",
+      "source_location": "L1036",
       "_origin": "ast"
     },
     {
@@ -1497,6 +1545,134 @@
       "_origin": "ast"
     },
     {
+      "id": "components_chat_chat_inbox",
+      "label": "chat-inbox.tsx",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_timefmt",
+      "label": "timeFmt",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_dayfmt",
+      "label": "dayFmt",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_shortdayfmt",
+      "label": "shortDayFmt",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L26",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_startofday",
+      "label": "startOfDay()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L28",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_daylabel",
+      "label": "dayLabel()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L32",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_listtime",
+      "label": "listTime()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L41",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_initials",
+      "label": "initials()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L49",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_chatavatar",
+      "label": "ChatAvatar()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_typingdots",
+      "label": "TypingDots()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L75",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_previewbanner",
+      "label": "PreviewBanner()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L89",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_conversationrow",
+      "label": "ConversationRow()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L101",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_bubble",
+      "label": "Bubble()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L167",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_client_quick_replies",
+      "label": "CLIENT_QUICK_REPLIES",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L229",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_admin_quick_replies",
+      "label": "ADMIN_QUICK_REPLIES",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L230",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_chat_chat_inbox_chatinbox",
+      "label": "ChatInbox()",
+      "file_type": "code",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L232",
+      "_origin": "ast"
+    },
+    {
       "id": "components_coupons_coupon_dialog",
       "label": "coupon-dialog.tsx",
       "file_type": "code",
@@ -1613,7 +1789,7 @@
       "label": "NavItem",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -1621,7 +1797,7 @@
       "label": "STORE_NAV",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L46",
+      "source_location": "L50",
       "_origin": "ast"
     },
     {
@@ -1629,7 +1805,7 @@
       "label": "SERVICES_NAV",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "_origin": "ast"
     },
     {
@@ -1637,7 +1813,7 @@
       "label": "OFFERED_SERVICES",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L66",
+      "source_location": "L70",
       "_origin": "ast"
     },
     {
@@ -1645,7 +1821,7 @@
       "label": "mobileNavFor()",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "_origin": "ast"
     },
     {
@@ -1653,7 +1829,7 @@
       "label": "topMenuFor()",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L78",
+      "source_location": "L82",
       "_origin": "ast"
     },
     {
@@ -1661,7 +1837,7 @@
       "label": "AppSidebar()",
       "file_type": "code",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L121",
+      "source_location": "L127",
       "_origin": "ast"
     },
     {
@@ -3197,7 +3373,7 @@
       "label": "PortalHeader()",
       "file_type": "code",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "_origin": "ast"
     },
     {
@@ -3833,11 +4009,35 @@
       "_origin": "ast"
     },
     {
+      "id": "components_ui_card_hasy",
+      "label": "hasY()",
+      "file_type": "code",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_ui_card_hasx",
+      "label": "hasX()",
+      "file_type": "code",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L11",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_ui_card_hasgap",
+      "label": "hasGap()",
+      "file_type": "code",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L12",
+      "_origin": "ast"
+    },
+    {
       "id": "components_ui_card_card",
       "label": "Card()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L5",
+      "source_location": "L14",
       "_origin": "ast"
     },
     {
@@ -3845,7 +4045,7 @@
       "label": "CardHeader()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L18",
+      "source_location": "L29",
       "_origin": "ast"
     },
     {
@@ -3853,7 +4053,7 @@
       "label": "CardTitle()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L31",
+      "source_location": "L43",
       "_origin": "ast"
     },
     {
@@ -3861,7 +4061,7 @@
       "label": "CardDescription()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L41",
+      "source_location": "L53",
       "_origin": "ast"
     },
     {
@@ -3869,7 +4069,7 @@
       "label": "CardAction()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L51",
+      "source_location": "L63",
       "_origin": "ast"
     },
     {
@@ -3877,7 +4077,7 @@
       "label": "CardContent()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L64",
+      "source_location": "L76",
       "_origin": "ast"
     },
     {
@@ -3885,7 +4085,7 @@
       "label": "CardFooter()",
       "file_type": "code",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L74",
+      "source_location": "L86",
       "_origin": "ast"
     },
     {
@@ -5622,6 +5822,70 @@
       "file_type": "code",
       "source_file": "components/ui/tooltip.tsx",
       "source_location": "L35",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat",
+      "label": "use-chat.ts",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_chat_unread_event",
+      "label": "CHAT_UNREAD_EVENT",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L24",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_minutesago",
+      "label": "minutesAgo()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_previewdata",
+      "label": "previewData()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L38",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_sortconversations",
+      "label": "sortConversations()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L99",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_emitunreadchanged",
+      "label": "emitUnreadChanged()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_usechat",
+      "label": "useChat()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L111",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_usechatunread",
+      "label": "useChatUnread()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L478",
       "_origin": "ast"
     },
     {
@@ -7545,6 +7809,166 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_chatservice",
+      "label": "chatService.ts",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatrole",
+      "label": "ChatRole",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chataudience",
+      "label": "ChatAudience",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L16",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatmessage",
+      "label": "ChatMessage",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatconversation",
+      "label": "ChatConversation",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L33",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatunavailableerror",
+      "label": "ChatUnavailableError",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L51",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatunavailableerror_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_opts",
+      "label": "opts()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L59",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatnotfounderror",
+      "label": "ChatNotFoundError",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L62",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chatnotfounderror_constructor",
+      "label": ".constructor()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_ok",
+      "label": "ok()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L73",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_fetchconversations",
+      "label": "fetchConversations()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L83",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_startconversation",
+      "label": "startConversation()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L95",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_fetchmessages",
+      "label": "fetchMessages()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L112",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_fetchmessagesafter",
+      "label": "fetchMessagesAfter()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L121",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_sendmessage",
+      "label": "sendMessage()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L128",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_markconversationread",
+      "label": "markConversationRead()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L136",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_sendtyping",
+      "label": "sendTyping()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L142",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_fetchchatunreadcount",
+      "label": "fetchChatUnreadCount()",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L150",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_chatservice_chat_stream_path",
+      "label": "CHAT_STREAM_PATH",
+      "file_type": "code",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L157",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_services_clientservice",
       "label": "clientService.ts",
       "file_type": "code",
@@ -8365,7 +8789,7 @@
       "label": "ProductImage",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L9",
+      "source_location": "L8",
       "_origin": "ast"
     },
     {
@@ -8373,7 +8797,7 @@
       "label": "Product",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L17",
+      "source_location": "L16",
       "_origin": "ast"
     },
     {
@@ -8381,7 +8805,7 @@
       "label": "normalizeProduct()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L35",
+      "source_location": "L34",
       "_origin": "ast"
     },
     {
@@ -8389,7 +8813,7 @@
       "label": "PageResponse",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L46",
+      "source_location": "L45",
       "_origin": "ast"
     },
     {
@@ -8397,7 +8821,7 @@
       "label": "fetchProducts()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L58",
+      "source_location": "L57",
       "_origin": "ast"
     },
     {
@@ -8405,7 +8829,7 @@
       "label": "fetchActiveProductsWithImages()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L66",
+      "source_location": "L65",
       "_origin": "ast"
     },
     {
@@ -8413,7 +8837,7 @@
       "label": "fetchAllProductsWithImages()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L73",
+      "source_location": "L72",
       "_origin": "ast"
     },
     {
@@ -8421,7 +8845,7 @@
       "label": "fetchProductById()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L80",
+      "source_location": "L79",
       "_origin": "ast"
     },
     {
@@ -8429,7 +8853,7 @@
       "label": "fetchProductByName()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L86",
+      "source_location": "L85",
       "_origin": "ast"
     },
     {
@@ -8437,7 +8861,7 @@
       "label": "fetchRelatedProducts()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L96",
+      "source_location": "L95",
       "_origin": "ast"
     },
     {
@@ -8445,7 +8869,7 @@
       "label": "fetchProductsByCategory()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L103",
+      "source_location": "L102",
       "_origin": "ast"
     },
     {
@@ -8453,7 +8877,7 @@
       "label": "fetchProductImages()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L109",
+      "source_location": "L108",
       "_origin": "ast"
     },
     {
@@ -8461,7 +8885,15 @@
       "label": "fetchAllProducts()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L117",
+      "source_location": "L116",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_productservice_toproductrequest",
+      "label": "toProductRequest()",
+      "file_type": "code",
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L124",
       "_origin": "ast"
     },
     {
@@ -8469,7 +8901,7 @@
       "label": "saveProduct()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L124",
+      "source_location": "L134",
       "_origin": "ast"
     },
     {
@@ -8477,7 +8909,7 @@
       "label": "deactivateProduct()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L141",
+      "source_location": "L143",
       "_origin": "ast"
     },
     {
@@ -8485,7 +8917,7 @@
       "label": "deleteProduct()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "_origin": "ast"
     },
     {
@@ -8493,7 +8925,7 @@
       "label": "updateProduct()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L155",
+      "source_location": "L157",
       "_origin": "ast"
     },
     {
@@ -8501,7 +8933,7 @@
       "label": "uploadProductImage()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L168",
+      "source_location": "L166",
       "_origin": "ast"
     },
     {
@@ -8509,7 +8941,7 @@
       "label": "reorderProductImages()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L187",
+      "source_location": "L185",
       "_origin": "ast"
     },
     {
@@ -8517,7 +8949,7 @@
       "label": "deleteProductImage()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L196",
+      "source_location": "L194",
       "_origin": "ast"
     },
     {
@@ -8525,7 +8957,7 @@
       "label": "toProxiedUploadPath()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L203",
+      "source_location": "L201",
       "_origin": "ast"
     },
     {
@@ -8533,7 +8965,7 @@
       "label": "getImageUrl()",
       "file_type": "code",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L211",
+      "source_location": "L209",
       "_origin": "ast"
     },
     {
@@ -9505,11 +9937,19 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_shproductservice_toshproductrequest",
+      "label": "toShProductRequest()",
+      "file_type": "code",
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L96",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_services_shproductservice_saveshproduct",
       "label": "saveShProduct()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L95",
+      "source_location": "L108",
       "_origin": "ast"
     },
     {
@@ -9517,7 +9957,7 @@
       "label": "updateShProduct()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L104",
+      "source_location": "L117",
       "_origin": "ast"
     },
     {
@@ -9525,7 +9965,7 @@
       "label": "deactivateShProduct()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L113",
+      "source_location": "L126",
       "_origin": "ast"
     },
     {
@@ -9533,7 +9973,7 @@
       "label": "fetchShProductImages()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L129",
+      "source_location": "L142",
       "_origin": "ast"
     },
     {
@@ -9541,7 +9981,7 @@
       "label": "uploadShProductImage()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L135",
+      "source_location": "L148",
       "_origin": "ast"
     },
     {
@@ -9549,7 +9989,7 @@
       "label": "reorderShProductImages()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L144",
+      "source_location": "L157",
       "_origin": "ast"
     },
     {
@@ -9557,7 +9997,7 @@
       "label": "deleteShProductImage()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L153",
+      "source_location": "L166",
       "_origin": "ast"
     },
     {
@@ -9565,7 +10005,7 @@
       "label": "getShImageUrl()",
       "file_type": "code",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L158",
+      "source_location": "L171",
       "_origin": "ast"
     },
     {
@@ -10854,6 +11294,70 @@
       "file_type": "document",
       "source_file": "docs/cupones.md",
       "source_location": "L90",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria",
+      "label": "mensajeria.md",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "label": "Mensajería cliente ↔ tienda (chat)",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_dónde_está_en_el_front",
+      "label": "Dónde está en el front",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L5",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_arquitectura_sin_kafka",
+      "label": "Arquitectura (sin Kafka)",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L15",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_contrato_propuesto_api_chat_roles_client_y_admin_quién_es_sale_del_jwt",
+      "label": "Contrato propuesto (`/api/chat`, roles CLIENT y ADMIN, quién es sale del JWT)",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L25",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_importante_para_el_sse",
+      "label": "Importante para el SSE",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L46",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_cómo_se_probó",
+      "label": "Cómo se probó",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L50",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_respuesta_del_back_2026_12_05_implementado",
+      "label": "Respuesta del back (2026-12-05) — implementado",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L54",
       "_origin": "ast"
     },
     {
@@ -15762,6 +16266,114 @@
       "_origin": "ast"
     },
     {
+      "source": "app_mensajes_page",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_dashboard_app_sidebar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_dashboard_app_sidebar_appsidebar",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_ui_sidebar",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_ui_sidebar_sidebarinset",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_ui_sidebar_sidebarprovider",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_chat_chat_inbox",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "components_chat_chat_inbox_chatinbox",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "app_mensajes_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_mensajes_page",
+      "target": "app_mensajes_page_adminmessagespage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/mensajes/page.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "app_page",
       "target": "components_ui_sidebar",
       "relation": "imports_from",
@@ -17641,6 +18253,59 @@
       "_origin": "ast"
     },
     {
+      "source": "app_portal_mensajes_page",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_mensajes_page",
+      "target": "components_chat_chat_inbox",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_mensajes_page",
+      "target": "components_chat_chat_inbox_chatinbox",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_mensajes_page",
+      "target": "app_portal_mensajes_page_metadata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_mensajes_page",
+      "target": "app_portal_mensajes_page_portalmessagespage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/mensajes/page.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "app_portal_page",
       "target": "ref_react",
       "relation": "imports_from",
@@ -18849,7 +19514,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L687",
+      "source_location": "L701",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18859,7 +19524,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L694",
+      "source_location": "L708",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18869,7 +19534,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L707",
+      "source_location": "L721",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18879,7 +19544,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L1014",
+      "source_location": "L1028",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18889,7 +19554,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L1022",
+      "source_location": "L1036",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18900,7 +19565,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/producto/[id]/page.tsx",
-      "source_location": "L918",
+      "source_location": "L932",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -23532,6 +24197,343 @@
       "_origin": "ast"
     },
     {
+      "source": "components_chat_chat_inbox",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "ref_next_navigation",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_utils",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_utils_cn",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "hooks_use_chat",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "hooks_use_chat_usechat",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L19",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_services_chatservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_services_chatservice_chataudience",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_services_chatservice_chatconversation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "lib_services_chatservice_chatmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_timefmt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_dayfmt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_shortdayfmt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L26",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_startofday",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_daylabel",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L32",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_listtime",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_initials",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L49",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_chatavatar",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_typingdots",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L75",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_previewbanner",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L89",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_conversationrow",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L101",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_bubble",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L167",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_client_quick_replies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_admin_quick_replies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L230",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox",
+      "target": "components_chat_chat_inbox_chatinbox",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L232",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_daylabel",
+      "target": "components_chat_chat_inbox_startofday",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_listtime",
+      "target": "components_chat_chat_inbox_startofday",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L43",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_chatavatar",
+      "target": "components_chat_chat_inbox_initials",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_conversationrow",
+      "target": "components_chat_chat_inbox_listtime",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_chatinbox",
+      "target": "components_chat_chat_inbox_startofday",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L477",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_chatinbox",
+      "target": "components_chat_chat_inbox_daylabel",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L485",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_coupons_coupon_dialog",
       "target": "ref_react",
       "relation": "imports_from",
@@ -24078,7 +25080,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L22",
+      "source_location": "L24",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24089,7 +25091,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24100,7 +25102,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24111,7 +25113,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L24",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24122,7 +25124,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24133,7 +25135,29 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L25",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_app_sidebar",
+      "target": "hooks_use_chat",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/app-sidebar.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_app_sidebar",
+      "target": "hooks_use_chat_usechatunread",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/app-sidebar.tsx",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24144,7 +25168,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24155,7 +25179,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24166,7 +25190,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24177,7 +25201,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L26",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24188,7 +25212,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L27",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24199,7 +25223,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L27",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24210,7 +25234,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24221,7 +25245,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24232,7 +25256,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24243,7 +25267,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24254,7 +25278,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24265,7 +25289,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L28",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24276,7 +25300,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24287,7 +25311,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24298,7 +25322,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24309,7 +25333,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L36",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24320,7 +25344,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24331,7 +25355,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L37",
+      "source_location": "L40",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24342,7 +25366,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24353,7 +25377,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L38",
+      "source_location": "L41",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24364,7 +25388,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24375,7 +25399,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L39",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24386,7 +25410,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L40",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24397,7 +25421,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24408,7 +25432,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24419,7 +25443,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L41",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24429,7 +25453,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L43",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24439,7 +25463,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L46",
+      "source_location": "L50",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24449,7 +25473,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L56",
+      "source_location": "L60",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24459,7 +25483,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L66",
+      "source_location": "L70",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24469,7 +25493,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L69",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24479,7 +25503,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L78",
+      "source_location": "L82",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24489,7 +25513,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L121",
+      "source_location": "L127",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24500,7 +25524,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L176",
+      "source_location": "L182",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -24511,7 +25535,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L177",
+      "source_location": "L183",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34119,12 +35143,34 @@
     },
     {
       "source": "components_portal_portal_header",
-      "target": "components_dashboard_admin_top_menu",
+      "target": "hooks_use_chat",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
       "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_portal_header",
+      "target": "hooks_use_chat_usechatunread",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/portal-header.tsx",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_portal_header",
+      "target": "components_dashboard_admin_top_menu",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/portal-header.tsx",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34135,7 +35181,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34146,7 +35192,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34157,7 +35203,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34168,7 +35214,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34179,7 +35225,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34190,7 +35236,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34201,7 +35247,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34212,7 +35258,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34223,7 +35269,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34234,7 +35280,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -34244,7 +35290,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37192,11 +38238,41 @@
     },
     {
       "source": "components_ui_card",
+      "target": "components_ui_card_hasy",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card",
+      "target": "components_ui_card_hasx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card",
+      "target": "components_ui_card_hasgap",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card",
       "target": "components_ui_card_card",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L5",
+      "source_location": "L14",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37206,7 +38282,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L18",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37216,7 +38292,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L31",
+      "source_location": "L43",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37226,7 +38302,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L41",
+      "source_location": "L53",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37236,7 +38312,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L51",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37246,7 +38322,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L64",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -37256,7 +38332,62 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L74",
+      "source_location": "L86",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card_card",
+      "target": "components_ui_card_hasgap",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L20",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card_card",
+      "target": "components_ui_card_hasy",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card_cardheader",
+      "target": "components_ui_card_hasx",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card_cardcontent",
+      "target": "components_ui_card_hasx",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L80",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_ui_card_cardfooter",
+      "target": "components_ui_card_hasx",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/ui/card.tsx",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -40878,6 +42009,340 @@
       "confidence": "EXTRACTED",
       "source_file": "components/ui/tooltip.tsx",
       "source_location": "L35",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_auth_session",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_auth_session_getstoreduser",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_api_httpclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_api_httpclient_refreshsession",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chat_stream_path",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chatunavailableerror",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_fetchchatunreadcount",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_fetchconversations",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_fetchmessages",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_fetchmessagesafter",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_markconversationread",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_sendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_sendtyping",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_startconversation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chataudience",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chatconversation",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chatmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "lib_services_chatservice_chatrole",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L6",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_chat_unread_event",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L24",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_minutesago",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L34",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_previewdata",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L38",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_sortconversations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L99",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_emitunreadchanged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L103",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_usechat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_usechatunread",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L478",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_previewdata",
+      "target": "hooks_use_chat_minutesago",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L78",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "hooks_use_chat_previewdata",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L138",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "hooks_use_chat_sortconversations",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "hooks_use_chat_emitunreadchanged",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -45284,6 +46749,350 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_chatservice",
+      "target": "lib_api_httpclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_api_errors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chatrole",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chataudience",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chatmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chatconversation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L33",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chatunavailableerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L51",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_chatunavailableerror",
+      "target": "lib_services_chatservice_chatunavailableerror_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L52",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_opts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L59",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chatnotfounderror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L62",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_chatnotfounderror",
+      "target": "lib_services_chatservice_chatnotfounderror_constructor",
+      "relation": "method",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_ok",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L73",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_fetchconversations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L83",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_startconversation",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_fetchmessages",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L112",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_fetchmessagesafter",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L121",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_sendmessage",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L128",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_markconversationread",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L136",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_sendtyping",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L142",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_fetchchatunreadcount",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L150",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice",
+      "target": "lib_services_chatservice_chat_stream_path",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L157",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchconversations",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_startconversation",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_startconversation",
+      "target": "lib_services_chatservice_ok",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L108",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchmessages",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchmessagesafter",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_sendmessage",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_sendmessage",
+      "target": "lib_services_chatservice_ok",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L133",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_markconversationread",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_sendtyping",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchchatunreadcount",
+      "target": "lib_services_chatservice_opts",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L151",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_clientservice",
       "target": "lib_api_httpclient",
       "relation": "imports_from",
@@ -46951,34 +48760,12 @@
     },
     {
       "source": "lib_services_productservice",
-      "target": "lib_services_authservice",
-      "relation": "imports_from",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/services/productService.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_productservice",
-      "target": "lib_auth_session_getstoreduser",
-      "relation": "imports",
-      "context": "import",
-      "confidence": "EXTRACTED",
-      "source_file": "lib/services/productService.ts",
-      "source_location": "L3",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_productservice",
       "target": "lib_api_errors",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L4",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46989,7 +48776,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L4",
+      "source_location": "L3",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -46999,7 +48786,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L9",
+      "source_location": "L8",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47009,7 +48796,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L17",
+      "source_location": "L16",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47019,7 +48806,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L35",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47029,7 +48816,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L46",
+      "source_location": "L45",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47039,7 +48826,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L58",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47049,7 +48836,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L66",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47059,7 +48846,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L73",
+      "source_location": "L72",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47069,7 +48856,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L80",
+      "source_location": "L79",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47079,7 +48866,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L86",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47089,7 +48876,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L96",
+      "source_location": "L95",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47099,7 +48886,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L103",
+      "source_location": "L102",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47109,7 +48896,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L109",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47119,13 +48906,13 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L117",
+      "source_location": "L116",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "lib_services_productservice",
-      "target": "lib_services_productservice_saveproduct",
+      "target": "lib_services_productservice_toproductrequest",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
@@ -47135,11 +48922,21 @@
     },
     {
       "source": "lib_services_productservice",
+      "target": "lib_services_productservice_saveproduct",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L134",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_productservice",
       "target": "lib_services_productservice_deactivateproduct",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L141",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47149,7 +48946,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L150",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47159,7 +48956,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L155",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47169,7 +48966,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L168",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47179,7 +48976,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L187",
+      "source_location": "L185",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47189,7 +48986,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L196",
+      "source_location": "L194",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47199,7 +48996,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L203",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47209,7 +49006,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L211",
+      "source_location": "L209",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_productservice_saveproduct",
+      "target": "lib_services_productservice_toproductrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47220,7 +49028,18 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L152",
+      "source_location": "L154",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_productservice_updateproduct",
+      "target": "lib_services_productservice_toproductrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -47231,7 +49050,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/productService.ts",
-      "source_location": "L221",
+      "source_location": "L219",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49179,11 +50998,21 @@
     },
     {
       "source": "lib_services_shproductservice",
+      "target": "lib_services_shproductservice_toshproductrequest",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L96",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_shproductservice",
       "target": "lib_services_shproductservice_saveshproduct",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L95",
+      "source_location": "L108",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49193,7 +51022,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L104",
+      "source_location": "L117",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49203,7 +51032,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L113",
+      "source_location": "L126",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49213,7 +51042,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L129",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49223,7 +51052,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L135",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49233,7 +51062,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L144",
+      "source_location": "L157",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49243,7 +51072,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L153",
+      "source_location": "L166",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49253,7 +51082,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L158",
+      "source_location": "L171",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49303,12 +51132,34 @@
     },
     {
       "source": "lib_services_shproductservice_saveshproduct",
+      "target": "lib_services_shproductservice_toshproductrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L111",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_shproductservice_saveshproduct",
       "target": "lib_services_shproductservice_normalizeshproduct",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L101",
+      "source_location": "L114",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_shproductservice_updateshproduct",
+      "target": "lib_services_shproductservice_toshproductrequest",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L120",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49319,7 +51170,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L110",
+      "source_location": "L123",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -49330,7 +51181,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L126",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -50986,6 +52837,76 @@
       "_origin": "ast"
     },
     {
+      "source": "docs_mensajeria",
+      "target": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_dónde_está_en_el_front",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_arquitectura_sin_kafka",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L15",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_contrato_propuesto_api_chat_roles_client_y_admin_quién_es_sale_del_jwt",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L25",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_contrato_propuesto_api_chat_roles_client_y_admin_quién_es_sale_del_jwt",
+      "target": "docs_mensajeria_importante_para_el_sse",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L46",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_cómo_se_probó",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L50",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_respuesta_del_back_2026_12_05_implementado",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L54",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "docs_servicios_y_modulos",
       "target": "docs_servicios_y_modulos_servicios_profesionales_y_módulos_del_negocio",
       "relation": "contains",
@@ -51541,6 +53462,39 @@
       "_origin": "ast"
     },
     {
+      "source": "components_chat_chat_inbox_chatavatar",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L67",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_conversationrow",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L122",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_bubble",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L181",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_dashboard_my_professional_profile_profilesummary",
       "target": "lib_services_professionalservice_uploadmyprofessionalphoto",
       "relation": "calls",
@@ -52075,7 +54029,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L9",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52086,7 +54040,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L22",
+      "source_location": "L33",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52097,7 +54051,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L35",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52108,7 +54062,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L45",
+      "source_location": "L57",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52119,7 +54073,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L55",
+      "source_location": "L67",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52130,7 +54084,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L68",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52141,7 +54095,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/ui/card.tsx",
-      "source_location": "L78",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -53154,6 +55108,17 @@
       "confidence": "EXTRACTED",
       "source_file": "lib/portal-store.ts",
       "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_ok",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L76",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -54538,7 +56503,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L667",
+      "source_location": "L671",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55467,6 +57432,30 @@
       "_origin": "ast"
     },
     {
+      "source": "components_chat_chat_inbox_chatinbox",
+      "target": "hooks_use_chat_usechat",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L233",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_chat_chat_inbox_chatinbox",
+      "target": "lib_utils_cn",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/chat/chat-inbox.tsx",
+      "source_location": "L337",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_dashboard_admin_top_menu_hovermenu",
       "target": "lib_utils_cn",
       "relation": "calls",
@@ -55510,7 +57499,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L125",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55522,7 +57511,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L142",
+      "source_location": "L148",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55534,7 +57523,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L146",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55546,7 +57535,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L146",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55558,7 +57547,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L148",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55570,7 +57559,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L152",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55582,7 +57571,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L154",
+      "source_location": "L160",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55594,7 +57583,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L164",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55606,7 +57595,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L171",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55618,7 +57607,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L205",
+      "source_location": "L211",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55630,7 +57619,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L211",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55642,7 +57631,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L220",
+      "source_location": "L226",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55654,7 +57643,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L252",
+      "source_location": "L258",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_app_sidebar_appsidebar",
+      "target": "hooks_use_chat_usechatunread",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/dashboard/app-sidebar.tsx",
+      "source_location": "L270",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55666,7 +57667,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L272",
+      "source_location": "L279",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55822,7 +57823,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L401",
+      "source_location": "L403",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55834,7 +57835,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/dashboard-content.tsx",
-      "source_location": "L404",
+      "source_location": "L406",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56710,7 +58711,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L31",
+      "source_location": "L32",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56722,7 +58723,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L38",
+      "source_location": "L39",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56734,7 +58735,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L48",
+      "source_location": "L49",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56746,7 +58747,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L53",
+      "source_location": "L54",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56758,7 +58759,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56770,7 +58771,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56782,7 +58783,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56794,7 +58795,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L89",
+      "source_location": "L90",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56806,7 +58807,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56818,7 +58819,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/portal-header.tsx",
-      "source_location": "L131",
+      "source_location": "L132",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_portal_header_portalheader",
+      "target": "hooks_use_chat_usechatunread",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/portal-header.tsx",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -57215,6 +59228,126 @@
       "confidence_score": 1.0,
       "source_file": "components/session-provider.tsx",
       "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_fetchconversations",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L149",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_fetchmessages",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L175",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_markconversationread",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L177",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_startconversation",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L196",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_sendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L305",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_sendtyping",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L335",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_auth_session_getstoreduser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L363",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_api_httpclient_refreshsession",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L372",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "lib_services_chatservice_fetchmessagesafter",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L418",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechatunread",
+      "target": "lib_services_chatservice_fetchchatunreadcount",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L484",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -57863,6 +59996,102 @@
       "confidence_score": 1.0,
       "source_file": "lib/services/authService.ts",
       "source_location": "L229",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchconversations",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L84",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_startconversation",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L97",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchmessages",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L115",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchmessagesafter",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L123",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_sendmessage",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_markconversationread",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L137",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_sendtyping",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L144",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_chatservice_fetchchatunreadcount",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/chatService.ts",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58546,7 +60775,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L60",
+      "source_location": "L59",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58558,7 +60787,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L67",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58570,7 +60799,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L75",
+      "source_location": "L74",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58582,7 +60811,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L81",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58594,7 +60823,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L87",
+      "source_location": "L86",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58606,7 +60835,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L97",
+      "source_location": "L96",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58618,7 +60847,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L104",
+      "source_location": "L103",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58630,7 +60859,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L110",
+      "source_location": "L109",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58642,19 +60871,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L119",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_productservice_saveproduct",
-      "target": "lib_auth_session_getstoreduser",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/services/productService.ts",
-      "source_location": "L125",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58666,7 +60883,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L126",
+      "source_location": "L135",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_productservice_saveproduct",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L139",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58678,19 +60907,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L143",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "lib_services_productservice_updateproduct",
-      "target": "lib_auth_session_getstoreduser",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "lib/services/productService.ts",
-      "source_location": "L156",
+      "source_location": "L145",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58702,7 +60919,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L157",
+      "source_location": "L158",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_productservice_updateproduct",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/productService.ts",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58714,7 +60943,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L172",
+      "source_location": "L170",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58726,7 +60955,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L178",
+      "source_location": "L176",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58738,7 +60967,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L188",
+      "source_location": "L186",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58750,7 +60979,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L192",
+      "source_location": "L190",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58762,7 +60991,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L197",
+      "source_location": "L195",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58774,7 +61003,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L216",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58786,7 +61015,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L216",
+      "source_location": "L214",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58798,7 +61027,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/productService.ts",
-      "source_location": "L223",
+      "source_location": "L221",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59398,7 +61627,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L96",
+      "source_location": "L109",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_shproductservice_saveshproduct",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L113",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59410,7 +61651,19 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L105",
+      "source_location": "L118",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_shproductservice_updateshproduct",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/shProductService.ts",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59422,7 +61675,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L124",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59434,7 +61687,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L130",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59446,7 +61699,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L138",
+      "source_location": "L151",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59458,7 +61711,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L139",
+      "source_location": "L152",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59470,7 +61723,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L145",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59482,7 +61735,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L149",
+      "source_location": "L162",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59494,7 +61747,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L154",
+      "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59506,7 +61759,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/shProductService.ts",
-      "source_location": "L159",
+      "source_location": "L172",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59686,7 +61939,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L148",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59698,7 +61951,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L182",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59710,7 +61963,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/dashboard/app-sidebar.tsx",
-      "source_location": "L183",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },

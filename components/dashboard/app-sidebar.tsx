@@ -18,11 +18,14 @@ import {
   BriefcaseBusiness,
   BadgeCheck,
   ChartLine,
+  MessageCircle,
+  Store,
 } from "lucide-react"
 import { useTheme } from "next-themes"
 
 import { AdminTopMenu, type AdminNavEntry } from "./admin-top-menu"
 import { NotificationBell } from "@/components/notifications/notification-bell"
+import { useChatUnread } from "@/hooks/use-chat"
 import { getStoredUser, logout, updateStoredUser } from "@/lib/services/authService"
 import { isProfileStorageChange } from "@/lib/auth/session"
 import {
@@ -40,13 +43,14 @@ import { fetchAllProducts } from "@/lib/services/productService"
 import { fetchDashboardData } from "@/lib/services/adminService"
 import { accentIdFromColorType, useAccentColor } from "@/components/accent-color-provider"
 
-type NavItem = { title: string; icon: typeof LayoutDashboard; href: string }
+/** `short`: etiqueta de la barra inferior del celular (cabe sin cortarse). */
+type NavItem = { title: string; short?: string; icon: typeof LayoutDashboard; href: string }
 
 /** Secciones de la TIENDA (módulo tienda). */
 const STORE_NAV: NavItem[] = [
-  { title: "Dashboard", icon: LayoutDashboard, href: "/" },
+  { title: "Dashboard", short: "Inicio", icon: LayoutDashboard, href: "/" },
   { title: "Inventario", icon: Package, href: "/inventario" },
-  { title: "Segunda mano", icon: PackageOpen, href: "/segunda-mano" },
+  { title: "Segunda mano", short: "2ª mano", icon: PackageOpen, href: "/segunda-mano" },
   { title: "Ventas", icon: ShoppingCart, href: "/ventas" },
   { title: "Clientes", icon: Users, href: "/clientes" },
   { title: "Cupones", icon: TicketPercent, href: "/cupones" },
@@ -54,16 +58,16 @@ const STORE_NAV: NavItem[] = [
 
 /** Secciones de SERVICIOS como profesional (módulo servicios, decisión 2026-12-04). */
 const SERVICES_NAV: NavItem[] = [
-  { title: "Dashboard servicios", icon: ChartLine, href: "/dashboard-servicios" },
-  { title: "Contrataciones", icon: BriefcaseBusiness, href: "/contrataciones-recibidas" },
-  { title: "Perfil de servicios", icon: BadgeCheck, href: "/perfil-profesional" },
+  { title: "Dashboard servicios", short: "Resumen", icon: ChartLine, href: "/dashboard-servicios" },
+  { title: "Contrataciones", short: "Trabajos", icon: BriefcaseBusiness, href: "/contrataciones-recibidas" },
+  { title: "Perfil de servicios", short: "Perfil", icon: BadgeCheck, href: "/perfil-profesional" },
 ]
 
 /**
  * "Servicios y cupones" (/servicios, tabla services_offered): desde V29 es la MISMA tabla que las
  * ofertas del profesional, así que sirve a los dos módulos. Va una sola vez en el menú.
  */
-const OFFERED_SERVICES: NavItem = { title: "Servicios y cupones", icon: Wrench, href: "/servicios" }
+const OFFERED_SERVICES: NavItem = { title: "Servicios y cupones", short: "Servicios", icon: Wrench, href: "/servicios" }
 
 /** Lista plana para la barra móvil, según los módulos activos. */
 function mobileNavFor(modules: BusinessModules): NavItem[] {
@@ -115,6 +119,8 @@ function topMenuFor(modules: BusinessModules): AdminNavEntry[] {
       ],
     })
   }
+  // Chat con los clientes (en el celular va como icono en la barra de arriba). Ver docs/mensajeria.md.
+  entries.push({ kind: "link", title: "Mensajes", icon: MessageCircle, href: "/mensajes" })
   return entries
 }
 
@@ -261,6 +267,7 @@ export function AppSidebar() {
     }
   }, [])
 
+  const chatUnread = useChatUnread()
   // Barra móvil deslizable: al entrar a una sección, dejarla a la vista.
   const mobileNavRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
@@ -288,53 +295,78 @@ export function AppSidebar() {
         showBell={isDesktop === true}
       />
 
-      <div className="fixed right-3 top-2 z-[60] flex items-center gap-2 md:hidden">
-        {isDesktop === false && (
-          <NotificationBell
-            audience="admin"
-            className="size-10 rounded-full border border-border bg-background/90 shadow-lg backdrop-blur-xl"
-          />
-        )}
-        <button
-          type="button"
-          aria-label={mounted && resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
-          onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-          className="flex size-10 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground shadow-lg backdrop-blur-xl transition-colors hover:text-foreground"
-        >
-{mounted && resolvedTheme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
-        </button>
-        <button
-          type="button"
-          aria-label="Cerrar sesión"
-          onClick={handleLogout}
-          className="flex size-10 items-center justify-center rounded-full border border-border bg-background/90 text-muted-foreground shadow-lg backdrop-blur-xl transition-colors hover:text-foreground"
-        >
-          <LogOut className="size-5" />
-        </button>
-      </div>
+      {/* Móvil: barra superior fija (antes eran botones flotantes encima del título de cada página). */}
+      <header className="fixed inset-x-0 top-0 z-[60] border-b border-border bg-background/90 pt-[env(safe-area-inset-top)] backdrop-blur-xl md:hidden">
+        <div className="flex h-14 items-center gap-2 px-3">
+          <Link href={modules.storeEnabled ? "/" : "/dashboard-servicios"} className="flex min-w-0 flex-1 items-center gap-2.5">
+            <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary">
+              <Store className="size-5 text-primary-foreground" aria-hidden="true" />
+            </span>
+            <span className="min-w-0">
+              <span className="block truncate text-sm font-semibold leading-tight text-foreground">{businessName}</span>
+              <span className="block truncate text-[11px] leading-tight text-muted-foreground">{fullName}</span>
+            </span>
+          </Link>
+          <Link
+            href="/mensajes"
+            aria-label={chatUnread > 0 ? `Mensajes, ${chatUnread} sin leer` : "Mensajes"}
+            className={`relative flex size-10 items-center justify-center rounded-full transition-colors hover:bg-muted ${pathname === "/mensajes" ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            <MessageCircle className="size-5" aria-hidden="true" />
+            {chatUnread > 0 && (
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                {chatUnread > 9 ? "9+" : chatUnread}
+              </span>
+            )}
+          </Link>
+          {isDesktop === false && <NotificationBell audience="admin" className="size-10 rounded-full" />}
+          <button
+            type="button"
+            aria-label={mounted && resolvedTheme === "dark" ? "Cambiar a modo claro" : "Cambiar a modo oscuro"}
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            {mounted && resolvedTheme === "dark" ? <Sun className="size-5" /> : <Moon className="size-5" />}
+          </button>
+          <button
+            type="button"
+            aria-label="Cerrar sesión"
+            onClick={handleLogout}
+            className="flex size-10 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          >
+            <LogOut className="size-5" />
+          </button>
+        </div>
+      </header>
 
-      {/* Móvil: barra inferior que se desliza de lado (sin apiñar las 7 secciones). */}
+      {/* Móvil: barra inferior que se desliza de lado (sin apiñar todas las secciones).
+          OJO: overflow-x-auto vuelve "auto" también el eje Y; si los botones son más altos que el
+          espacio interior (la zona segura del iPhone se lo come), al deslizar se iban hacia arriba.
+          Por eso: alto = 4rem + 1px del borde + zona segura, overflow-y oculto y touch-action solo horizontal. */}
       <nav
         ref={mobileNavRef}
         aria-label="Navegación principal móvil"
-        className="mobile-nav-scroll fixed inset-x-0 bottom-0 z-50 flex h-16 snap-x snap-mandatory items-center overflow-x-auto overscroll-x-contain border-t border-border bg-background/95 px-2 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur-xl md:hidden"
+        className="mobile-nav-scroll fixed inset-x-0 bottom-0 z-50 flex h-[calc(4rem+1px+env(safe-area-inset-bottom))] touch-pan-x snap-x snap-mandatory items-start overflow-x-auto overflow-y-hidden overscroll-x-contain border-t border-border bg-background/95 px-1 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgba(0,0,0,0.25)] backdrop-blur-xl md:hidden"
       >
-        {[...navItems, { title: "Configuración", icon: Settings, href: "/configuracion" }].map((item) => {
+        {[...navItems, { title: "Configuración", short: "Ajustes", icon: Settings, href: "/configuracion" }].map((item) => {
           const isActive = pathname === item.href
           return (
             <Link
               key={item.title}
               href={item.href}
               data-active={isActive || undefined}
+              aria-current={isActive ? "page" : undefined}
               data-speculation={item.href === "/configuracion" ? "prefetch" : "prerender"}
               onMouseEnter={() => handleLinkHover(item.href)}
-              className={`flex w-[5.25rem] shrink-0 snap-start flex-col items-center justify-center gap-1 rounded-lg px-1 py-2 text-[11px] font-medium transition-colors ${isActive
-                ? "text-primary"
+              className={`group flex h-16 w-[4.5rem] shrink-0 snap-start flex-col items-center justify-center gap-1 px-0.5 text-[11px] font-medium transition-colors ${isActive
+                ? "text-foreground"
                 : "text-muted-foreground hover:text-foreground"
                 }`}
             >
-              <item.icon className={`size-5 ${isActive ? "drop-shadow-[0_0_6px_hsl(var(--primary))]" : ""}`} />
-              <span className="max-w-full truncate">{item.title}</span>
+              <span className={`flex h-7 w-12 items-center justify-center rounded-full transition-colors ${isActive ? "bg-primary/15 text-primary" : "group-active:bg-muted"}`}>
+                <item.icon className="size-5" strokeWidth={isActive ? 2.25 : 1.75} aria-hidden="true" />
+              </span>
+              <span className={`max-w-full truncate ${isActive ? "font-semibold" : ""}`}>{item.short ?? item.title}</span>
             </Link>
           )
         })}

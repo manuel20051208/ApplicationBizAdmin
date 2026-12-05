@@ -50,10 +50,10 @@ function Sparkline({ values }: { values: number[] }) {
 
 export function StatCard({ title, value, caption, icon: Icon, loading, trend }: StatCardProps) {
   return (
-    <Card className="h-full min-h-[148px] justify-between gap-3 overflow-hidden border-border bg-card/60 px-5 py-5">
-      <p className="flex items-center gap-2 text-sm text-muted-foreground">
-        <Icon className="size-4" aria-hidden="true" />
-        {title}
+    <Card className="h-full min-h-[112px] justify-between gap-2 overflow-hidden border-border bg-card/60 px-4 py-4 sm:min-h-[148px] sm:gap-3 sm:px-5 sm:py-5">
+      <p className="flex min-w-0 items-center gap-2 text-xs text-muted-foreground sm:text-sm">
+        <Icon className="size-4 shrink-0" aria-hidden="true" />
+        <span className="truncate">{title}</span>
       </p>
       {loading ? (
         <div className="space-y-2">
@@ -63,10 +63,10 @@ export function StatCard({ title, value, caption, icon: Icon, loading, trend }: 
       ) : (
         <div>
           <div className="flex items-end justify-between gap-3">
-            <p className="min-w-0 text-3xl font-semibold tracking-tight tabular-nums text-foreground sm:text-[2rem]">{value}</p>
+            <p className="min-w-0 truncate text-2xl font-semibold tracking-tight tabular-nums text-foreground sm:text-[2rem]">{value}</p>
             {trend && <Sparkline values={trend} />}
           </div>
-          {caption && <div className="mt-1 text-sm text-muted-foreground">{caption}</div>}
+          {caption && <div className="mt-1 text-xs text-muted-foreground sm:text-sm">{caption}</div>}
         </div>
       )}
     </Card>

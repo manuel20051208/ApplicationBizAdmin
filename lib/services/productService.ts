@@ -1,6 +1,5 @@
 import { fetchClient } from "../api/httpClient";
 import { resolveMediaUrl, toHttps, optimizeCloudinaryUrl } from "@/lib/config";
-import { getStoredUser } from "./authService";
 import { readBackendMessage } from "../api-errors";
 
 const API_BASE = "api/product";
@@ -121,20 +120,23 @@ export async function fetchAllProducts(sizePage?: number): Promise<Product[]> {
   return res.json();
 }
 
+/** Body de save/update (ProductRequestDTO): el dueño sale del token; active/images/id ya no se mandan. */
+function toProductRequest(product: Omit<Product, "id">) {
+  return {
+    name: product.name,
+    price: product.price,
+    stock: product.stock,
+    category: product.category,
+    description: product.description ?? null,
+  };
+}
+
 export async function saveProduct(product: Omit<Product, "id">): Promise<Product> {
-  const user = getStoredUser();
   const res = await fetchClient(`${API_BASE}/saveProduct`, {
     method: "POST",
-    body: JSON.stringify({
-      name: product.name,
-      price: product.price,
-      stock: product.stock,
-      category: product.category,
-      description: product.description ?? null,
-      userAdmin: user?.id ? { id: user.id } : null,
-    }),
+    body: JSON.stringify(toProductRequest(product)),
   });
-  if (!res.ok) throw new Error("Error al guardar producto");
+  if (!res.ok) throw new Error((await readBackendMessage(res)) || "Error al guardar producto");
   return res.json();
 }
 
@@ -153,15 +155,11 @@ export async function deleteProduct(id: number): Promise<void> {
 }
 
 export async function updateProduct(id: number, product: Omit<Product, "id">): Promise<Product> {
-  const user = getStoredUser();
   const res = await fetchClient(`${API_BASE}/update/${id}`, {
     method: "PUT",
-    body: JSON.stringify({
-      ...product,
-      userAdmin: user?.id ? { id: user.id } : null,
-    }),
+    body: JSON.stringify(toProductRequest(product)),
   });
-  if (!res.ok) throw new Error("Error al actualizar producto");
+  if (!res.ok) throw new Error((await readBackendMessage(res)) || "Error al actualizar producto");
   return res.json();
 }
 

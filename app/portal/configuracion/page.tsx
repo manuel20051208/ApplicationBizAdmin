@@ -390,21 +390,25 @@ export default function ConfiguracionClientePage() {
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[260px_1fr]">
-        {/* Sidebar tabs */}
-        <div className="flex flex-row flex-wrap gap-2 lg:flex-col">
+        {/* Pestañas: en el celular una sola fila que se desliza de lado, con nombre (antes eran
+            dos filas de iconos sueltos sin texto). En PC, columna a la izquierda. */}
+        <div role="tablist" aria-label="Secciones de configuración" className="mobile-nav-scroll -mx-3 flex snap-x flex-row gap-2 overflow-x-auto overflow-y-hidden px-3 pb-1 sm:-mx-6 sm:px-6 lg:mx-0 lg:flex-col lg:overflow-visible lg:px-0 lg:pb-0">
           {tabs.map((tab) => {
             const isActive = activeTab === tab.id
             return (
               <button
                 key={tab.id}
+                type="button"
+                role="tab"
+                aria-selected={isActive}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition-all text-left border ${isActive
+                className={`flex shrink-0 snap-start items-center gap-2 whitespace-nowrap rounded-full border px-3.5 py-2 text-left text-sm font-medium transition-all lg:gap-3 lg:rounded-xl lg:px-4 lg:py-3 ${isActive
                     ? "bg-primary/10 text-primary border-primary/30"
                     : "bg-card text-muted-foreground border-transparent hover:bg-muted hover:text-foreground"
                   }`}
               >
                 <tab.icon className="size-4 shrink-0" />
-                <span className="hidden sm:inline">{tab.label}</span>
+                <span>{tab.label}</span>
               </button>
             )
           })}

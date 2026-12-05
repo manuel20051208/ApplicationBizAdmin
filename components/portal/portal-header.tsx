@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness, Wrench, Star } from "lucide-react"
+import { ShoppingBag, Store, Recycle, Receipt, Settings, LogOut, Sun, Moon, Truck, BriefcaseBusiness, Wrench, Star, MessageCircle } from "lucide-react"
 import { useTheme } from "next-themes"
 import { useEffect, useState, useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -14,6 +14,7 @@ import { normalizeGooglePhotoUrl, optimizeCloudinaryUrl } from "@/lib/config"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { ProductSearch } from "@/components/portal/product-search"
 import { NotificationBell } from "@/components/notifications/notification-bell"
+import { useChatUnread } from "@/hooks/use-chat"
 import { HoverMenu, MenuLink, type AdminNavLink } from "@/components/dashboard/admin-top-menu"
 import {
   DropdownMenu,
@@ -185,6 +186,7 @@ export function PortalHeader() {
   const isActiveHref = (href: string) =>
     pathname === href || (href === "/portal/profesionales" && pathname.startsWith("/portal/profesionales/"))
 
+  const chatUnread = useChatUnread()
   const isDark = resolvedTheme === "dark"
   const toggleTheme = () => setTheme(isDark ? "light" : "dark")
 
@@ -243,6 +245,19 @@ export function PortalHeader() {
 
         {/* Right side */}
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
+          {/* Mensajes con las tiendas (chat; ver docs/mensajeria.md) */}
+          <Link
+            href="/portal/mensajes"
+            aria-label={chatUnread > 0 ? `Mensajes, ${chatUnread} sin leer` : "Mensajes"}
+            className={`relative flex size-10 items-center justify-center rounded-full transition-colors hover:bg-muted ${pathname === "/portal/mensajes" ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+          >
+            <MessageCircle className="size-5" aria-hidden="true" />
+            {chatUnread > 0 && (
+              <span className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-bold text-primary-foreground">
+                {chatUnread > 9 ? "9+" : chatUnread}
+              </span>
+            )}
+          </Link>
           {/* Campanita del cliente (V22: compra confirmada, cupón asignado, venta cancelada) */}
           <NotificationBell audience="client" />
           {/* Tema y salir: sueltos en escritorio; en el celular viven en el menú del avatar */}
