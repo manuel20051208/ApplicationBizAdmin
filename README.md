@@ -8,6 +8,7 @@
   <a href="#cupones">Cupones</a> &nbsp;|&nbsp;
   <a href="#perfil-y-contrasena">Perfil y contraseña</a> &nbsp;|&nbsp;
   <a href="#ventas-y-metricas">Ventas y métricas</a> &nbsp;|&nbsp;
+  <a href="#servicios">Servicios y profesionales</a> &nbsp;|&nbsp;
   <a href="#verificacion">Verificación</a> &nbsp;|&nbsp;
   <a href="#despliegue">Despliegue</a>
 </p>
@@ -18,7 +19,7 @@
 
 <h2>Qué hay adentro</h2>
 
-<img src="docs/readme/features.svg" width="100%" alt="Panel del vendedor: dashboard con ventas y rankings, inventario con vista previa, ventas y resumen de clientes, cupones públicos o exclusivos, segunda mano, perfil y color de interfaz. Tienda del cliente: catálogo de varios vendedores, carrito y checkout con cupón, reseñas, mis compras con paginación, tarjetas vinculadas y cambio de contraseña.">
+<img src="docs/readme/features.svg" width="100%" alt="Panel del negocio (tienda, servicios o los dos): dashboard con ventas y rankings, inventario, ventas, clientes y segunda mano, cupones, dashboard de servicios, contrataciones recibidas, perfil de servicios, módulos y color de interfaz. Tienda del cliente: catálogo de varios vendedores, carrito y checkout con cupón, reseñas, mis compras, tiendas cerca con Google Maps, profesionales cerca, mis contrataciones, tarjetas y contraseña.">
 
 <h2 id="puesta-en-marcha">Puesta en marcha</h2>
 
@@ -82,8 +83,11 @@ pnpm dev                   # http://localhost:3000</code></pre>
 <pre><code>app/
   page.tsx, ventas/, inventario/, clientes/,
   cupones/, segunda-mano/, servicios/,
-  configuracion/                            → admin (vendedor)
-  portal/                                   → tienda: catálogo, producto/[id], compras, configuración
+  configuracion/                            → admin con módulo Tienda
+  dashboard-servicios/, perfil-profesional/,
+  contrataciones-recibidas/                 → admin con módulo Servicios
+  portal/                                   → tienda (solo consumidores): catálogo, compras,
+                                              profesionales/, contrataciones/, configuración
   login/, auth/google/callback/             → correo/contraseña y Google OAuth
 components/
   ui/          → primitivas Radix/shadcn
@@ -271,7 +275,13 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
   <li>Sin periodo, el dashboard muestra el año en curso y los rankings y reportes todo el histórico. El periodo solo se aplica con las dos fechas; la gráfica etiqueta cada mes con <code>monthName</code> + <code>year</code>.</li>
 </ul>
 
-<h2 id="servicios">Servicios</h2>
+<h2 id="servicios">Servicios y profesionales</h2>
+
+<p>
+  Cada negocio (admin) elige en <b>Configuración → Qué maneja tu negocio</b> si tiene <b>Tienda</b>, <b>Servicios</b> o los dos (al menos uno).
+  El menú muestra solo lo activo y redirige si se entra a un módulo apagado. Ofrecer servicios usa la misma cuenta del admin
+  (foto, teléfono, ubicación), así no se duplican datos. La tienda (<code>/portal</code>) es <b>solo para consumidores</b>.
+</p>
 
 <table width="100%">
   <tr>
@@ -280,23 +290,52 @@ proxy.ts             → protege rutas según el rol (admin / cliente)</code></p
     <th align="left">Dónde</th>
   </tr>
   <tr>
-    <td>CRUD de servicios (admin)</td>
-    <td><code>GET /api/services/my</code>, <code>POST</code>, <code>PUT/DELETE /api/services/{id}</code></td>
+    <td>Módulos del negocio (admin)</td>
+    <td><code>GET /api/user/admin</code> (<code>storeEnabled</code>, <code>servicesEnabled</code>), <code>PATCH /api/user/business-modules</code></td>
+    <td><code>components/dashboard/business-modules-card.tsx</code>, <code>app-sidebar.tsx</code></td>
+  </tr>
+  <tr>
+    <td>Perfil de servicios (admin)</td>
+    <td><code>GET/PUT/DELETE /api/professionals/me</code>, <code>/me/services</code></td>
+    <td><code>app/perfil-profesional</code></td>
+  </tr>
+  <tr>
+    <td>Dashboard de servicios (admin)</td>
+    <td><code>GET /api/professionals/me/dashboard?from=&amp;to=</code></td>
+    <td><code>app/dashboard-servicios</code></td>
+  </tr>
+  <tr>
+    <td>Contrataciones recibidas (admin)</td>
+    <td><code>GET /api/hires/incoming</code>, <code>/{id}/accept</code>, <code>/reject</code>, <code>/complete</code>, <code>/cancel</code></td>
+    <td><code>app/contrataciones-recibidas</code></td>
+  </tr>
+  <tr>
+    <td>Servicios y cupones (admin)</td>
+    <td><code>/api/services</code> (misma tabla que <code>/me/services</code>), <code>/api/services-cupons</code></td>
     <td><code>app/servicios</code></td>
   </tr>
   <tr>
-    <td>Cupones de servicios (admin)</td>
-    <td><code>/api/services-cupons</code>: CRUD, <code>/send</code>, <code>/assign</code>, <code>/{id}/assignments</code>, <code>DELETE /assignments/...</code></td>
-    <td><code>app/servicios</code></td>
+    <td>Buscar profesionales y contratar (cliente)</td>
+    <td><code>GET /api/professionals/nearby</code>, <code>/{id}</code>, <code>POST /api/professionals/{id}/hires</code></td>
+    <td><code>app/portal/profesionales</code></td>
+  </tr>
+  <tr>
+    <td>Mis contrataciones (cliente)</td>
+    <td><code>GET /api/hires/my</code>, <code>/{id}/cancel</code>, <code>/{id}/review</code></td>
+    <td><code>app/portal/contrataciones</code></td>
   </tr>
   <tr>
     <td>Servicios de una tienda (cliente)</td>
     <td><code>GET /api/services/catalog/{ownerId}</code> (público) + <code>GET /api/services-cupons/assignments/my</code></td>
-    <td><code>components/portal/store-services.tsx</code>, al filtrar el catálogo por tienda</td>
+    <td><code>components/portal/store-services.tsx</code></td>
   </tr>
 </table>
 
-<p>Todo en <code>lib/services/serviceOfferedService.ts</code>. Un cupón de servicios aplica a todos los servicios del admin; el backend pide al menos un servicio para asignarlo (409). Los servicios no se compran desde la app (no hay endpoint de compra).</p>
+<p>
+  Servicios en <code>lib/services/professionalService.ts</code>, <code>hireService.ts</code> y <code>serviceOfferedService.ts</code>.
+  Las tiendas cercanas y "Buscar un producto cerca" muestran <b>Cómo llegar con Google Maps</b> (<code>googleMapsUrl</code> del backend).
+  Detalle completo en <a href="docs/servicios-y-modulos.md"><code>docs/servicios-y-modulos.md</code></a>.
+</p>
 
 <h2 id="verificacion">Verificación</h2>
 
