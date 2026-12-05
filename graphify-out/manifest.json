@@ -15,8 +15,8 @@
     "semantic_hash": ""
   },
   "app/configuracion/page.tsx": {
-    "mtime": 1796480402.9055812,
-    "ast_hash": "2cf77038752fb7299ece25d5da7b8ba8",
+    "mtime": 1796483547.0403857,
+    "ast_hash": "4d50e67f62d7223eeba3e635b3475c06",
     "semantic_hash": ""
   },
   "app/inventario/page.tsx": {
@@ -45,8 +45,8 @@
     "semantic_hash": ""
   },
   "app/portal/configuracion/page.tsx": {
-    "mtime": 1796480402.9283917,
-    "ast_hash": "1d545140b27fc8a4108378b9e850150f",
+    "mtime": 1796483547.0403857,
+    "ast_hash": "ed5db3bc0faf3fc73202d8f7516651cb",
     "semantic_hash": ""
   },
   "app/portal/layout.tsx": {
@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "components/dashboard/app-sidebar.tsx": {
-    "mtime": 1796480402.9400392,
-    "ast_hash": "ca1789dd9922178765d19252d86dd8ff",
+    "mtime": 1796483047.7775233,
+    "ast_hash": "6588d1b580b37fc173467901877e2b44",
     "semantic_hash": ""
   },
   "components/dashboard/dashboard-content.tsx": {
@@ -120,8 +120,8 @@
     "semantic_hash": "039e751ad9fd2686c5f7f9eb9e4a742c"
   },
   "components/portal/portal-header.tsx": {
-    "mtime": 1796480402.9501681,
-    "ast_hash": "077075a26623c98f15d14aa058db5802",
+    "mtime": 1796483047.7775233,
+    "ast_hash": "a38894b7564fcc2b8c11e90265d0e192",
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
@@ -865,13 +865,13 @@
     "semantic_hash": ""
   },
   "components/portal/my-hires.tsx": {
-    "mtime": 1796421823.9040885,
-    "ast_hash": "9b71eb645cc8baf01d32d1e71a66b692",
+    "mtime": 1796483576.091612,
+    "ast_hash": "de8c54e00aebe729adcc1c416256dcd6",
     "semantic_hash": ""
   },
   "lib/services/hireService.ts": {
-    "mtime": 1796421745.8827448,
-    "ast_hash": "0b2dbbee612c6fb522683596d2d5d15b",
+    "mtime": 1796483559.3066478,
+    "ast_hash": "7140f538b0250fc8f8619e0a0255b166",
     "semantic_hash": ""
   },
   "app/portal/profesionales/[id]/page.tsx": {
@@ -885,8 +885,8 @@
     "semantic_hash": ""
   },
   "components/portal/hire-dialog.tsx": {
-    "mtime": 1796420064.8613136,
-    "ast_hash": "e62c539d08547c3908bc9ade8fa451be",
+    "mtime": 1796483596.3851986,
+    "ast_hash": "2e1d31de757a3e6996a9dc40d199cf66",
     "semantic_hash": ""
   },
   "components/portal/nearby-product-search.tsx": {
@@ -895,8 +895,8 @@
     "semantic_hash": ""
   },
   "components/portal/professional-profile.tsx": {
-    "mtime": 1796420064.8784235,
-    "ast_hash": "f4beab1430374afc17b7811dfe972abb",
+    "mtime": 1796483596.3862007,
+    "ast_hash": "762d9eae1a031aa31e7d7905191bf0a5",
     "semantic_hash": ""
   },
   "components/portal/professional-search.tsx": {
@@ -935,13 +935,13 @@
     "semantic_hash": ""
   },
   "components/dashboard/services-dashboard.tsx": {
-    "mtime": 1796422043.915916,
-    "ast_hash": "62c8863ddb6bd873573ec9aa75342015",
+    "mtime": 1796483564.8372655,
+    "ast_hash": "c7c2d723f3e2b296525f3956e2e93a8a",
     "semantic_hash": ""
   },
   "docs/servicios-y-modulos.md": {
-    "mtime": 1796423971.7541642,
-    "ast_hash": "386dc49f8a07d254953ade39fb4353bd",
+    "mtime": 1796483949.6749141,
+    "ast_hash": "e12d06fc893a4a85c707e3c9abd56111",
     "semantic_hash": ""
   },
   "app/mensajes/page.tsx": {
@@ -960,8 +960,8 @@
     "semantic_hash": ""
   },
   "hooks/use-chat.ts": {
-    "mtime": 1796481544.0950823,
-    "ast_hash": "d6978716ee0c630cc0706dba1210fc4a",
+    "mtime": 1796483069.3635266,
+    "ast_hash": "4c0cc425a2b0ce6d6f1348b581f2637e",
     "semantic_hash": ""
   },
   "lib/services/chatService.ts": {
@@ -970,8 +970,23 @@
     "semantic_hash": ""
   },
   "docs/mensajeria.md": {
-    "mtime": 1796480940.4766595,
-    "ast_hash": "c64c5b52c732bb69526f7bc2d90fcd45",
+    "mtime": 1796483224.0017712,
+    "ast_hash": "07b67abcfdd0cbc7c6231180d27c79ea",
+    "semantic_hash": ""
+  },
+  "s.txt": {
+    "mtime": 1796482850.8596885,
+    "ast_hash": "8a69c308f0ac0f6d49f1d3e7a2c1403a",
+    "semantic_hash": ""
+  },
+  "components/notifications/email-preferences-card.tsx": {
+    "mtime": 1796483537.1735296,
+    "ast_hash": "d3d7ff4d1232ba2a22f51ef8faccd602",
+    "semantic_hash": ""
+  },
+  "lib/services/emailPreferencesService.ts": {
+    "mtime": 1796483521.780213,
+    "ast_hash": "7725308c45cb0c67d84f8fd68306b992",
     "semantic_hash": ""
   }
 }

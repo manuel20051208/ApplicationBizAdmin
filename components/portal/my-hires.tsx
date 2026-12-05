@@ -305,10 +305,25 @@ export function MyHires({ mode = "client" }: { mode?: "client" | "professional" 
                           <MapPin className="size-3.5" aria-hidden /> {hire.address}
                         </span>
                       )}
-                      {hire.agreedPrice != null && (
-                        <span className="font-medium text-foreground">
-                          Precio acordado: {formatCurrency(hire.agreedPrice)}
+                      {hire.discountPercent != null ? (
+                        // Con cupón (V31): "Precio acordado $100 · Cupón X −10% · Total $90".
+                        <span className="text-foreground">
+                          {hire.agreedPrice != null && <>Precio acordado {formatCurrency(hire.agreedPrice)} · </>}
+                          <span className="font-medium text-primary">
+                            Cupón {hire.cuponCode} −{Number(hire.discountPercent)}%
+                          </span>
+                          {hire.finalPrice != null ? (
+                            <span className="font-semibold"> · Total {formatCurrency(hire.finalPrice)}</span>
+                          ) : (
+                            <span className="text-muted-foreground"> · se aplica al fijar el precio</span>
+                          )}
                         </span>
+                      ) : (
+                        hire.agreedPrice != null && (
+                          <span className="font-medium text-foreground">
+                            Precio acordado: {formatCurrency(hire.agreedPrice)}
+                          </span>
+                        )
                       )}
                     </div>
 
@@ -424,6 +439,18 @@ export function MyHires({ mode = "client" }: { mode?: "client" | "professional" 
                       placeholder="Ej. 80000"
                       disabled={saving}
                     />
+                    {action.hire.discountPercent != null && (
+                      <p className="text-[11px] text-muted-foreground">
+                        El cliente usó el cupón <span className="font-medium text-foreground">{action.hire.cuponCode}</span> (−
+                        {Number(action.hire.discountPercent)}%).
+                        {(() => {
+                          const value = Number(price.replace(/[^\d]/g, ""))
+                          return value > 0
+                            ? ` Total para el cliente: ${formatCurrency(Math.round(value * (100 - Number(action.hire.discountPercent))) / 100)}.`
+                            : " Escribe el precio sin descuento; el total se calcula solo."
+                        })()}
+                      </p>
+                    )}
                   </div>
                 )}
 

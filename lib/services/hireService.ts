@@ -23,6 +23,12 @@ export interface Hire {
   longitude: number | null
   scheduledFor: string | null
   agreedPrice: number | null
+  /** Cupón de servicio usado al contratar (V31); null sin cupón. */
+  cuponCode?: string | null
+  /** % de descuento del cupón; null sin cupón. */
+  discountPercent?: number | null
+  /** agreedPrice con el descuento (2 decimales); null mientras no haya precio; = agreedPrice sin cupón. */
+  finalPrice?: number | null
   status: HireStatus
   /** Quién canceló (p. ej. "CLIENT" o "PROFESSIONAL"), si aplica. */
   cancelledBy: string | null
@@ -51,6 +57,44 @@ export interface CreateHireRequest {
   longitude?: number
   /** ISO local, p. ej. "2026-12-10T09:00:00". No puede estar en el pasado. */
   scheduledFor?: string
+  /** Cupón de servicio del ADMIN dueño del perfil (V31). Errores: 409 (no vale) o 403 (exclusivo, no asignado). */
+  cuponCode?: string
+}
+
+/** Lo que cobra de verdad: el precio con descuento si hay cupón (para totales e ingresos). */
+export function hireTotal(hire: Pick<Hire, "agreedPrice" | "finalPrice">): number | null {
+  return hire.finalPrice ?? hire.agreedPrice ?? null
+}
+
+export interface ServiceCouponCheck {
+  valid: boolean
+  message: string | null
+  discount: number | null
+  cuponId: number | null
+}
+
+/**
+ * Validar un cupón de servicio antes de contratar (`GET /api/services-cupons/validate/{ownerId}?code=`).
+ * `ownerId` = adminId del profesional. Solo informa: la validación de verdad es al crear la contratación.
+ */
+export async function validateServiceCoupon(
+  ownerId: number,
+  code: string,
+  professionalServiceId?: number
+): Promise<ServiceCouponCheck> {
+  const params = new URLSearchParams({ code: code.trim() })
+  // Siendo CLIENT, el backend aplica las reglas por cliente (ya usado, exclusivo, agotado) y,
+  // con el servicio, si el cupón aplica a ese servicio.
+  if (professionalServiceId != null) params.set("professionalServiceId", String(professionalServiceId))
+  const res = await fetchClient(`api/services-cupons/validate/${ownerId}?${params}`)
+  if (!res.ok) throw await hireError("No se pudo validar el cupón", res)
+  const data = (await res.json()) as Partial<ServiceCouponCheck>
+  return {
+    valid: Boolean(data.valid),
+    message: data.message ?? null,
+    discount: data.discount != null ? Number(data.discount) : null,
+    cuponId: data.cuponId ?? null,
+  }
 }
 
 async function readErrorDetail(res: Response): Promise<string | null> {

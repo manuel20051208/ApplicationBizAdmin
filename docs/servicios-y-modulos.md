@@ -62,3 +62,13 @@ Detalle completo en `C:\ApiProject\docs\Endpoints API.md`, secciones "PATCH /use
   - Negocios de servicios (admin con la tienda apagada): `plomero@`, `electricista@`, `profe-mate@`… `@demo.local`.
   - Tiendas: `deportes@`, `cocina@`… `@demo.local`.
   - Cliente: `cliente@demo.local`.
+
+## Cupón al contratar y preferencias de correo (backend V31, 2026-12-05)
+
+- **Cupón:** el diálogo "Contratar" (`components/portal/hire-dialog.tsx`) tiene "Cupón de descuento (opcional)". "Aplicar" consulta `GET /api/services-cupons/validate/{adminId}?code=` y muestra el %; al enviar va `cuponCode` en `POST /api/professionals/{profileId}/hires`. Errores 409/403: se muestra el `message` del backend.
+- `Hire` trae `cuponCode`, `discountPercent`, `finalPrice`. En las tarjetas (`my-hires.tsx`): "Precio acordado $100.000 · Cupón X −10% · Total $90.000" (sin precio aún: "se aplica al fijar el precio"). Al aceptar, el profesional ve el total para el cliente mientras escribe el precio. Ingresos del dashboard de servicios con `hireTotal()` (finalPrice ?? agreedPrice).
+- Rechazar o cancelar devuelve el uso del cupón; completar lo consume (lo hace el backend).
+- **Correos:** `components/notifications/email-preferences-card.tsx` + `lib/services/emailPreferencesService.ts` (`GET/PUT /api/email-preferences`, guarda al cambiar cada switch). Cliente: pestaña Notificaciones de `/portal/configuracion` (reemplaza los switches de ejemplo que no se guardaban). Admin: tarjeta en `/configuracion`, solo "Nueva solicitud de trabajo".
+- Probado contra el back local con agent-browser: cupón inválido y válido, contratación con PLOMO10, aceptar a $100.000 → $90.000 en los dos lados; switches guardados (verificado con GET).
+- Validate por cliente (resuelto por el back 2026-12-05): siendo CLIENT, `validate` aplica las reglas por cliente ("Ya usaste este cupon", exclusivo no asignado, agotado) y, con `professionalServiceId` (el front lo manda si se eligió un servicio), "El cupon no aplica a este servicio". Si cambia el servicio, hay que volver a "Aplicar". Probado en la UI: cliente@ + PLOMO10 → "Ya usaste este cupon".
+

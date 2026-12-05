@@ -95,6 +95,96 @@ function previewData(audience: ChatAudience): { conversations: ChatConversation[
 }
 
 /* ------------------------------------------------------------------ */
+/* SSE del chat (GET /api/chat/stream, con Bearer por el rewrite /api). */
+/* El backend acepta varias conexiones por usuario, así que la página   */
+/* de mensajes y el contador del encabezado abren cada uno la suya.     */
+/* ------------------------------------------------------------------ */
+
+type StreamRole = "admin" | "customer"
+
+function connectChatStream(
+  role: StreamRole,
+  handlers: {
+    onEvent: (type: string, payload: Record<string, unknown>) => void
+    onConnectedChange?: (connected: boolean) => void
+    /** Se llama justo antes de cada reconexión (no en la primera). */
+    onReconnect?: () => void
+  }
+): () => void {
+  let active = true
+  let controller = new AbortController()
+  let reconnect: ReturnType<typeof setTimeout> | undefined
+  let retryCount = 0
+
+  const connect = async () => {
+    const user = getStoredUser(role)
+    if (!user?.token) return
+    try {
+      const res = await fetch(CHAT_STREAM_PATH, {
+        signal: controller.signal,
+        cache: "no-store",
+        headers: { Authorization: `Bearer ${user.token}`, Accept: "text/event-stream" },
+      })
+      if (!res.ok) {
+        if (res.status === 401 && (await refreshSession(user.token))) {
+          if (active) reconnect = setTimeout(connect, 0)
+          return
+        }
+        if ([401, 403, 404, 501].includes(res.status)) return
+        throw new Error(`SSE HTTP ${res.status}`)
+      }
+      retryCount = 0
+      handlers.onConnectedChange?.(true)
+      const reader = res.body?.getReader()
+      if (!reader) throw new Error("SSE sin cuerpo")
+      const decoder = new TextDecoder()
+      let buffer = ""
+      while (active) {
+        const { value, done } = await reader.read()
+        if (done) break
+        buffer += decoder.decode(value, { stream: true })
+        const parts = buffer.replace(/\r\n/g, "\n").split("\n\n")
+        buffer = parts.pop() || ""
+        for (const part of parts) {
+          let eventName = ""
+          let data = ""
+          for (const line of part.split("\n")) {
+            if (line.startsWith("event:")) eventName = line.slice(6).trim()
+            else if (line.startsWith("data:")) data += line.slice(5).trim()
+          }
+          if (!data) continue
+          try {
+            const payload = JSON.parse(data) as Record<string, unknown>
+            handlers.onEvent(String(payload.type ?? eventName ?? "").toUpperCase(), payload)
+          } catch {
+            // No es JSON: se ignora.
+          }
+        }
+      }
+      throw new Error("SSE cerrado")
+    } catch (err) {
+      handlers.onConnectedChange?.(false)
+      if (!active || (err as Error)?.name === "AbortError") return
+      controller = new AbortController()
+      const delay = Math.min(30_000, 2_000 * 2 ** retryCount)
+      retryCount += 1
+      reconnect = setTimeout(() => {
+        handlers.onReconnect?.()
+        connect()
+      }, delay)
+    }
+  }
+
+  connect()
+  return () => {
+    active = false
+    controller.abort()
+    if (reconnect) clearTimeout(reconnect)
+    handlers.onConnectedChange?.(false)
+  }
+}
+
+/* ------------------------------------------------------------------ */
 
 function sortConversations(list: ChatConversation[]) {
   return [...list].sort((a, b) => +new Date(b.updatedAt) - +new Date(a.updatedAt))
@@ -249,7 +339,7 @@ export function useChat(audience: ChatAudience) {
           delete next[msg.conversationId]
           return next
         })
-        if (isOpen && !previewRef.current) void markConversationRead(msg.conversationId).catch(() => undefined)
+        if (isOpen && !previewRef.current) void markConversationRead(msg.conversationId).catch(() => undefined).finally(emitUnreadChanged)
         else emitUnreadChanged()
       }
     },
@@ -338,106 +428,40 @@ export function useChat(audience: ChatAudience) {
   /* ---------- tiempo real (SSE) ---------- */
   useEffect(() => {
     if (preview || loading) return
-    let active = true
-    let controller = new AbortController()
-    let reconnect: ReturnType<typeof setTimeout> | undefined
-    let retryCount = 0
-
-    const handle = (eventName: string, payload: Record<string, unknown>) => {
-      const type = String(payload.type ?? eventName ?? "").toUpperCase()
-      if (type === "MESSAGE" && payload.id != null) {
-        applyMessage(payload as unknown as ChatMessage)
-      } else if (type === "TYPING" && payload.conversationId != null && payload.senderRole !== myRole) {
-        setTyping((prev) => ({ ...prev, [Number(payload.conversationId)]: Date.now() }))
-      } else if (type === "READ" && payload.conversationId != null && payload.readerRole !== myRole) {
-        const readAt = String(payload.readAt ?? new Date().toISOString())
-        const convId = Number(payload.conversationId)
-        setMessages((prev) => ({
-          ...prev,
-          [convId]: (prev[convId] ?? []).map((m) => (m.senderRole === myRole && !m.readAt ? { ...m, readAt } : m)),
-        }))
-      }
-    }
-
-    const connect = async () => {
-      const user = getStoredUser(role)
-      if (!user?.token) return
-      try {
-        const res = await fetch(CHAT_STREAM_PATH, {
-          signal: controller.signal,
-          cache: "no-store",
-          headers: { Authorization: `Bearer ${user.token}`, Accept: "text/event-stream" },
-        })
-        if (!res.ok) {
-          if (res.status === 401 && (await refreshSession(user.token))) {
-            if (active) reconnect = setTimeout(connect, 0)
-            return
-          }
-          if ([401, 403, 404, 501].includes(res.status)) return
-          throw new Error(`SSE HTTP ${res.status}`)
+    return connectChatStream(role, {
+      onConnectedChange: setConnected,
+      onEvent: (type, payload) => {
+        if (type === "MESSAGE" && payload.id != null) {
+          applyMessage(payload as unknown as ChatMessage)
+        } else if (type === "TYPING" && payload.conversationId != null && payload.senderRole !== myRole) {
+          setTyping((prev) => ({ ...prev, [Number(payload.conversationId)]: Date.now() }))
+        } else if (type === "READ" && payload.conversationId != null && payload.readerRole !== myRole) {
+          const readAt = String(payload.readAt ?? new Date().toISOString())
+          const convId = Number(payload.conversationId)
+          setMessages((prev) => ({
+            ...prev,
+            [convId]: (prev[convId] ?? []).map((m) => (m.senderRole === myRole && !m.readAt ? { ...m, readAt } : m)),
+          }))
         }
-        retryCount = 0
-        setConnected(true)
-        const reader = res.body?.getReader()
-        if (!reader) throw new Error("SSE sin cuerpo")
-        const decoder = new TextDecoder()
-        let buffer = ""
-        while (active) {
-          const { value, done } = await reader.read()
-          if (done) break
-          buffer += decoder.decode(value, { stream: true })
-          const parts = buffer.replace(/\r\n/g, "\n").split("\n\n")
-          buffer = parts.pop() || ""
-          for (const part of parts) {
-            let eventName = ""
-            let data = ""
-            for (const line of part.split("\n")) {
-              if (line.startsWith("event:")) eventName = line.slice(6).trim()
-              else if (line.startsWith("data:")) data += line.slice(5).trim()
-            }
-            if (!data) continue
-            try {
-              handle(eventName, JSON.parse(data))
-            } catch {
-              // No es JSON: se ignora.
-            }
-          }
+      },
+      // Al volver, ponerse al día con lo que llegó mientras estaba caído.
+      onReconnect: () => {
+        const open = activeIdRef.current
+        if (open != null) {
+          const lastId = latestIdsRef.current[open]
+          const catchUp = lastId ? fetchMessagesAfter(open, lastId) : fetchMessages(open)
+          catchUp
+            .then((list) => {
+              list.forEach((m) => applyMessage(m))
+              if (list.some((m) => m.senderRole !== myRole) && document.visibilityState === "visible") {
+                void markConversationRead(open).catch(() => undefined).finally(emitUnreadChanged)
+              }
+            })
+            .catch(() => undefined)
         }
-        throw new Error("SSE cerrado")
-      } catch (err) {
-        setConnected(false)
-        if (!active || (err as Error)?.name === "AbortError") return
-        controller = new AbortController()
-        const delay = Math.min(30_000, 2_000 * 2 ** retryCount)
-        retryCount += 1
-        reconnect = setTimeout(async () => {
-          // Al volver, ponerse al día con lo que llegó mientras estaba caído.
-          const open = activeIdRef.current
-          if (open != null) {
-            const lastId = latestIdsRef.current[open]
-            const catchUp = lastId ? fetchMessagesAfter(open, lastId) : fetchMessages(open)
-            catchUp
-              .then((list) => {
-                list.forEach((m) => applyMessage(m))
-                if (list.some((m) => m.senderRole !== myRole) && document.visibilityState === "visible") {
-                  void markConversationRead(open).catch(() => undefined)
-                }
-              })
-              .catch(() => undefined)
-          }
-          fetchConversations().then((list) => setConversations(sortConversations(list))).catch(() => undefined)
-          connect()
-        }, delay)
-      }
-    }
-
-    connect()
-    return () => {
-      active = false
-      controller.abort()
-      if (reconnect) clearTimeout(reconnect)
-      setConnected(false)
-    }
+        fetchConversations().then((list) => setConversations(sortConversations(list))).catch(() => undefined)
+      },
+    })
   }, [preview, loading, role, myRole, applyMessage])
 
   // "Escribiendo…" se apaga solo si deja de llegar el aviso.
@@ -474,15 +498,37 @@ export function useChat(audience: ChatAudience) {
   }
 }
 
-/** Contador de chats sin leer para el icono del encabezado (0 si el backend aún no tiene chat). */
-export function useChatUnread(enabled = true) {
+/**
+ * Contador de chats sin leer para el icono del encabezado (0 si el backend aún no tiene chat).
+ * Se actualiza en vivo con el SSE del chat (MESSAGE/READ), con el evento de ventana al leer y,
+ * por si acaso, cada 60 s.
+ */
+export function useChatUnread(audience: ChatAudience, enabled = true) {
   const [unread, setUnread] = useState(0)
   useEffect(() => {
     if (!enabled) return
     let stop = false
+    let closeStream: (() => void) | undefined
+    let reloadTimer: ReturnType<typeof setTimeout> | undefined
     const load = () =>
       fetchChatUnreadCount()
-        .then((n) => !stop && setUnread(n))
+        .then((n) => {
+          if (stop) return
+          setUnread(n)
+          if (!closeStream) {
+            const myRole: ChatRole = audience === "admin" ? "ADMIN" : "CLIENT"
+            closeStream = connectChatStream(audience === "admin" ? "admin" : "customer", {
+              onEvent: (type, payload) => {
+                if (type === "MESSAGE" && payload.senderRole === myRole) return
+                if (type !== "MESSAGE" && type !== "READ") return
+                // Pedir el número real al backend (agrupando ráfagas).
+                if (reloadTimer) clearTimeout(reloadTimer)
+                reloadTimer = setTimeout(load, 400)
+              },
+              onReconnect: () => void load(),
+            })
+          }
+        })
         .catch((err) => {
           // Sin módulo de chat en el backend: dejar de preguntar.
           if (err instanceof ChatUnavailableError) stop = true
@@ -493,8 +539,10 @@ export function useChatUnread(enabled = true) {
     return () => {
       stop = true
       clearInterval(t)
+      if (reloadTimer) clearTimeout(reloadTimer)
+      closeStream?.()
       window.removeEventListener(CHAT_UNREAD_EVENT, load)
     }
-  }, [enabled])
+  }, [audience, enabled])
   return unread
 }

@@ -602,6 +602,7 @@ export function ProfessionalProfile({ profileId }: { profileId: number }) {
         professionalName={profile.displayName}
         services={profile.services}
         initialServiceId={hireServiceId}
+        ownerId={profile.adminId}
       />
     </div>
   )

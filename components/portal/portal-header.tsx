@@ -186,7 +186,7 @@ export function PortalHeader() {
   const isActiveHref = (href: string) =>
     pathname === href || (href === "/portal/profesionales" && pathname.startsWith("/portal/profesionales/"))
 
-  const chatUnread = useChatUnread()
+  const chatUnread = useChatUnread("client")
   const isDark = resolvedTheme === "dark"
   const toggleTheme = () => setTheme(isDark ? "light" : "dark")
 

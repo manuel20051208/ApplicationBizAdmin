@@ -65,3 +65,12 @@ Mock local en el puerto 8081 que implementa este contrato (incluido el SSE) + ag
 - `404` ya no activa la vista previa en rutas de una conversación: ahí significa "ajena o inexistente" (`ChatNotFoundError`). Solo la lista y el contador (`/conversations`, `/unread-count`) pasan a vista previa con 403/404/501.
 - `startConversation(adminId, productId?, message?)`: si el backend responde 404 porque el producto no es de esa tienda, reintenta sin `productId`. `message` opcional = primer mensaje.
 - Al reconectar el SSE se usa `?afterId=<último id>` (`fetchMessagesAfter`) y los mensajes se mezclan con los que ya hay (sin reemplazar la lista); si llegaron mensajes del otro, se marca leído.
+- El contador del icono (encabezado del portal y barra del admin, `useChatUnread("client" | "admin")`) ahora se actualiza en vivo: abre su propio SSE (`connectChatStream` en `hooks/use-chat.ts`, compartido con la página de mensajes) y vuelve a pedir `/unread-count` al llegar `MESSAGE`/`READ`. El backend acepta varias conexiones SSE por usuario (probado).
+
+## Prueba de punta a punta (2026-12-05, back local 8081 en V31)
+
+Cuentas del seed del back (`cliente@demo.local` y `tecno@demo.local`, clave `demo1234`), dos navegadores con agent-browser:
+- "Escribir a la tienda" en el producto 1304 → abre `/portal/mensajes?tienda=3252&producto=1304` con la conversación del producto.
+- Cliente escribe → la tienda ve "escribiendo…" y el mensaje en vivo; ✓✓ "Leído" al tenerlo abierto. Respuesta de la tienda en vivo, con "escribiendo…" del lado del cliente.
+- Contadores en vivo en los dos lados; se limpian al abrir el chat.
+- Por API: producto de otra tienda → 404 "Producto no encontrado en esa tienda"; conversación ajena → 404; body vacío → 400; `?afterId=` ascendente; SSE por el rewrite de Next (puerto 3000) llega en vivo.

@@ -13,6 +13,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
 import { Switch } from "@/components/ui/switch"
+import { EmailPreferencesCard } from "@/components/notifications/email-preferences-card"
 import { LinkCardDialog } from "@/components/portal/link-card-dialog"
 import { MyReviews } from "@/components/portal/my-reviews"
 import { LogoutAllCard } from "@/components/auth/logout-all-card"
@@ -317,15 +318,6 @@ export default function ConfiguracionClientePage() {
     setSecurity((prev) => ({ ...prev, [field]: value }))
     setPasswordError(null)
   }
-
-  const [notifications, setNotifications] = useState({
-    orderUpdates: true,
-    promotions: false,
-    newProducts: true,
-    newsletter: false,
-    smsAlerts: true,
-    emailAlerts: true,
-  })
 
   const handleSave = async () => {
     setIsSaving(true)
@@ -764,75 +756,8 @@ export default function ConfiguracionClientePage() {
           {activeTab === "seguridad" && <LogoutAllCard role="customer" />}
 
           {/* ============ NOTIFICACIONES ============ */}
-          {activeTab === "notificaciones" && (
-            <>
-              <Card className="border border-border bg-card">
-                <CardHeader>
-                  <CardTitle className="text-lg text-foreground">Preferencias de Notificación</CardTitle>
-                  <CardDescription>Elige qué notificaciones deseas recibir</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-1">
-                  {[
-                    { key: "orderUpdates", label: "Actualizaciones de pedidos", desc: "Recibe alertas cuando tu pedido cambie de estado" },
-                    { key: "promotions", label: "Promociones y ofertas", desc: "Entérate de descuentos especiales y ofertas exclusivas" },
-                    { key: "newProducts", label: "Nuevos productos", desc: "Sé el primero en conocer nuevos productos en la tienda" },
-                    { key: "newsletter", label: "Boletín semanal", desc: "Resumen semanal de lo más destacado en BizShop" },
-                  ].map((item, i) => (
-                    <div key={item.key}>
-                      <div className="flex items-center justify-between rounded-xl p-4 hover:bg-muted transition-colors">
-                        <div>
-                          <p className="text-sm font-medium text-foreground">{item.label}</p>
-                          <p className="text-xs mt-0.5 text-muted-foreground">{item.desc}</p>
-                        </div>
-                        <Switch
-                          checked={notifications[item.key as keyof typeof notifications]}
-                          onCheckedChange={(checked) => setNotifications({ ...notifications, [item.key]: checked })}
-                        />
-                      </div>
-                      {i < 3 && <Separator />}
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <Card className="border border-border bg-card">
-                <CardHeader>
-                  <CardTitle className="text-lg text-foreground">Canales de Notificación</CardTitle>
-                  <CardDescription>Elige cómo recibir tus notificaciones</CardDescription>
-                </CardHeader>
-                <CardContent className="space-y-1">
-                  {[
-                    { key: "emailAlerts", label: "Notificaciones por email", desc: "Recibe alertas en tu correo electrónico" },
-                    { key: "smsAlerts", label: "Notificaciones por SMS", desc: "Recibe mensajes de texto con las actualizaciones" },
-                  ].map((item, i) => (
-                    <div key={item.key}>
-                      <div className="flex items-center justify-between rounded-xl p-4 hover:bg-muted transition-colors">
-                        <div>
-                          <p className="text-sm font-medium text-foreground">{item.label}</p>
-                          <p className="text-xs mt-0.5 text-muted-foreground">{item.desc}</p>
-                        </div>
-                        <Switch
-                          checked={notifications[item.key as keyof typeof notifications]}
-                          onCheckedChange={(checked) => setNotifications({ ...notifications, [item.key]: checked })}
-                        />
-                      </div>
-                      {i < 1 && <Separator />}
-                    </div>
-                  ))}
-                </CardContent>
-              </Card>
-
-              <div className="flex justify-end">
-                <Button className="gap-2 px-8" onClick={handleSave} disabled={isSaving}>
-                  {isSaving ? (
-                    <><span className="size-4 animate-spin rounded-full border-2 border-primary-foreground/30 border-t-primary-foreground" /> Guardando...</>
-                  ) : (
-                    <><Save className="size-4" /> Guardar Preferencias</>
-                  )}
-                </Button>
-              </div>
-            </>
-          )}
+          {/* Antes había switches de ejemplo que no se guardaban; ahora son las preferencias reales de correo (V31). */}
+          {activeTab === "notificaciones" && <EmailPreferencesCard audience="client" className="border border-border bg-card" />}
 
           {/* ============ RESEÑAS ============ */}
           {activeTab === "resenas" && <MyReviews headingLevel={2} />}

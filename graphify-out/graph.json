@@ -189,7 +189,7 @@
       "label": "UserProfile",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L64",
+      "source_location": "L65",
       "_origin": "ast"
     },
     {
@@ -197,7 +197,7 @@
       "label": "ProfilePhoto()",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L72",
+      "source_location": "L73",
       "_origin": "ast"
     },
     {
@@ -205,7 +205,7 @@
       "label": "ConfiguracionPage()",
       "file_type": "code",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L92",
+      "source_location": "L93",
       "_origin": "ast"
     },
     {
@@ -629,7 +629,7 @@
       "label": "ConfigTabId",
       "file_type": "code",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L41",
+      "source_location": "L42",
       "_origin": "ast"
     },
     {
@@ -637,7 +637,7 @@
       "label": "ConfiguracionClientePage()",
       "file_type": "code",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -2737,6 +2737,30 @@
       "_origin": "ast"
     },
     {
+      "id": "components_notifications_email_preferences_card",
+      "label": "email-preferences-card.tsx",
+      "file_type": "code",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_notifications_email_preferences_card_options",
+      "label": "OPTIONS",
+      "file_type": "code",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L18",
+      "_origin": "ast"
+    },
+    {
+      "id": "components_notifications_email_preferences_card_emailpreferencescard",
+      "label": "EmailPreferencesCard()",
+      "file_type": "code",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L34",
+      "_origin": "ast"
+    },
+    {
       "id": "components_notifications_notification_bell",
       "label": "notification-bell.tsx",
       "file_type": "code",
@@ -3029,7 +3053,7 @@
       "label": "HireDialog()",
       "file_type": "code",
       "source_file": "components/portal/hire-dialog.tsx",
-      "source_location": "L45",
+      "source_location": "L47",
       "_origin": "ast"
     },
     {
@@ -5857,11 +5881,27 @@
       "_origin": "ast"
     },
     {
+      "id": "hooks_use_chat_streamrole",
+      "label": "StreamRole",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L103",
+      "_origin": "ast"
+    },
+    {
+      "id": "hooks_use_chat_connectchatstream",
+      "label": "connectChatStream()",
+      "file_type": "code",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L105",
+      "_origin": "ast"
+    },
+    {
       "id": "hooks_use_chat_sortconversations",
       "label": "sortConversations()",
       "file_type": "code",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L99",
+      "source_location": "L189",
       "_origin": "ast"
     },
     {
@@ -5869,7 +5909,7 @@
       "label": "emitUnreadChanged()",
       "file_type": "code",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L103",
+      "source_location": "L193",
       "_origin": "ast"
     },
     {
@@ -5877,7 +5917,7 @@
       "label": "useChat()",
       "file_type": "code",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L111",
+      "source_location": "L201",
       "_origin": "ast"
     },
     {
@@ -5885,7 +5925,7 @@
       "label": "useChatUnread()",
       "file_type": "code",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L478",
+      "source_location": "L506",
       "_origin": "ast"
     },
     {
@@ -8497,6 +8537,46 @@
       "_origin": "ast"
     },
     {
+      "id": "lib_services_emailpreferencesservice",
+      "label": "emailPreferencesService.ts",
+      "file_type": "code",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L1",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_emailpreferencesservice_emailpreferences",
+      "label": "EmailPreferences",
+      "file_type": "code",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L10",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_emailpreferencesservice_emailpreferencekey",
+      "label": "EmailPreferenceKey",
+      "file_type": "code",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L17",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "label": "fetchEmailPreferences()",
+      "file_type": "code",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L21",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "label": "updateEmailPreferences()",
+      "file_type": "code",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L27",
+      "_origin": "ast"
+    },
+    {
       "id": "lib_services_favoriteservice",
       "label": "favoriteService.ts",
       "file_type": "code",
@@ -8581,7 +8661,7 @@
       "label": "HirePage",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L38",
+      "source_location": "L44",
       "_origin": "ast"
     },
     {
@@ -8589,7 +8669,31 @@
       "label": "CreateHireRequest",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L46",
+      "source_location": "L52",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_hiretotal",
+      "label": "hireTotal()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L65",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_servicecouponcheck",
+      "label": "ServiceCouponCheck",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L69",
+      "_origin": "ast"
+    },
+    {
+      "id": "lib_services_hireservice_validateservicecoupon",
+      "label": "validateServiceCoupon()",
+      "file_type": "code",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L80",
       "_origin": "ast"
     },
     {
@@ -8597,7 +8701,7 @@
       "label": "readErrorDetail()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L56",
+      "source_location": "L93",
       "_origin": "ast"
     },
     {
@@ -8605,7 +8709,7 @@
       "label": "hireError()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L80",
+      "source_location": "L117",
       "_origin": "ast"
     },
     {
@@ -8613,7 +8717,7 @@
       "label": "listParams()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L85",
+      "source_location": "L122",
       "_origin": "ast"
     },
     {
@@ -8621,7 +8725,7 @@
       "label": "fetchMyHires()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L92",
+      "source_location": "L129",
       "_origin": "ast"
     },
     {
@@ -8629,7 +8733,7 @@
       "label": "fetchIncomingHires()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L99",
+      "source_location": "L136",
       "_origin": "ast"
     },
     {
@@ -8637,7 +8741,7 @@
       "label": "fetchHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L105",
+      "source_location": "L142",
       "_origin": "ast"
     },
     {
@@ -8645,7 +8749,7 @@
       "label": "createHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L112",
+      "source_location": "L149",
       "_origin": "ast"
     },
     {
@@ -8653,7 +8757,7 @@
       "label": "postAction()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L121",
+      "source_location": "L158",
       "_origin": "ast"
     },
     {
@@ -8661,7 +8765,7 @@
       "label": "acceptHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L131",
+      "source_location": "L168",
       "_origin": "ast"
     },
     {
@@ -8669,7 +8773,7 @@
       "label": "rejectHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L136",
+      "source_location": "L173",
       "_origin": "ast"
     },
     {
@@ -8677,7 +8781,7 @@
       "label": "completeHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L141",
+      "source_location": "L178",
       "_origin": "ast"
     },
     {
@@ -8685,7 +8789,7 @@
       "label": "cancelHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L146",
+      "source_location": "L183",
       "_origin": "ast"
     },
     {
@@ -8693,7 +8797,7 @@
       "label": "reviewHire()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L151",
+      "source_location": "L188",
       "_origin": "ast"
     },
     {
@@ -8701,7 +8805,7 @@
       "label": "fetchAllIncomingHires()",
       "file_type": "code",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L160",
+      "source_location": "L197",
       "_origin": "ast"
     },
     {
@@ -11361,6 +11465,22 @@
       "_origin": "ast"
     },
     {
+      "id": "docs_mensajeria_ajustes_del_front_al_contrato_final_2026_12_05",
+      "label": "Ajustes del front al contrato final (2026-12-05)",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L63",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_mensajeria_prueba_de_punta_a_punta_2026_12_05_back_local_8081_en_v31",
+      "label": "Prueba de punta a punta (2026-12-05, back local 8081 en V31)",
+      "file_type": "document",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L70",
+      "_origin": "ast"
+    },
+    {
       "id": "docs_servicios_y_modulos",
       "label": "servicios-y-modulos.md",
       "file_type": "document",
@@ -11414,6 +11534,14 @@
       "file_type": "document",
       "source_file": "docs/servicios-y-modulos.md",
       "source_location": "L39",
+      "_origin": "ast"
+    },
+    {
+      "id": "docs_servicios_y_modulos_cupón_al_contratar_y_preferencias_de_correo_backend_v31_2026_12_05",
+      "label": "Cupón al contratar y preferencias de correo (backend V31, 2026-12-05)",
+      "file_type": "document",
+      "source_file": "docs/servicios-y-modulos.md",
+      "source_location": "L66",
       "_origin": "ast"
     },
     {
@@ -13119,12 +13247,34 @@
     },
     {
       "source": "app_configuracion_page",
-      "target": "lib_services_authservice",
+      "target": "components_notifications_email_preferences_card",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
       "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "components_notifications_email_preferences_card_emailpreferencescard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L60",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_configuracion_page",
+      "target": "lib_services_authservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/configuracion/page.tsx",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13135,7 +13285,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13146,7 +13296,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L60",
+      "source_location": "L61",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13157,7 +13307,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13168,7 +13318,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13179,7 +13329,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13190,7 +13340,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13201,7 +13351,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13212,7 +13362,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L61",
+      "source_location": "L62",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13223,7 +13373,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13234,7 +13384,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L62",
+      "source_location": "L63",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13244,7 +13394,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L64",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13254,7 +13404,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L72",
+      "source_location": "L73",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -13264,7 +13414,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L92",
+      "source_location": "L93",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17610,12 +17760,34 @@
     },
     {
       "source": "app_portal_configuracion_page",
-      "target": "components_portal_link_card_dialog",
+      "target": "components_notifications_email_preferences_card",
       "relation": "imports_from",
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
       "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page",
+      "target": "components_notifications_email_preferences_card_emailpreferencescard",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L16",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "app_portal_configuracion_page",
+      "target": "components_portal_link_card_dialog",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "app/portal/configuracion/page.tsx",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17626,7 +17798,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L16",
+      "source_location": "L17",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17637,7 +17809,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17648,7 +17820,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L17",
+      "source_location": "L18",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17659,7 +17831,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17670,7 +17842,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L18",
+      "source_location": "L19",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17681,7 +17853,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17692,7 +17864,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L19",
+      "source_location": "L20",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17703,7 +17875,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17714,7 +17886,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17725,7 +17897,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17736,7 +17908,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L20",
+      "source_location": "L21",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17747,7 +17919,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L25",
+      "source_location": "L26",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17758,7 +17930,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17769,7 +17941,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17780,7 +17952,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L26",
+      "source_location": "L27",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17791,7 +17963,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17802,7 +17974,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17813,7 +17985,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L27",
+      "source_location": "L28",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17824,7 +17996,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17835,7 +18007,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17846,7 +18018,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17857,7 +18029,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17868,7 +18040,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17879,7 +18051,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17890,7 +18062,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17901,7 +18073,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17912,7 +18084,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17923,7 +18095,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L28",
+      "source_location": "L29",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17934,7 +18106,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17945,7 +18117,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17956,7 +18128,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17967,7 +18139,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17978,7 +18150,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -17989,7 +18161,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L29",
+      "source_location": "L30",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18000,7 +18172,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18011,7 +18183,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18022,7 +18194,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18033,7 +18205,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18044,7 +18216,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18055,7 +18227,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18066,7 +18238,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18077,7 +18249,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18088,7 +18260,7 @@
       "context": "import",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L30",
+      "source_location": "L31",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18098,7 +18270,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L41",
+      "source_location": "L42",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -18108,7 +18280,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L43",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -29241,6 +29413,17 @@
     },
     {
       "source": "components_dashboard_services_dashboard",
+      "target": "lib_services_hireservice_hiretotal",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/services-dashboard.tsx",
+      "source_location": "L12",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_services_dashboard",
       "target": "lib_services_hireservice_hire",
       "relation": "imports",
       "context": "import",
@@ -30480,6 +30663,246 @@
       "confidence": "EXTRACTED",
       "source_file": "components/maps/map-helpers.tsx",
       "source_location": "L72",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "ref_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L3",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "ref_lucide_react",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L4",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "ref_sonner",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L5",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card_card",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card_cardcontent",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card_carddescription",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card_cardheader",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_card_cardtitle",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L7",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_label",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_label_label",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L8",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_separator",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_separator_separator",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L9",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_switch",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_ui_switch_switch",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "lib_services_emailpreferencesservice",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "lib_services_emailpreferencesservice_emailpreferencekey",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "lib_services_emailpreferencesservice_emailpreferences",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L11",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_notifications_email_preferences_card_options",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L18",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card",
+      "target": "components_notifications_email_preferences_card_emailpreferencescard",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L34",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32252,6 +32675,17 @@
     },
     {
       "source": "components_portal_hire_dialog",
+      "target": "lib_services_hireservice_validateservicecoupon",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog",
       "target": "lib_services_hireservice_createhirerequest",
       "relation": "imports",
       "context": "import",
@@ -32310,7 +32744,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/hire-dialog.tsx",
-      "source_location": "L45",
+      "source_location": "L47",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -32321,7 +32755,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "components/portal/hire-dialog.tsx",
-      "source_location": "L80",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42264,17 +42698,7 @@
     },
     {
       "source": "hooks_use_chat",
-      "target": "hooks_use_chat_sortconversations",
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "hooks/use-chat.ts",
-      "source_location": "L99",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "hooks_use_chat",
-      "target": "hooks_use_chat_emitunreadchanged",
+      "target": "hooks_use_chat_streamrole",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
@@ -42284,11 +42708,41 @@
     },
     {
       "source": "hooks_use_chat",
+      "target": "hooks_use_chat_connectchatstream",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L105",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_sortconversations",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L189",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
+      "target": "hooks_use_chat_emitunreadchanged",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L193",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat",
       "target": "hooks_use_chat_usechat",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L111",
+      "source_location": "L201",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42298,7 +42752,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L478",
+      "source_location": "L506",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42320,7 +42774,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L138",
+      "source_location": "L228",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42331,7 +42785,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L150",
+      "source_location": "L240",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -42342,7 +42796,29 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L178",
+      "source_location": "L268",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechat",
+      "target": "hooks_use_chat_connectchatstream",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L431",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_usechatunread",
+      "target": "hooks_use_chat_connectchatstream",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L520",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48064,6 +48540,90 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_api_httpclient",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L1",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_api_errors",
+      "relation": "imports_from",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "imports",
+      "context": "import",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L2",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_services_emailpreferencesservice_emailpreferences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L10",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_services_emailpreferencesservice_emailpreferencekey",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L17",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L21",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice",
+      "target": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L27",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_favoriteservice",
       "target": "lib_api_httpclient",
       "relation": "imports_from",
@@ -48215,7 +48775,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L38",
+      "source_location": "L44",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48225,23 +48785,33 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L46",
+      "source_location": "L52",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "lib_services_hireservice",
-      "target": "lib_services_hireservice_readerrordetail",
+      "target": "lib_services_hireservice_hiretotal",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L56",
+      "source_location": "L65",
       "weight": 1.0,
       "_origin": "ast"
     },
     {
       "source": "lib_services_hireservice",
-      "target": "lib_services_hireservice_hireerror",
+      "target": "lib_services_hireservice_servicecouponcheck",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L69",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_validateservicecoupon",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
@@ -48251,11 +48821,31 @@
     },
     {
       "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_readerrordetail",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L93",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L117",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice",
       "target": "lib_services_hireservice_listparams",
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L85",
+      "source_location": "L122",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48265,7 +48855,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L92",
+      "source_location": "L129",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48275,7 +48865,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L99",
+      "source_location": "L136",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48285,7 +48875,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L105",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48295,7 +48885,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L112",
+      "source_location": "L149",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48305,7 +48895,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L121",
+      "source_location": "L158",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48315,7 +48905,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L131",
+      "source_location": "L168",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48325,7 +48915,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L136",
+      "source_location": "L173",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48335,7 +48925,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L141",
+      "source_location": "L178",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48345,7 +48935,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L146",
+      "source_location": "L183",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48355,7 +48945,7 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L151",
+      "source_location": "L188",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48365,7 +48955,18 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L160",
+      "source_location": "L197",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_hireservice_validateservicecoupon",
+      "target": "lib_services_hireservice_hireerror",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L83",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48376,7 +48977,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L81",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48387,7 +48988,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L93",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48398,7 +48999,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L94",
+      "source_location": "L131",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48409,7 +49010,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L100",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48420,7 +49021,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L101",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48431,7 +49032,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L107",
+      "source_location": "L144",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48442,7 +49043,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L117",
+      "source_location": "L154",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48453,7 +49054,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L126",
+      "source_location": "L163",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48464,7 +49065,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L132",
+      "source_location": "L169",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48475,7 +49076,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L137",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48486,7 +49087,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L142",
+      "source_location": "L179",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48497,7 +49098,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L147",
+      "source_location": "L184",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48508,7 +49109,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L156",
+      "source_location": "L193",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -48519,7 +49120,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L163",
+      "source_location": "L200",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -52907,6 +53508,26 @@
       "_origin": "ast"
     },
     {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_ajustes_del_front_al_contrato_final_2026_12_05",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L63",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_mensajeria_mensajería_cliente_tienda_chat",
+      "target": "docs_mensajeria_prueba_de_punta_a_punta_2026_12_05_back_local_8081_en_v31",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/mensajeria.md",
+      "source_location": "L70",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "docs_servicios_y_modulos",
       "target": "docs_servicios_y_modulos_servicios_profesionales_y_módulos_del_negocio",
       "relation": "contains",
@@ -52963,6 +53584,16 @@
       "confidence": "EXTRACTED",
       "source_file": "docs/servicios-y-modulos.md",
       "source_location": "L39",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "docs_servicios_y_modulos_servicios_profesionales_y_módulos_del_negocio",
+      "target": "docs_servicios_y_modulos_cupón_al_contratar_y_preferencias_de_correo_backend_v31_2026_12_05",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "docs/servicios-y-modulos.md",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -53623,6 +54254,17 @@
       "confidence": "EXTRACTED",
       "source_file": "components/dashboard/services-dashboard.tsx",
       "source_location": "L56",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_dashboard_services_dashboard_calculatedashboard",
+      "target": "lib_services_hireservice_hiretotal",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "components/dashboard/services-dashboard.tsx",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55013,6 +55655,28 @@
       "_origin": "ast"
     },
     {
+      "source": "hooks_use_chat_connectchatstream",
+      "target": "lib_auth_session_getstoreduser",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L120",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "hooks_use_chat_connectchatstream",
+      "target": "lib_api_httpclient_refreshsession",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "hooks/use-chat.ts",
+      "source_location": "L129",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "hooks_use_favorites_hascustomersession",
       "target": "lib_auth_session_getstoreduser",
       "relation": "calls",
@@ -55129,7 +55793,7 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L122",
+      "source_location": "L159",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55519,7 +56183,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L104",
+      "source_location": "L105",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55531,7 +56195,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L113",
+      "source_location": "L114",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55543,7 +56207,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L125",
+      "source_location": "L126",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55555,7 +56219,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L137",
+      "source_location": "L138",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55567,7 +56231,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L155",
+      "source_location": "L156",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55579,7 +56243,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L166",
+      "source_location": "L167",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55591,7 +56255,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L176",
+      "source_location": "L177",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55603,7 +56267,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L231",
+      "source_location": "L232",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55615,7 +56279,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L356",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55627,7 +56291,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L426",
+      "source_location": "L427",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -55639,7 +56303,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/configuracion/page.tsx",
-      "source_location": "L429",
+      "source_location": "L430",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56299,7 +56963,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L65",
+      "source_location": "L66",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56311,7 +56975,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56323,7 +56987,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L79",
+      "source_location": "L80",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56335,7 +56999,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L84",
+      "source_location": "L85",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56347,7 +57011,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L100",
+      "source_location": "L101",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56359,7 +57023,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L105",
+      "source_location": "L106",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56371,7 +57035,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L106",
+      "source_location": "L107",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56383,7 +57047,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L117",
+      "source_location": "L118",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56395,7 +57059,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L141",
+      "source_location": "L142",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56407,7 +57071,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L154",
+      "source_location": "L155",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56419,7 +57083,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L163",
+      "source_location": "L164",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56431,7 +57095,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L173",
+      "source_location": "L174",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56443,7 +57107,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L216",
+      "source_location": "L217",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56455,7 +57119,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L302",
+      "source_location": "L303",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56467,7 +57131,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L333",
+      "source_location": "L325",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56479,7 +57143,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L363",
+      "source_location": "L355",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56491,7 +57155,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L365",
+      "source_location": "L357",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -56503,7 +57167,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "app/portal/configuracion/page.tsx",
-      "source_location": "L671",
+      "source_location": "L663",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58152,6 +58816,30 @@
       "_origin": "ast"
     },
     {
+      "source": "components_notifications_email_preferences_card_emailpreferencescard",
+      "target": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L41",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_notifications_email_preferences_card_emailpreferencescard",
+      "target": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/notifications/email-preferences-card.tsx",
+      "source_location": "L55",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "components_notifications_notification_bell_notificationbell",
       "target": "hooks_use_notifications_usenotifications",
       "relation": "calls",
@@ -58273,13 +58961,25 @@
     },
     {
       "source": "components_portal_hire_dialog_hiredialog",
+      "target": "lib_services_hireservice_validateservicecoupon",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "components/portal/hire-dialog.tsx",
+      "source_location": "L95",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "components_portal_hire_dialog_hiredialog",
       "target": "lib_services_hireservice_createhire",
       "relation": "calls",
       "context": "call",
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/hire-dialog.tsx",
-      "source_location": "L112",
+      "source_location": "L146",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58291,7 +58991,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/hire-dialog.tsx",
-      "source_location": "L146",
+      "source_location": "L180",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -58531,7 +59231,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "components/portal/my-hires.tsx",
-      "source_location": "L310",
+      "source_location": "L311",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59239,7 +59939,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L149",
+      "source_location": "L239",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59251,7 +59951,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L175",
+      "source_location": "L265",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59263,7 +59963,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L177",
+      "source_location": "L267",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59275,7 +59975,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L196",
+      "source_location": "L286",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59287,7 +59987,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L305",
+      "source_location": "L395",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59299,31 +59999,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L335",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "hooks_use_chat_usechat",
-      "target": "lib_auth_session_getstoreduser",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "hooks/use-chat.ts",
-      "source_location": "L363",
-      "weight": 1.0,
-      "_origin": "ast"
-    },
-    {
-      "source": "hooks_use_chat_usechat",
-      "target": "lib_api_httpclient_refreshsession",
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "confidence_score": 1.0,
-      "source_file": "hooks/use-chat.ts",
-      "source_location": "L372",
+      "source_location": "L425",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59335,7 +60011,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L418",
+      "source_location": "L452",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -59347,7 +60023,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "hooks/use-chat.ts",
-      "source_location": "L484",
+      "source_location": "L514",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60540,6 +61216,54 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L22",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice_fetchemailpreferences",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L23",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L28",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
+      "source": "lib_services_emailpreferencesservice_updateemailpreferences",
+      "target": "lib_api_errors_readbackendmessage",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/emailPreferencesService.ts",
+      "source_location": "L29",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_favoriteservice_fetchfavoriteids",
       "target": "lib_api_httpclient_fetchclient",
       "relation": "calls",
@@ -60636,6 +61360,18 @@
       "_origin": "ast"
     },
     {
+      "source": "lib_services_hireservice_validateservicecoupon",
+      "target": "lib_api_httpclient_fetchclient",
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "confidence_score": 1.0,
+      "source_file": "lib/services/hireService.ts",
+      "source_location": "L82",
+      "weight": 1.0,
+      "_origin": "ast"
+    },
+    {
       "source": "lib_services_hireservice_fetchmyhires",
       "target": "lib_api_httpclient_fetchclient",
       "relation": "calls",
@@ -60643,7 +61379,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L93",
+      "source_location": "L130",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60655,7 +61391,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L100",
+      "source_location": "L137",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60667,7 +61403,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L106",
+      "source_location": "L143",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60679,7 +61415,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L113",
+      "source_location": "L150",
       "weight": 1.0,
       "_origin": "ast"
     },
@@ -60691,7 +61427,7 @@
       "confidence": "EXTRACTED",
       "confidence_score": 1.0,
       "source_file": "lib/services/hireService.ts",
-      "source_location": "L152",
+      "source_location": "L189",
       "weight": 1.0,
       "_origin": "ast"
     },

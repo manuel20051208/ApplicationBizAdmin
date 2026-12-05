@@ -57,6 +57,7 @@ import { ChangePasswordDialog } from "@/components/dashboard/change-password-dia
 import { SettingsList, SettingRow } from "@/components/dashboard/settings-list"
 import { Badge } from "@/components/ui/badge"
 import { McpKeysCard } from "@/components/dashboard/mcp-keys-card"
+import { EmailPreferencesCard } from "@/components/notifications/email-preferences-card"
 import { getStoredUser, updateStoredUser } from "@/lib/services/authService"
 import { fetchAdminProfile, updateAdminProfile, uploadProfilePhoto, getProfilePhotoUrl, updateColorTypes } from "@/lib/services/adminService"
 import { optimizeCloudinaryUrl } from "@/lib/config"
@@ -739,6 +740,9 @@ export default function ConfiguracionPage() {
             </Card>
 
             <McpKeysCard />
+
+            {/* Correos que quiere recibir (el admin solo tiene "Nueva solicitud de trabajo") */}
+            <EmailPreferencesCard audience="admin" />
 
             {/* Sesiones abiertas: contraseña + cerrar sesión en todos lados */}
             <Card>

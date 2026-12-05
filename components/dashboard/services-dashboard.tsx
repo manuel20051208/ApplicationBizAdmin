@@ -9,7 +9,7 @@ import { StatCard } from "@/components/dashboard/stat-card"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { formatCurrency, toDate } from "@/lib/format"
-import { fetchAllIncomingHires, type Hire, type HireStatus } from "@/lib/services/hireService"
+import { fetchAllIncomingHires, hireTotal, type Hire, type HireStatus } from "@/lib/services/hireService"
 import {
   fetchMyProfessionalProfile,
   fetchMyServicesDashboard,
@@ -77,7 +77,7 @@ function calculateDashboard(hires: Hire[], from: Date, to: Date, trust: Awaited<
     const service = topMap.get(title) ?? { serviceId: hire.professionalServiceId, title, hires: 0, completed: 0, revenue: 0 }
     service.hires++
     if (hire.status === "COMPLETED") {
-      const price = Number(hire.agreedPrice) || 0
+      const price = Number(hireTotal(hire)) || 0
       completedJobs++
       revenue += price
       service.completed++

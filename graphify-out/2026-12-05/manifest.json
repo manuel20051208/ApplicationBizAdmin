@@ -80,8 +80,8 @@
     "semantic_hash": ""
   },
   "components/dashboard/app-sidebar.tsx": {
-    "mtime": 1796480402.9400392,
-    "ast_hash": "ca1789dd9922178765d19252d86dd8ff",
+    "mtime": 1796483047.7775233,
+    "ast_hash": "6588d1b580b37fc173467901877e2b44",
     "semantic_hash": ""
   },
   "components/dashboard/dashboard-content.tsx": {
@@ -120,8 +120,8 @@
     "semantic_hash": "039e751ad9fd2686c5f7f9eb9e4a742c"
   },
   "components/portal/portal-header.tsx": {
-    "mtime": 1796480402.9501681,
-    "ast_hash": "077075a26623c98f15d14aa058db5802",
+    "mtime": 1796483047.7775233,
+    "ast_hash": "a38894b7564fcc2b8c11e90265d0e192",
     "semantic_hash": ""
   },
   "components/portal/store-checkout-bar.tsx": {
@@ -335,8 +335,8 @@
     "semantic_hash": "62d2a40a9b0b389529fa43e84fbd0656"
   },
   "lib/services/productService.ts": {
-    "mtime": 1796269540.7587962,
-    "ast_hash": "b6dee8251218ac9868a797cf3d1f84d7",
+    "mtime": 1796481519.7533987,
+    "ast_hash": "0bdf6a8bfa01900dbf6a02f097576cb9",
     "semantic_hash": ""
   },
   "lib/services/saleService.ts": {
@@ -550,8 +550,8 @@
     "semantic_hash": ""
   },
   "lib/services/shProductService.ts": {
-    "mtime": 1796172209.7102673,
-    "ast_hash": "7be00d1865dd96ea950e8378d9971fc0",
+    "mtime": 1796481519.7533987,
+    "ast_hash": "d35abc50a9bfbdb725dba2f38fed19ed",
     "semantic_hash": ""
   },
   ".obsidian/app.json": {
@@ -955,23 +955,28 @@
     "semantic_hash": ""
   },
   "components/chat/chat-inbox.tsx": {
-    "mtime": 1796479831.328146,
-    "ast_hash": "26d32762b1f8f3b597f0cbbf781f0065",
+    "mtime": 1796480657.948686,
+    "ast_hash": "99fb15c1f11bbc6dc106b65179618cc2",
     "semantic_hash": ""
   },
   "hooks/use-chat.ts": {
-    "mtime": 1796480156.5597034,
-    "ast_hash": "7f5cf7712cd79330bd730d763b1cdd11",
+    "mtime": 1796483069.3635266,
+    "ast_hash": "4c0cc425a2b0ce6d6f1348b581f2637e",
     "semantic_hash": ""
   },
   "lib/services/chatService.ts": {
-    "mtime": 1796479692.057921,
-    "ast_hash": "ddd3518554e296ec39a346ea14907a50",
+    "mtime": 1796481544.0950823,
+    "ast_hash": "7d983875486d7fa7ba2b41f25a8fc1cc",
     "semantic_hash": ""
   },
   "docs/mensajeria.md": {
-    "mtime": 1796480486.320282,
-    "ast_hash": "0535cd13c62867d248e9f5c8cb8f46fd",
+    "mtime": 1796483224.0017712,
+    "ast_hash": "07b67abcfdd0cbc7c6231180d27c79ea",
+    "semantic_hash": ""
+  },
+  "s.txt": {
+    "mtime": 1796482850.8596885,
+    "ast_hash": "8a69c308f0ac0f6d49f1d3e7a2c1403a",
     "semantic_hash": ""
   }
 }

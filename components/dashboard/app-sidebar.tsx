@@ -267,7 +267,7 @@ export function AppSidebar() {
     }
   }, [])
 
-  const chatUnread = useChatUnread()
+  const chatUnread = useChatUnread("admin")
   // Barra móvil deslizable: al entrar a una sección, dejarla a la vista.
   const mobileNavRef = useRef<HTMLElement | null>(null)
   useEffect(() => {
