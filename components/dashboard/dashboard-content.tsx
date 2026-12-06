@@ -51,6 +51,8 @@ function RevenueChartSkeleton() {
 
 const SPANISH_MONTHS = ["Enero", "Febrero", "Marzo", "Abril", "Mayo", "Junio", "Julio", "Agosto", "Septiembre", "Octubre", "Noviembre", "Diciembre"]
 const MONTH_LABELS = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"]
+// El back arma monthName con TO_CHAR('TMMonth'): sale en el idioma de Postgres (español local, inglés en la VM).
+const ENGLISH_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 function normalizeText(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -63,9 +65,25 @@ function parseYearMonth(value?: string | null) {
   return { year: Number(match[1]), month: Number(match[2]) - 1 }
 }
 
+// Prefijos de 3 letras en español e inglés ("ene"/"jan", "dic"/"dec"…); no chocan entre idiomas.
+const MONTH_PREFIXES = SPANISH_MONTHS.map((es, i) => [normalizeText(es).slice(0, 3), normalizeText(ENGLISH_MONTHS[i]).slice(0, 3)])
+
+/**
+ * Mes (0-11) de una fila de monthlyData. Usa monthNumber si el back lo manda; si no, el nombre
+ * en español o en inglés, completo o abreviado ("Diciembre", "December", "Dic", "Dec.").
+ */
+function monthIndexOf(row: any): number | null {
+  const number = Number(row?.monthNumber ?? row?.month)
+  if (Number.isInteger(number) && number >= 1 && number <= 12) return number - 1
+  const name = normalizeText(typeof row?.monthName === "string" ? row.monthName.trim() : "")
+  if (name.length < 3) return null
+  const index = MONTH_PREFIXES.findIndex((prefixes) => prefixes.includes(name.slice(0, 3)))
+  return index >= 0 ? index : null
+}
+
 /**
  * Un punto por mes entre from y to (el rango que aplicó el backend). Cada mes se busca en
- * monthlyData por monthName + year, porque un rango puede cruzar años.
+ * monthlyData por mes + year, porque un rango puede cruzar años.
  */
 function buildMonthlyPoints(monthlyData: any[], from?: string, to?: string): RevenueDataPoint[] {
   const today = new Date()
@@ -73,17 +91,11 @@ function buildMonthlyPoints(monthlyData: any[], from?: string, to?: string): Rev
   const end = parseYearMonth(to) ?? { year: today.getFullYear(), month: today.getMonth() }
   const crossesYears = start.year !== end.year
   const points: RevenueDataPoint[] = []
+  const rows = monthlyData.map((m: any) => ({ row: m, month: monthIndexOf(m) }))
 
   let { year, month } = start
   while (year < end.year || (year === end.year && month <= end.month)) {
-    const fullName = normalizeText(SPANISH_MONTHS[month])
-    const shortName = normalizeText(MONTH_LABELS[month])
-    const found = monthlyData.find((m: any) => {
-      const name = normalizeText(typeof m?.monthName === "string" ? m.monthName : "")
-      const sameMonth = name === fullName || name.startsWith(shortName)
-      const sameYear = m?.year == null || Number(m.year) === year
-      return sameMonth && sameYear
-    })
+    const found = rows.find((r) => r.month === month && (r.row?.year == null || Number(r.row.year) === year))?.row
     points.push({
       month: crossesYears ? `${MONTH_LABELS[month]} ${String(year).slice(-2)}` : MONTH_LABELS[month],
       ingresos: Number(found?.monthlyTotal) || 0,
